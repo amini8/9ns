@@ -2,6 +2,13 @@
 
 Notable changes to 9NS are recorded here.
 
+## [1.2.1] - 2026-12-05
+
+- Add checkboxes beside resolver and relay names so users can select multiple entries without holding Ctrl.
+- Keep checkboxes in sync with row selection and preserve selections that remain visible when filtering.
+- Replace the MSI’s placeholder agreement with the full GNU AGPL v3.0 text from the repository’s LICENSE file.
+- Add regression tests for checkbox selection, filtering, and importing checked entries.
+
 ## [1.2.0] - 2026-12-05
 
 ### Added

@@ -18,6 +18,7 @@
 #include <QHeaderView>
 #include <QIcon>
 #include <QInputDialog>
+#include <QItemSelectionModel>
 #include <QLabel>
 #include <QLineEdit>
 #include <QMessageBox>
@@ -25,6 +26,7 @@
 #include <QProgressBar>
 #include <QPushButton>
 #include <QRunnable>
+#include <QSignalBlocker>
 #include <QTableWidget>
 #include <QTableWidgetItem>
 #include <QTextDocument>
@@ -189,6 +191,12 @@ void PublicResolversDialog::buildUi() {
     table_->setAlternatingRowColors(true);
     table_->setSortingEnabled(false);
     connect(table_, &QTableWidget::itemSelectionChanged, this, &PublicResolversDialog::onSelectionChanged);
+    connect(table_, &QTableWidget::itemChanged, this, [this](QTableWidgetItem* item) {
+        if (item->column() != 0) return;
+        const auto command = item->checkState() == Qt::Checked ? QItemSelectionModel::Select
+                                                               : QItemSelectionModel::Deselect;
+        table_->selectionModel()->select(table_->indexFromItem(item), command | QItemSelectionModel::Rows);
+    });
     mainLayout->addWidget(table_);
 
     // Progress Bar (hidden by default)
@@ -278,6 +286,7 @@ void PublicResolversDialog::onLoadFinished(quint64 generation, std::vector<Publi
         std::string parseError;
         item.protocol = parseStamp(item.stamp, stamp, parseError) ? resolvers::protocolName(stamp.protocol) : "Invalid";
     }
+    table_->clearSelection();
     allItems_ = std::move(items);
     onFilterChanged();
 }
@@ -322,8 +331,13 @@ void PublicResolversDialog::onFilterChanged() {
 }
 
 void PublicResolversDialog::populateTable() {
+    auto selected = selectedItemIndices();
+    std::sort(selected.begin(), selected.end());
+    const QSignalBlocker blocker(table_);
+    table_->clearSelection();
     table_->setSortingEnabled(false);
     table_->setRowCount(static_cast<int>(filteredIndices_.size()));
+    QItemSelection visibleSelection;
 
     for (int row = 0; row < static_cast<int>(filteredIndices_.size()); ++row) {
         const int itemIdx = filteredIndices_[row];
@@ -331,10 +345,16 @@ void PublicResolversDialog::populateTable() {
 
         auto* nameItem = new QTableWidgetItem(qstr(item.name));
         nameItem->setData(Qt::UserRole, itemIdx);
+        nameItem->setFlags(Qt::ItemIsEnabled | Qt::ItemIsSelectable | Qt::ItemIsUserCheckable);
+        nameItem->setCheckState(Qt::Unchecked);
         QFont f = nameItem->font();
         f.setBold(true);
         nameItem->setFont(f);
         table_->setItem(row, 0, nameItem);
+        if (std::binary_search(selected.begin(), selected.end(), itemIdx)) {
+            const auto index = table_->indexFromItem(nameItem);
+            visibleSelection.select(index, index);
+        }
 
         auto* protoItem = new QTableWidgetItem(qstr(item.protocol));
         if (item.protocol == "DoH") {
@@ -359,6 +379,7 @@ void PublicResolversDialog::populateTable() {
         table_->setItem(row, 6, descItem);
     }
 
+    table_->selectionModel()->select(visibleSelection, QItemSelectionModel::Select | QItemSelectionModel::Rows);
     statusLabel_->setText(
         tr("Showing %1 of %2 items (Total: %3 public resolvers, %4 relays)")
             .arg(filteredIndices_.size())
@@ -405,6 +426,13 @@ int PublicResolversDialog::rowForItem(const QString& stamp, const QString& name)
 }
 
 void PublicResolversDialog::onSelectionChanged() {
+    const QSignalBlocker blocker(table_);
+    for (int row = 0; row < table_->rowCount(); ++row) {
+        if (auto* name = table_->item(row, 0)) {
+            const auto state = name->isSelected() ? Qt::Checked : Qt::Unchecked;
+            if (name->checkState() != state) name->setCheckState(state);
+        }
+    }
     const auto indices = selectedItemIndices();
     const bool hasSel = !indices.empty();
     pingBtn_->setEnabled(hasSel);

@@ -18,8 +18,10 @@ DIST_DIR = os.path.join(ROOT_DIR, "dist")
 PACKAGE_DIR = os.path.join(DIST_DIR, "9ns-windows-x64")
 WXS = os.path.join(ROOT_DIR, "packaging", "9ns.wxs")
 HARVEST_WXS = os.path.join(DIST_DIR, "PackageFiles.wxs")
+LICENSE = os.path.join(ROOT_DIR, "LICENSE")
+LICENSE_RTF = os.path.join(DIST_DIR, "License.rtf")
 # Keep in step with kAppVersion in src/installer/setup.cpp and packaging/9ns.wxs.
-VERSION = "1.2.0"
+VERSION = "1.2.1"
 MSI_OUTPUT = os.path.join(DIST_DIR, f"9NS-Setup-{VERSION}.msi")
 
 
@@ -41,6 +43,29 @@ def find_wix_tool(name):
     sys.exit(f"Error: {name} not found. Install the WiX Toolset (e.g. scoop install wixtoolset3).")
 
 
+def write_license_rtf():
+    """Convert the project license to the RTF required by the WiX dialog."""
+    with open(LICENSE, encoding="utf-8-sig") as source:
+        text = source.read()
+    if not text.strip():
+        sys.exit("Error: the project LICENSE is empty.")
+
+    escaped = text.translate(str.maketrans({
+        "\\": r"\\", "{": r"\{", "}": r"\}", "\n": "\\par\n", "\t": r"\tab ",
+    }))
+    with open(LICENSE_RTF, "w", encoding="ascii", newline="\n") as output:
+        output.write(r"{\rtf1\ansi\uc1\deff0{\fonttbl{\f0\fswiss Segoe UI;}}\f0\fs20 ")
+        for char in escaped:
+            if char.isascii():
+                output.write(char)
+            else:
+                units = char.encode("utf-16-le")
+                for i in range(0, len(units), 2):
+                    unit = int.from_bytes(units[i:i + 2], "little", signed=True)
+                    output.write(f"\\u{unit}?")
+        output.write("}")
+
+
 def main():
     print("=== 9NS Windows MSI Installer Generator ===")
 
@@ -53,6 +78,7 @@ def main():
     heat = find_wix_tool("heat")
     candle = find_wix_tool("candle")
     light = find_wix_tool("light")
+    write_license_rtf()
 
     print("Harvesting portable package files (heat)...")
     subprocess.run([
@@ -68,6 +94,7 @@ def main():
     subprocess.run([
         candle, "-nologo", "-arch", "x64",
         f"-dPackageDir={PACKAGE_DIR}",
+        f"-dLicenseRtf={LICENSE_RTF}",
         "-out", DIST_DIR + os.sep,
         WXS, HARVEST_WXS
     ], check=True)

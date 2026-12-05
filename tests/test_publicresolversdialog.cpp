@@ -3,8 +3,10 @@
 #include <QClipboard>
 #include <QComboBox>
 #include <QGuiApplication>
+#include <QLineEdit>
 #include <QProgressBar>
 #include <QSignalSpy>
+#include <QStyleOptionViewItem>
 #include <QTableWidget>
 
 #include <atomic>
@@ -38,12 +40,80 @@ void selectRows(QTableWidget* table, int first, int last) {
     table->setRangeSelected(QTableWidgetSelectionRange(first, 0, last, table->columnCount() - 1), true);
 }
 
+void clickNameCheckbox(QTableWidget* table, int row) {
+    auto* name = table->item(row, 0);
+    QStyleOptionViewItem option;
+    option.initFrom(table);
+    option.rect = table->visualItemRect(name);
+    option.features = QStyleOptionViewItem::HasCheckIndicator | QStyleOptionViewItem::HasDisplay;
+    option.checkState = name->checkState();
+    const auto indicator = table->style()->subElementRect(QStyle::SE_ItemViewItemCheckIndicator, &option, table);
+    QVERIFY(indicator.isValid());
+    QTest::mouseClick(table->viewport(), Qt::LeftButton, Qt::NoModifier, indicator.center());
+}
+
 }  // namespace
 
 class TestPublicResolversDialog : public QObject {
     Q_OBJECT
 
 private slots:
+    void nameCheckboxesToggleRowsIndependently() {
+        Config current = config();
+        std::atomic<int> probes{0};
+        QStringList warnings;
+        PublicResolversDialog dialog(current, services({item(0x02, "first"), item(0x04, "second")}, probes, warnings));
+        dialog.show();
+        auto* table = dialog.findChild<QTableWidget*>(QStringLiteral("resolversTable"));
+        QVERIFY(table);
+        QTRY_COMPARE(table->rowCount(), 2);
+        auto* first = table->item(0, 0);
+        auto* second = table->item(1, 0);
+        QCOMPARE(first->text(), QStringLiteral("first"));
+        QVERIFY(first->data(Qt::CheckStateRole).isValid());
+        QCOMPARE(first->checkState(), Qt::Unchecked);
+        QCOMPARE(second->checkState(), Qt::Unchecked);
+
+        clickNameCheckbox(table, 0);
+        clickNameCheckbox(table, 1);
+        QCOMPARE(first->checkState(), Qt::Checked);
+        QCOMPARE(second->checkState(), Qt::Checked);
+        QVERIFY(first->isSelected() && second->isSelected());
+
+        clickNameCheckbox(table, 0);
+        QCOMPARE(first->checkState(), Qt::Unchecked);
+        QVERIFY(!first->isSelected() && second->isSelected());
+        QVERIFY(QMetaObject::invokeMethod(&dialog, "onAddSelectedToServers", Qt::DirectConnection));
+        QCOMPARE(current.upstreams.size(), size_t(2));
+        QCOMPARE(current.upstreams.back().name, std::string("second"));
+    }
+
+    void nameCheckboxesFollowSelectionAndFiltering() {
+        Config current = config();
+        std::atomic<int> probes{0};
+        QStringList warnings;
+        PublicResolversDialog dialog(current, services({item(0x02, "first"), item(0x04, "second")}, probes, warnings));
+        dialog.show();
+        auto* table = dialog.findChild<QTableWidget*>(QStringLiteral("resolversTable"));
+        auto* search = dialog.findChild<QLineEdit*>();
+        QVERIFY(table && search);
+        QTRY_COMPARE(table->rowCount(), 2);
+        selectRows(table, 1, 1);
+        QCOMPARE(table->item(0, 0)->checkState(), Qt::Unchecked);
+        QCOMPARE(table->item(1, 0)->checkState(), Qt::Checked);
+
+        search->setText(QStringLiteral("second"));
+        QCOMPARE(table->rowCount(), 1);
+        QCOMPARE(table->item(0, 0)->text(), QStringLiteral("second"));
+        QCOMPARE(table->item(0, 0)->checkState(), Qt::Checked);
+
+        search->setText(QStringLiteral("first"));
+        QCOMPARE(table->rowCount(), 1);
+        QCOMPARE(table->item(0, 0)->text(), QStringLiteral("first"));
+        QCOMPARE(table->item(0, 0)->checkState(), Qt::Unchecked);
+        QVERIFY(table->selectedRanges().isEmpty());
+    }
+
     void mixedSelectionDoesNotMutateAndRelayCanBeCopied() {
         Config current = config();
         std::atomic<int> probes{0};
