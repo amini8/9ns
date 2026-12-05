@@ -21,7 +21,7 @@ HARVEST_WXS = os.path.join(DIST_DIR, "PackageFiles.wxs")
 LICENSE = os.path.join(ROOT_DIR, "LICENSE")
 LICENSE_RTF = os.path.join(DIST_DIR, "License.rtf")
 # Keep in step with kAppVersion in src/installer/setup.cpp and packaging/9ns.wxs.
-VERSION = "1.2.1"
+VERSION = "1.2.2"
 MSI_OUTPUT = os.path.join(DIST_DIR, f"9NS-Setup-{VERSION}.msi")
 
 

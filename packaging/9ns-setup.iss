@@ -2,7 +2,7 @@
 ; 9NS - Modern Encrypted DNS Proxy & System Filtering Engine
 
 #define MyAppName "9NS"
-#define MyAppVersion "1.2.1"
+#define MyAppVersion "1.2.2"
 #define MyAppPublisher "Mr Amini"
 #define MyAppURL "https://github.com/amini8/9ns"
 #define MyAppExeName "9ns.exe"

@@ -721,7 +721,9 @@ void TestSettingsPages::rulesSelectionAndMoveSignals() {
              QCoreApplication::translate("RuleDialog", "Block Query"));
     QCOMPARE(ruleTable->item(0, 3)->text(),
              QCoreApplication::translate("RuleDialog", "NXDOMAIN (Domain not found)"));
-    QCOMPARE(ruleTable->item(0, 1)->toolTip(), QStringLiteral("*.example\nlong.example.test"));
+    const auto tooltipWithHostsFile = QStringLiteral("*.example\nlong.example.test\n") +
+                                      QCoreApplication::translate("RulesPage", "[Hosts File]");
+    QCOMPARE(ruleTable->item(0, 1)->toolTip(), tooltipWithHostsFile);
     QCOMPARE(page.selectedRow(), -1);
     QVERIFY(!edit->isEnabled() && !remove->isEnabled());
     QSignalSpy moves(&page, &RulesPage::moveRequested);

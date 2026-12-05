@@ -2,6 +2,10 @@
 
 Notable changes to 9NS are recorded here.
 
+## [1.2.2] - 2026-12-05
+
+- Fix the Rules tooltip test to expect the localized “[Hosts File]” label when the rule has a hosts file. No application behavior changes.
+
 ## [1.2.1] - 2026-12-05
 
 - Add checkboxes beside resolver and relay names so users can select multiple entries without holding Ctrl.
