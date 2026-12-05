@@ -149,7 +149,8 @@ void TestQueryDetails::separatesQueryAndResponsePackets() {
     QVERIFY(treeContainsText(queryTree, QStringLiteral("Answers (0)")));
     QVERIFY(treeContainsText(responseTree, QStringLiteral("Answers (1)")));
     QVERIFY(treeContainsText(responseTree, QStringLiteral("192.0.2.44")));
-    QVERIFY(queryHex->toPlainText().contains(QStringLiteral("example")));
+    QVERIFY(queryHex->toPlainText().contains(QStringLiteral("exa")));
+    QVERIFY(queryHex->toPlainText().contains(QStringLiteral("mple.test")));
     QVERIFY(queryHex->toPlainText() != responseHex->toPlainText());
 }
 

@@ -80,6 +80,7 @@ jobs:
             decodesCnameMxAndSrvRecords \
             keepsMalformedRecordRdataOpaque \
             filtersDecodedFieldsAndHexDump \
+            hexDumpRemainsLeftToRightUnderRtl \
             filtersMaximumSizePacket
           do
             echo "Running Query Inspector test case: $test_case"
