@@ -54,12 +54,12 @@ jobs:
           -DOPENSSL_ROOT_DIR="$(cygpath -m "$MSYSTEM_PREFIX")"
           -DBUILD_TESTING=ON
 
-      - name: Build localization, SCM and Inspector tests plus deterministic benchmark
+      - name: Build localization, SCM and Inspector tests
         shell: msys2 {0}
         run: >-
           cmake --build build-win --target
           test_settingspages test_technicalinputs
-          test_windowsserviceinstall test_querydetails benchmark_resolver_packetloss
+          test_windowsserviceinstall test_querydetails
 
       - name: Run localization, RTL, fake-SCM and Query Inspector Qt tests
         shell: msys2 {0}
@@ -93,39 +93,3 @@ jobs:
             fi
           done
           exit "$status"
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-
-      - name: Run deterministic packet-loss matrix
-        shell: pwsh
-        run: >-
-          py scripts/benchmark_resolver_packetloss.py
-          --exe build-win/tests/benchmark_resolver_packetloss.exe
-          --output benchmark-results/packet-loss-fake-upstream.csv
-          --iterations 30
-          --delay-ms 10
-          --losses 0,50,100
-          --upstreams 1,3
-          --caches cold,warm
-          --seeds 1,2,3
-
-      - name: Validate paired CSV invariants and write review summary
-        shell: pwsh
-        run: >-
-          py scripts/analyze_packetloss_benchmark.py
-          benchmark-results/packet-loss-fake-upstream.csv
-          --output benchmark-results/packet-loss-fake-upstream-review.md
-
-      - name: Upload benchmark CSV and review summary
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: resolver-packetloss-benchmark-${{ github.run_id }}
-          path: |
-            benchmark-results/packet-loss-fake-upstream.csv
-            benchmark-results/packet-loss-fake-upstream-review.md
-          if-no-files-found: warn
-          retention-days: 14

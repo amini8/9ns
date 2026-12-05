@@ -121,12 +121,12 @@ ctest --test-dir build-win -R '^(test_settingspages|test_technicalinputs)$' --ou
 
 ### Windows service, Query Inspector and packet-loss validation
 
-The Windows CI workflow also builds and runs the fake-SCM service-install tests,
-the offscreen `QueryDetailsDialog` widget test, and the deterministic fake-upstream
-resolver benchmark. The Inspector test covers separate packet views, decoded
-CNAME/MX/SRV data (including compressed names), malformed RDATA bounds, and live
-decoded-field/hex-dump filtering, including a 65,535-byte packet stress case. To run
-these targets locally in an MSYS2 UCRT64 shell:
+The Windows CI workflow builds and runs the fake-SCM service-install tests and
+the offscreen `QueryDetailsDialog` widget test. The Inspector test covers
+separate packet views, decoded CNAME/MX/SRV data (including compressed names),
+malformed RDATA bounds, and live decoded-field/hex-dump filtering, including
+a 65,535-byte packet stress case. To build those tests and the local-only
+deterministic fake-upstream benchmark in an MSYS2 UCRT64 shell:
 
 ```bash
 cmake -S . -B build-win -G Ninja -DCMAKE_BUILD_TYPE=Release -DOPENSSL_ROOT_DIR=<msys64>/ucrt64 -DBUILD_TESTING=ON
@@ -138,7 +138,7 @@ Then run the matrix from PowerShell (or invoke it with Python from another shell
 
 ```powershell
 py scripts/benchmark_resolver_packetloss.py `
-  --exe build-win/tests/benchmark_resolver_packetloss.exe `
+  --exe build-win/benchmark_resolver_packetloss.exe `
   --output build-win/packet-loss-fake-upstream.csv
 py scripts/analyze_packetloss_benchmark.py `
   build-win/packet-loss-fake-upstream.csv `
