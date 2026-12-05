@@ -11,7 +11,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_AUTORCC ON)
 
-find_package(Qt6 6.5 REQUIRED COMPONENTS Widgets Svg)
+find_package(Qt6 6.5 REQUIRED COMPONENTS Widgets Svg LinguistTools)
 find_package(OpenSSL REQUIRED)
 
 # libsodium: vcpkg ships a CMake package. MSYS2 and other MinGW builds ship only
@@ -58,10 +58,12 @@ qt_add_executable(9ns WIN32
     src/core/Rules.cpp
     src/core/SystemDns.cpp
     src/core/WindowsService.cpp
+    src/core/WindowsServiceInstall.cpp
     src/transports/DnsCryptUpstream.cpp
     src/transports/DoqUpstream.cpp
     src/transports/DotUpstream.cpp
     src/transports/OdohUpstream.cpp
+    src/transports/PlainUpstream.cpp
     src/transports/ProxyTunnel.cpp
     src/transports/Stamp.cpp
     src/transports/Upstream.cpp
@@ -74,8 +76,9 @@ qt_add_executable(9ns WIN32
     src/ui/PublicResolversDialog.cpp
     src/ui/PublicResolversProduction.cpp
     src/ui/QueryDetailsDialog.cpp
-    src/ui/QueryLogFilterProxyModel.cpp
     src/ui/QueryLogModel.cpp
+    src/ui/QueryLogFilterProxyModel.cpp
+    src/ui/Localization.cpp
     src/ui/ResolverJobs.cpp
     src/ui/RuleDialog.cpp
     src/ui/ServerDialog.cpp
@@ -90,6 +93,29 @@ qt_add_executable(9ns WIN32
     src/main.cpp
     src/resources/resources.qrc
 )
+
+set(NS9_TRANSLATION_TS_FILES
+    translations/9ns_de.ts
+    translations/9ns_ar.ts
+    translations/9ns_fa.ts
+    translations/9ns_zh_CN.ts
+    translations/9ns_ko.ts
+    translations/9ns_ja.ts
+    translations/9ns_es.ts
+    translations/9ns_ru.ts
+    translations/9ns_hi.ts
+    translations/9ns_ms.ts
+    translations/9ns_hy.ts
+    translations/9ns_tr.ts
+    translations/9ns_fr.ts
+)
+qt_add_translations(9ns TS_FILES ${NS9_TRANSLATION_TS_FILES})
+
+set(NS9_TRANSLATION_QM_FILES)
+foreach(translation_file IN LISTS NS9_TRANSLATION_TS_FILES)
+    get_filename_component(translation_name "${translation_file}" NAME_WE)
+    list(APPEND NS9_TRANSLATION_QM_FILES "${CMAKE_CURRENT_BINARY_DIR}/${translation_name}.qm")
+endforeach()
 
 target_include_directories(9ns PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
 

@@ -36,6 +36,8 @@ void RuleDialog::buildUi(const std::vector<InterfaceInfo>& interfaces) {
     nameEdit_->setText(QString::fromStdString(rule_.name));
 
     hostnamesEdit_ = new QPlainTextEdit(this);
+    hostnamesEdit_->setObjectName(QStringLiteral("ruleHostnames"));
+    hostnamesEdit_->setLayoutDirection(Qt::LeftToRight);
     hostnamesEdit_->setPlaceholderText(tr("Enter domain names or wildcard masks, one per line or separated by semicolon.\n"
                                           "Examples: *.example.com, *.corp.lan, tracker.*, *"));
     QStringList hostList;
@@ -51,6 +53,8 @@ void RuleDialog::buildUi(const std::vector<InterfaceInfo>& interfaces) {
     // Hosts file row
     auto* hostsLayout = new QHBoxLayout();
     hostsFileEdit_ = new QLineEdit(this);
+    hostsFileEdit_->setObjectName(QStringLiteral("ruleHostsFile"));
+    hostsFileEdit_->setLayoutDirection(Qt::LeftToRight);
     hostsFileEdit_->setText(QString::fromStdString(rule_.hostsFile));
     hostsFileEdit_->setPlaceholderText(tr("Optional path to /etc/hosts format blocklist"));
     browseHostsBtn_ = new QPushButton(tr("Browse..."), this);
@@ -72,10 +76,10 @@ void RuleDialog::buildUi(const std::vector<InterfaceInfo>& interfaces) {
     // Target (Server or Pool)
     targetCombo_ = new QComboBox(this);
     for (const auto& p : pools_) {
-        targetCombo_->addItem(QStringLiteral("[Pool] ") + QString::fromStdString(p.name), QString::fromStdString(p.name));
+        targetCombo_->addItem(tr("[Pool] %1").arg(QString::fromStdString(p.name)), QString::fromStdString(p.name));
     }
     for (const auto& u : upstreams_) {
-        targetCombo_->addItem(QStringLiteral("[Server] ") + QString::fromStdString(u.name), QString::fromStdString(u.name));
+        targetCombo_->addItem(tr("[Server] %1").arg(QString::fromStdString(u.name)), QString::fromStdString(u.name));
     }
     const std::string initialTarget = !rule_.target.empty() ? rule_.target : rule_.upstream;
     int targetIdx = targetCombo_->findData(QString::fromStdString(initialTarget));
@@ -92,6 +96,8 @@ void RuleDialog::buildUi(const std::vector<InterfaceInfo>& interfaces) {
 
     // Local IP
     localIpEdit_ = new QLineEdit(this);
+    localIpEdit_->setObjectName(QStringLiteral("ruleLocalIp"));
+    localIpEdit_->setLayoutDirection(Qt::LeftToRight);
     localIpEdit_->setText(QString::fromStdString(rule_.localIp));
     localIpEdit_->setPlaceholderText(tr("e.g. 192.168.1.100 or ::1"));
 
@@ -115,6 +121,7 @@ void RuleDialog::buildUi(const std::vector<InterfaceInfo>& interfaces) {
     // Query Type
     queryTypeCombo_ = new QComboBox(this);
     queryTypeCombo_->setObjectName(QStringLiteral("queryTypeCombo"));
+    queryTypeCombo_->setLayoutDirection(Qt::LeftToRight);
     for (const auto& type : QStringList{QStringLiteral("ANY"), QStringLiteral("A"), QStringLiteral("AAAA"),
                                        QStringLiteral("PTR"), QStringLiteral("CNAME"), QStringLiteral("MX"),
                                        QStringLiteral("TXT"), QStringLiteral("SRV")}) {

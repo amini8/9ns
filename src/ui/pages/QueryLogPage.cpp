@@ -39,10 +39,12 @@ QueryLogPage::QueryLogPage(QWidget* parent) : QWidget(parent) {
     statusFilter_ = new QComboBox(this);
     statusFilter_->setAccessibleName(tr("Status filter"));
     statusFilter_->addItem(tr("All"), QString());
-    for (const QString& status : {QStringLiteral("Resolved"), QStringLiteral("Cached"), QStringLiteral("Blocked"),
-                                  QStringLiteral("Local"), QStringLiteral("Error"), QStringLiteral("Bogus")}) {
-        statusFilter_->addItem(status, status);
-    }
+    statusFilter_->addItem(tr("Resolved"), QStringLiteral("Resolved"));
+    statusFilter_->addItem(tr("Cached"), QStringLiteral("Cached"));
+    statusFilter_->addItem(tr("Blocked"), QStringLiteral("Blocked"));
+    statusFilter_->addItem(tr("Local"), QStringLiteral("Local"));
+    statusFilter_->addItem(tr("Error"), QStringLiteral("Error"));
+    statusFilter_->addItem(tr("Bogus"), QStringLiteral("Bogus"));
     statusLabel->setBuddy(statusFilter_);
     connect(statusFilter_, &QComboBox::currentIndexChanged, this, [this] {
         emit statusFilterChanged(statusFilter_->currentData().toString());
@@ -68,7 +70,7 @@ QueryLogPage::QueryLogPage(QWidget* parent) : QWidget(parent) {
     tableView_->setWordWrap(false);
     tableView_->setAccessibleName(tr("Query log"));
     tableView_->horizontalHeader()->setStretchLastSection(false);
-    connect(tableView_, &QTableView::doubleClicked, this, &QueryLogPage::inspectIndex);
+    connect(tableView_, &QTableView::activated, this, &QueryLogPage::inspectIndex);
 
     // Context actions operate on the snapshot taken when the menu opens, so
     // incoming rows or eviction cannot retarget them.

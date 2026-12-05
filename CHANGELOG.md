@@ -1,0 +1,19 @@
+# Changelog
+
+Notable changes to 9NS are recorded here.
+
+## [1.2.0] - 2026-12-05
+
+### Added
+
+- Added a language selector with saved preference and English fallback, plus translations for German, Arabic, Persian, Chinese, Korean, Japanese, Spanish, Russian, Hindi, Malay, Armenian, Turkish, and French.
+- Added right-to-left layout support for Arabic and Persian, with explicit left-to-right direction on supported technical address and input fields.
+- Expanded the DNS Query Inspector with separate query/response views, CNAME, MX, and SRV decoding, raw packet hex, and decoded-field and hex-dump filters.
+- Routed proxied plain-DNS queries through SOCKS5 and HTTP CONNECT TCP tunnels without falling back to direct UDP; added negotiation-failure and authentication-rejection regression tests.
+- Made A/AAAA block rules family-scoped and allow an available IPv4 answer after transient AAAA lookup failures, while keeping security and malformed-response failures fail-closed.
+
+### Improved
+
+- Hardened Windows service install, rollback, and lifecycle handling, with expanded fake-SCM regression coverage.
+- Added resolver packet-loss benchmark tooling and Windows/MSYS2 UCRT64 validation for translation extraction, localization, RTL, service-install, and Query Inspector targets.
+- Updated native installer, MSI, package output names, and documentation to version 1.2.0.

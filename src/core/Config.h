@@ -47,6 +47,9 @@ struct ForwardProxyConfig {
     uint16_t port = 1080;
     std::string username;
     std::string password;
+    uint16_t maxClients = 128;
+    uint16_t idleTimeoutSeconds = 120;
+    bool allowPlainHttp = true; 
 };
 
 struct UpstreamProxyConfig {

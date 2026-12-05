@@ -2,6 +2,7 @@
 
 #include <QBrush>
 #include <QColor>
+#include <QCoreApplication>
 #include <QThread>
 
 namespace {
@@ -43,14 +44,24 @@ std::string formatRcodeName(uint8_t rcode) {
     }
 }
 
-std::string formatDnsSecName(DnsSecStatus status) {
+QString formatDnsSecName(DnsSecStatus status) {
     switch (status) {
-        case DnsSecStatus::Secure: return "Secure";
-        case DnsSecStatus::Insecure: return "Insecure";
-        case DnsSecStatus::Bogus: return "Bogus";
-        case DnsSecStatus::Indeterminate: return "Indeterminate";
-        default: return "Unknown";
+        case DnsSecStatus::Secure: return QCoreApplication::translate("QueryLogModel", "Secure");
+        case DnsSecStatus::Insecure: return QCoreApplication::translate("QueryLogModel", "Insecure");
+        case DnsSecStatus::Bogus: return QCoreApplication::translate("QueryLogModel", "Bogus");
+        case DnsSecStatus::Indeterminate: return QCoreApplication::translate("QueryLogModel", "Indeterminate");
+        default: return QCoreApplication::translate("QueryLogModel", "Unknown");
     }
+}
+
+QString formatActionName(const std::string& action) {
+    if (action == "Resolved") return QCoreApplication::translate("QueryLogModel", "Resolved");
+    if (action == "Cached") return QCoreApplication::translate("QueryLogModel", "Cached");
+    if (action == "Blocked") return QCoreApplication::translate("QueryLogModel", "Blocked");
+    if (action == "Local") return QCoreApplication::translate("QueryLogModel", "Local");
+    if (action == "Error") return QCoreApplication::translate("QueryLogModel", "Error");
+    if (action == "Bogus") return QCoreApplication::translate("QueryLogModel", "Bogus");
+    return QString::fromStdString(action);
 }
 
 }  // namespace
@@ -89,6 +100,9 @@ QVariant QueryLogModel::data(const QModelIndex& index, int role) const {
     if (role == SortLatency) {
         return static_cast<qlonglong>(ev.latencyMs);
     }
+    if (role == ActionFilterRole && index.column() == ColAction) {
+        return QString::fromStdString(ev.action);
+    }
 
     if (role == Qt::DisplayRole) {
         switch (index.column()) {
@@ -103,13 +117,13 @@ QVariant QueryLogModel::data(const QModelIndex& index, int role) const {
             case ColTarget:
                 return QString::fromStdString(!ev.usedServer.empty() ? ev.usedServer : ev.target);
             case ColAction:
-                return QString::fromStdString(ev.action);
+                return formatActionName(ev.action);
             case ColRcode:
                 return QString::fromStdString(formatRcodeName(ev.rcode));
             case ColLatency:
                 return QString::number(ev.latencyMs) + QStringLiteral(" ms");
             case ColDnsSec:
-                return QString::fromStdString(formatDnsSecName(ev.dnssec));
+                return formatDnsSecName(ev.dnssec);
             default:
                 return {};
         }

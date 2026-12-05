@@ -38,7 +38,12 @@ or `Ctrl+1`–`Ctrl+6`:
 
 1. **Overview** - protection summary, live metrics and last-tested upstream latency.
 2. **Query Log** - bounded live query history with domain search (`Ctrl+F`), status
-   filter, numeric latency sorting and right-click block/bypass/inspect.
+   filter, numeric latency sorting and right-click block/bypass/inspect. The DNS
+   Query Inspector separates event summary, request and response, with decoded
+   sections (including CNAME targets, MX preference/exchange and SRV priority/
+   weight/port/target), raw hex, and explicit missing/malformed-packet states.
+   Search decoded fields or filter hex/ASCII/offset lines within each packet view;
+   hex filtering is debounced and highlights the first match on each visible line.
 3. **Servers & Pools** - upstreams, pools, the default target, and inline tests.
 4. **Rules** - first-match routing and blocking rules with keyboard reordering.
 5. **Settings** - listener/cache, security, background operation, logging and the optional local forwarding proxy.
@@ -93,8 +98,20 @@ Group multiple upstream servers with intelligent routing strategies:
   ```cmd
   9ns.exe --install-service
   9ns.exe --uninstall-service
+  9ns.exe --start-service
+  9ns.exe --stop-service
+  9ns.exe --enable-service-autostart
+  9ns.exe --disable-service-autostart
   9ns.exe --service
   ```
+- Disabling automatic startup changes the service to **Manual**; it does not stop an
+  already-running service or prevent a later explicit start. Start/stop commands wait
+  for SCM to confirm the requested state.
+- Installation checks that an existing service name points to this executable before
+  updating its description; a conflicting registration is left untouched. If setup
+  fails for a newly created service, the installer requests rollback and reports
+  whether deletion was requested or its final state is unknown. Windows may defer
+  physical removal until the service is stopped and its handles are closed.
 
 ### 7. Public Resolvers & Relays Browser
 - Directly synchronizes with official repositories:
@@ -151,8 +168,10 @@ application traffic through that proxy. Port `0` selects `1080` for SOCKS5 or
 `8080` for HTTP. DoH/ODoH use WinHTTP and require an HTTP proxy, not SOCKS5;
 bootstrap-IP pinning is skipped in that mode because the proxy reaches the target.
 Plain DNS uses TCP when proxying, and DoT uses a tunnel. Unsupported combinations
-are rejected rather than silently falling back to direct DNS. DoQ and UDP-only
-DNSCrypt cannot traverse an upstream proxy.
+are rejected rather than silently falling back to direct DNS; DNS query failures
+also do not fall back to direct connections. The proxy's own hostname may be
+resolved by the system outside the tunnel. DoQ and all DNSCrypt upstreams are
+unsupported with an upstream proxy.
 
 ### 10. Configuration Reference
 
@@ -173,13 +192,19 @@ provided in [`src/config/config.example.json`](src/config/config.example.json).
 
 ## Build
 
-Build from an MSYS2 MinGW64 shell (CMake + Ninja; Qt 6.5+, OpenSSL, libsodium,
+Build from an MSYS2 UCRT64 shell (CMake + Ninja; Qt 6.5+, OpenSSL, libsodium,
 nlohmann-json):
 
 ```bash
-cmake -S . -B build-win -G Ninja -DCMAKE_BUILD_TYPE=Release -DOPENSSL_ROOT_DIR=<msys64>/mingw64
+cmake -S . -B build-win -G Ninja -DCMAKE_BUILD_TYPE=Release -DOPENSSL_ROOT_DIR=<msys64>/ucrt64
 cmake --build build-win
 ```
+
+On Linux, [`scripts/setup-mxe-cross.sh`](scripts/setup-mxe-cross.sh) builds the
+MXE Qt 6 dependencies, cross-compiles the project and tests, and runs CTest under
+Wine. Its first MXE build is heavyweight; see
+[CONTRIBUTING.md](CONTRIBUTING.md#linux-to-windows-cross-compilation) for
+prerequisites and reuse options.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md#building-and-testing) for the full
 development, test and packaging workflow.
@@ -188,7 +213,7 @@ development, test and packaging workflow.
 
 ## Windows installer
 
-The native `9NS-Setup-1.1.0.exe` installs for all users and requests administrator
+The native `9NS-Setup-1.2.0.exe` installs for all users and requests administrator
 rights. Its wizard includes the license, Typical or Custom setup, installation
 folder, components, a review of choices, progress details and a completion report.
 Typical setup uses the current defaults; Custom exposes each choice. Fresh
@@ -226,7 +251,7 @@ never launches the app, even if `/launch=yes` is supplied. UAC elevation is not
 bypassed. For example:
 
 ```powershell
-$setup = Start-Process -FilePath .\9NS-Setup-1.1.0.exe -ArgumentList @(
+$setup = Start-Process -FilePath .\9NS-Setup-1.2.0.exe -ArgumentList @(
     '/silent', '/acceptlicense', '/service=yes', '/driver=no',
     '/desktop=no', '/startmenu=yes'
 ) -Wait -PassThru
@@ -263,7 +288,7 @@ Exit codes: `0` success; `1` installation/log failure; `2` invalid command line;
 or driver was installed successfully.
 
 Build with `python scripts/package_windows.py` followed by
-`python scripts/create_setup.py` from the MSYS2 MinGW64 shell. Rebuild the portable
+`python scripts/create_setup.py` from the MSYS2 UCRT64 shell. Rebuild the portable
 ZIP first after application changes: the setup generator reuses an existing ZIP.
 These wizard and command-line options apply to the native installer, not the
 separate optional Inno Setup script.

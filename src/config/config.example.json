@@ -14,7 +14,10 @@
     "enabled": false,
     "port": 1080,
     "username": "",
-    "password": ""
+    "password": "",
+    "max_clients": 128,
+    "idle_timeout_s": 120,
+    "allow_plain_http": true
   },
   "upstream_proxy": {
     "enabled": false,

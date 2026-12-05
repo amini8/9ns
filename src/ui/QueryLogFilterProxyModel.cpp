@@ -33,7 +33,7 @@ void QueryLogFilterProxyModel::setStatusFilter(const QString& status) {
 bool QueryLogFilterProxyModel::filterAcceptsRow(int sourceRow, const QModelIndex& sourceParent) const {
     if (!status_.isEmpty()) {
         const QModelIndex actionIdx = sourceModel()->index(sourceRow, QueryLogModel::ColAction, sourceParent);
-        if (sourceModel()->data(actionIdx, Qt::DisplayRole).toString() != status_) {
+        if (sourceModel()->data(actionIdx, QueryLogModel::ActionFilterRole).toString() != status_) {
             return false;
         }
     }

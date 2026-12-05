@@ -17,13 +17,13 @@ DIST_DIR = os.path.join(ROOT_DIR, "dist")
 ZIP_PKG = os.path.join(DIST_DIR, "9ns-windows-x64.zip")
 INSTALLER_DIR = os.path.join(ROOT_DIR, "src", "installer")
 # Keep in step with kAppVersion in src/installer/setup.cpp and packaging/9ns.wxs.
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 SETUP_EXE = os.path.join(DIST_DIR, f"9NS-Setup-{VERSION}.exe")
 
 WINDRES = shutil.which("windres")
 CXX = shutil.which("g++")
 if not WINDRES or not CXX:
-    sys.exit("Error: windres/g++ not found. Run from the MSYS2 MinGW64 shell (mingw64/bin first on PATH).")
+    sys.exit("Error: windres/g++ not found. Run from the MSYS2 UCRT64 shell (ucrt64/bin first on PATH).")
 
 def main():
     print("=== 9NS Windows Setup Installer Generator ===")

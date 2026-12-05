@@ -111,6 +111,12 @@ void Resolver::setEventSink(EventSink sink) {
 }
 
 dns::Bytes Resolver::resolve(const dns::Bytes& query, const dns::Query& parsed, const std::string& clientIp) {
+    return resolveInternal(query, parsed, clientIp, nullptr);
+}
+
+dns::Bytes Resolver::resolveInternal(const dns::Bytes& query, const dns::Query& parsed,
+                                     const std::string& clientIp, QueryOutcome* outcome) {
+    if (outcome) *outcome = QueryOutcome::Normal;
     const auto startTime = std::chrono::steady_clock::now();
     ResolveEvent event;
     event.clientIp = clientIp;
@@ -176,11 +182,13 @@ dns::Bytes Resolver::resolve(const dns::Bytes& query, const dns::Query& parsed, 
 
     // Rejects a response whose DNSSEC status is Bogus unless the rule opts out.
     // Applies to cache hits and fresh replies alike.
-    auto enforceDnssec = [this, &event, &emitEvent, &query, &parsed, rule](DnsSecStatus status) -> dns::Bytes {
+    auto enforceDnssec = [this, &event, &emitEvent, &query, &parsed, &rule,
+                          outcome](DnsSecStatus status) -> dns::Bytes {
         if (config_.dnssecValidation && status == DnsSecStatus::Bogus &&
             (!rule || rule->dnssecMode != "ignore")) {
             logger_.log(Logger::Level::Error, "DNSSEC validation failed (Bogus) for " + parsed.name);
             event.action = "Bogus";
+            if (outcome) *outcome = QueryOutcome::SecurityFailure;
             return dns::makeErrorResponse(query, parsed, dns::kRcodeServFail);
         }
         return {};
@@ -232,6 +240,9 @@ dns::Bytes Resolver::resolve(const dns::Bytes& query, const dns::Query& parsed, 
     event.usedServer = usedServer;
 
     if (!success || !dns::isResponseFor(response, query)) {
+        if (outcome) {
+            *outcome = success ? QueryOutcome::MalformedFailure : QueryOutcome::TransientFailure;
+        }
         event.action = "Error";
         logger_.log(Logger::Level::Error, "target '" + target + "' failed for " + parsed.name + ": " +
                                               (error.empty() ? std::string("bad reply") : error));
@@ -263,34 +274,70 @@ dns::Bytes Resolver::resolve(const dns::Bytes& query, const dns::Query& parsed, 
 LookupVerdict Resolver::resolveAddresses(const std::string& name, const std::string& clientIp,
                                         std::vector<std::string>& addresses) {
     addresses.clear();
-    // A block rule is honoured without an upstream query, so a blocked name is never
-    // contacted. Without this check the null_ip/nxdomain replies would look resolvable.
-    const RuleConfig* rule = rules_.find(name, dns::kTypeA);
-    if (rule && rule->action == "block") {
-        logger_.log(Logger::Level::Debug, "forward proxy refused blocked name " + name + " (" + rule->blockMode + ")");
-        return LookupVerdict::Blocked;
-    }
-
     // A "bypass" rule has no meaning for a CONNECT target, so it resolves normally.
-    // A "local" rule needs no special case: resolve() already synthesises the static IP.
+    // A "local" rule needs no special case: resolve() already synthesises the static IP. 
+    // Query-type block rules apply to that address family only
+    // Another family may still provide a safe target.
+    bool blockedFamily = false;
+    bool transientIpv6Failure = false;
     for (const uint16_t type : {dns::kTypeA, dns::kTypeAaaa}) {
         const dns::Bytes query = makeQuery(nextQueryId(), name, type);
-        if (query.empty()) return LookupVerdict::Failed;
-        dns::Query parsed;
-        if (!dns::parseQuery(query, parsed)) return LookupVerdict::Failed;
-        const dns::Bytes reply = resolve(query, parsed, clientIp);
-        if (reply.empty()) return LookupVerdict::Blocked;  // block_mode "drop"
-        uint8_t rcode = dns::kRcodeNoError;
-        if (!dns::responseCode(reply, rcode)) return LookupVerdict::Failed;
-        if (rcode == dns::kRcodeNxDomain || rcode == dns::kRcodeRefused) {
-            if (addresses.empty()) return LookupVerdict::NotFound;
-            break;
+        if (query.empty()) {
+            addresses.clear();
+            return LookupVerdict::Failed;
         }
-        if (rcode != dns::kRcodeNoError) return LookupVerdict::Failed;
+        dns::Query parsed;
+        if (!dns::parseQuery(query, parsed)) {
+            addresses.clear();
+            return LookupVerdict::Failed;
+        }
+        const RuleConfig* rule = rules_.find(name, type);
+        QueryOutcome queryOutcome = QueryOutcome::Normal;
+        const dns::Bytes reply = resolveInternal(query, parsed, clientIp, &queryOutcome);
+        if (rule && rule->action == "block") {
+            blockedFamily = true;
+            continue;
+        }
+        if (reply.empty()) {
+            if (type == dns::kTypeAaaa && !addresses.empty() &&
+                queryOutcome == QueryOutcome::TransientFailure) {
+                transientIpv6Failure = true;
+                continue;
+            }
+            addresses.clear();
+            return LookupVerdict::Failed;
+        }
+        uint8_t rcode = dns::kRcodeNoError;
+        if (!dns::responseCode(reply, rcode)) {
+            addresses.clear();
+            return LookupVerdict::Failed;
+        }
+        if (rcode == dns::kRcodeNxDomain || rcode == dns::kRcodeRefused) {
+            continue;
+        }
+        if (rcode == dns::kRcodeServFail &&
+            (queryOutcome == QueryOutcome::Normal || queryOutcome == QueryOutcome::TransientFailure) &&
+            type == dns::kTypeAaaa && !addresses.empty()) {
+            transientIpv6Failure = true;
+            continue;
+        }
+        if (rcode != dns::kRcodeNoError) {
+            addresses.clear();
+            return LookupVerdict::Failed;
+        }
         std::vector<std::string> found;
-        if (!collectAddresses(reply, type, found)) return LookupVerdict::Failed;
-        if (allUnspecified(found)) return LookupVerdict::Blocked;  // block_mode "null_ip"
+        if (!collectAddresses(reply, type, found)) {
+            addresses.clear();
+            return LookupVerdict::Failed;
+        }
+        if (allUnspecified(found)) {
+            blockedFamily = true;  
+            continue;
+        }
         addresses.insert(addresses.end(), found.begin(), found.end());
     }
-    return addresses.empty() ? LookupVerdict::NotFound : LookupVerdict::Allowed;
+    if (!addresses.empty()) {
+        return transientIpv6Failure ? LookupVerdict::PartialAllowed : LookupVerdict::Allowed;
+    }
+    return blockedFamily ? LookupVerdict::Blocked : LookupVerdict::NotFound;
 }

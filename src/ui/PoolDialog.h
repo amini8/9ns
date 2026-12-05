@@ -48,6 +48,7 @@ private slots:
 
 private:
     void buildUi();
+    void updateMoveButtonState();
 
     PoolConfig& pool_;
     const std::vector<UpstreamConfig>& upstreams_;

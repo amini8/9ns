@@ -169,7 +169,6 @@ QString applicationStyleSheet() {
             background-color: #FFFFFF;
             border: 1px solid #E2E8F0;
             border-radius: 8px;
-            outline: none;
         }
         QListWidget::item { padding: 10px 12px; border-radius: 6px; color: #334155; }
         QListWidget::item:hover { background-color: #F1F5F9; }

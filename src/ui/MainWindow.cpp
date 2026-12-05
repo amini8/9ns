@@ -134,6 +134,7 @@ MainWindow::MainWindow(Logger& logger, Engine& engine, std::filesystem::path con
         showError(tr("Cannot open log file: %1").arg(logError_));
     }
     setupTrayIcon();
+    refreshWindowsServiceStatus();
 
     // Stats timer
     metricsTimer_ = new QTimer(this);
@@ -226,10 +227,10 @@ void MainWindow::buildMenuBar() {
 
     // Logs submenu under Configuration
     auto* logsMenu = cfgMenu->addMenu(QIcon(QStringLiteral(":/icons/system-log.svg")), tr("&Logs"));
-    logsMenu->addAction(QIcon(QStringLiteral(":/icons/query-log.svg")), tr("View &Live Query Log"), QKeySequence(Qt::CTRL | Qt::Key_2), this, [this] {
+    queryLogPageAction_ = logsMenu->addAction(QIcon(QStringLiteral(":/icons/query-log.svg")), tr("View &Live Query Log"), QKeySequence(Qt::CTRL | Qt::Key_2), this, [this] {
         sidebar_->setCurrentRow(1);
     });
-    logsMenu->addAction(QIcon(QStringLiteral(":/icons/system-log.svg")), tr("View &System Diagnostics Log"), QKeySequence(Qt::CTRL | Qt::Key_6), this, [this] {
+    systemLogPageAction_ = logsMenu->addAction(QIcon(QStringLiteral(":/icons/system-log.svg")), tr("View &System Diagnostics Log"), QKeySequence(Qt::CTRL | Qt::Key_6), this, [this] {
         sidebar_->setCurrentRow(5);
     });
     logsMenu->addSeparator();
@@ -269,7 +270,7 @@ void MainWindow::buildHeaderCard(QVBoxLayout* mainLayout) {
 
     auto* titleCol = new QVBoxLayout();
     titleCol->setSpacing(0);
-    auto* titleLabel = new QLabel(QStringLiteral("<b style='font-size: 15px; color: #0F172A;'>9NS</b> <span style='font-size: 11px; color: #64748B;'>v1.1.0</span>"), headerCard);
+    auto* titleLabel = new QLabel(QStringLiteral("<b style='font-size: 15px; color: #0F172A;'>9NS</b> <span style='font-size: 11px; color: #64748B;'>v1.2.0</span>"), headerCard);
     auto* subLabel = new QLabel(tr("Encrypted DNS Client & System Protection"), headerCard);
     subLabel->setStyleSheet(QStringLiteral("color: #64748B; font-size: 11px;"));
     titleCol->addWidget(titleLabel);
@@ -373,8 +374,8 @@ void MainWindow::buildUi() {
         "  border: 1px solid #E2E8F0;"
         "  border-radius: 8px;"
         "  padding: 6px;"
-        "  outline: none;"
         "}"
+        "#sidebar:focus { border: 2px solid palette(highlight); }"
         "#sidebar::item {"
         "  padding: 10px 12px;"
         "  border-radius: 6px;"
@@ -387,6 +388,9 @@ void MainWindow::buildUi() {
         "  color: #FFFFFF;"
         "  font-weight: bold;"
         "}"));
+    if (Theme::isHighContrast()) {
+        sidebar_->setStyleSheet(QString());
+    }
 
     auto addSidebarEntry = [this](const QString& label, const QIcon& icon, const QString& key) {
         auto* item = new QListWidgetItem(icon, label, sidebar_);
@@ -475,11 +479,11 @@ void MainWindow::buildUi() {
         addAction(action);
     };
     addPageAction(tr("Overview"), QKeySequence(Qt::CTRL | Qt::Key_1), 0);
-    addPageAction(tr("Query Log"), QKeySequence(Qt::CTRL | Qt::Key_2), 1);
+    addAction(queryLogPageAction_);
     addPageAction(tr("Servers && Pools"), QKeySequence(Qt::CTRL | Qt::Key_3), 2);
     addPageAction(tr("Rules"), QKeySequence(Qt::CTRL | Qt::Key_4), 3);
     addPageAction(tr("Settings"), QKeySequence(Qt::CTRL | Qt::Key_5), 4);
-    addPageAction(tr("System Log"), QKeySequence(Qt::CTRL | Qt::Key_6), 5);
+    addAction(systemLogPageAction_);
 
     QAction* findAction = new QAction(tr("Find in Query Log"), this);
     findAction->setShortcut(QKeySequence::Find);
@@ -541,6 +545,11 @@ void MainWindow::wirePages() {
     connect(settingsPage_, &SettingsPage::reloadRequested, this, &MainWindow::onReloadConfig);
     connect(settingsPage_, &SettingsPage::installServiceRequested, this, &MainWindow::installWindowsService);
     connect(settingsPage_, &SettingsPage::uninstallServiceRequested, this, &MainWindow::uninstallWindowsService);
+    connect(settingsPage_, &SettingsPage::startServiceRequested, this, &MainWindow::startWindowsService);
+    connect(settingsPage_, &SettingsPage::stopServiceRequested, this, &MainWindow::stopWindowsService);
+    connect(settingsPage_, &SettingsPage::enableServiceAutostartRequested, this, &MainWindow::enableWindowsServiceAutostart);
+    connect(settingsPage_, &SettingsPage::disableServiceAutostartRequested, this, &MainWindow::disableWindowsServiceAutostart);
+    connect(settingsPage_, &SettingsPage::refreshServiceStatusRequested, this, &MainWindow::refreshWindowsServiceStatus);
     connect(settingsPage_, &SettingsPage::openDataFolderRequested, this, &MainWindow::onOpenLogFolder);
 
     // System Log
@@ -751,11 +760,11 @@ void MainWindow::refreshPools() {
 void MainWindow::refreshDefaultTargetCombo() {
     QList<QPair<QString, QString>> targets;
     for (const auto& p : draft().pools) {
-        targets.append({QStringLiteral("[Pool] ") + QString::fromStdString(p.name),
+        targets.append({tr("[Pool] %1").arg(QString::fromStdString(p.name)),
                         QString::fromStdString(p.name)});
     }
     for (const auto& u : draft().upstreams) {
-        targets.append({QStringLiteral("[Server] ") + QString::fromStdString(u.name),
+        targets.append({tr("[Server] %1").arg(QString::fromStdString(u.name)),
                         QString::fromStdString(u.name)});
     }
     const std::string cur = !draft().defaultTarget.empty() ? draft().defaultTarget : draft().defaultUpstream;
@@ -920,6 +929,13 @@ void MainWindow::updateState() {
                 : tr("Forward proxy: failed (see System Log)");
             statusText += QStringLiteral(" | ") + forwardStatus;
             if (headerStatusBadge_) headerStatusBadge_->setText(headerStatusBadge_->text() + QStringLiteral(" | ") + forwardStatus);
+        }
+        if (runtimeConfig_.upstreamProxy.enabled) {
+            const QString upstreamStatus = tr("Upstream proxy: %1 %2:%3")
+                .arg(QString::fromStdString(runtimeConfig_.upstreamProxy.type))
+                .arg(QString::fromStdString(runtimeConfig_.upstreamProxy.address))
+                .arg(runtimeConfig_.upstreamProxy.port);
+            statusText += QStringLiteral(" | ") + upstreamStatus;
         }
         if (overviewPage_) {
             overviewPage_->setProtectionSummary(statusText);
@@ -1219,6 +1235,7 @@ void MainWindow::installWindowsService() {
     } else {
         showError(tr("Failed to install service: ") + QString::fromStdString(err));
     }
+    refreshWindowsServiceStatus();
 }
 
 void MainWindow::uninstallWindowsService() {
@@ -1228,6 +1245,76 @@ void MainWindow::uninstallWindowsService() {
     } else {
         showError(tr("Failed to uninstall service: ") + QString::fromStdString(err));
     }
+    refreshWindowsServiceStatus();
+}
+
+void MainWindow::startWindowsService() {
+    if (engine_.running()) {
+        showError(tr("Stop the desktop DNS engine before starting the background service; both use the same DNS listener."));
+        return;
+    }
+    std::string error;
+    if (!service::startService(service::kServiceName, error))
+        showError(tr("Could not start the 9NS service: ") + QString::fromStdString(error));
+    else
+        showStatus(tr("9NS service is running."));
+    refreshWindowsServiceStatus();
+}
+
+void MainWindow::stopWindowsService() {
+    std::string error;
+    if (!service::stopService(service::kServiceName, error))
+        showError(tr("Could not stop the 9NS service: ") + QString::fromStdString(error));
+    else
+        showStatus(tr("9NS service is stopped."));
+    refreshWindowsServiceStatus();
+}
+
+void MainWindow::enableWindowsServiceAutostart() {
+    std::string error;
+    if (!service::setAutomaticStart(service::kServiceName, true, error))
+        showError(tr("Could not enable automatic startup: ") + QString::fromStdString(error));
+    else
+        showStatus(tr("9NS service will start automatically with Windows."));
+    refreshWindowsServiceStatus();
+}
+
+void MainWindow::disableWindowsServiceAutostart() {
+    std::string error;
+    if (!service::setAutomaticStart(service::kServiceName, false, error))
+        showError(tr("Could not disable automatic startup: ") + QString::fromStdString(error));
+    else
+        showStatus(tr("Automatic startup disabled; the service remains manually startable."));
+    refreshWindowsServiceStatus();
+}
+
+void MainWindow::refreshWindowsServiceStatus() {
+    service::Status status;
+    std::string error;
+    if (!service::queryStatus(service::kServiceName, status, error)) {
+        settingsPage_->setServiceStatus(tr("Service status unavailable: %1").arg(QString::fromStdString(error)));
+        return;
+    }
+    QString state;
+    switch (status.state) {
+        case service::State::NotInstalled: state = tr("Not installed"); break;
+        case service::State::Stopped: state = tr("Stopped"); break;
+        case service::State::StartPending: state = tr("Starting"); break;
+        case service::State::Running: state = tr("Running"); break;
+        case service::State::StopPending: state = tr("Stopping"); break;
+        case service::State::Paused: state = tr("Paused"); break;
+        default: state = tr("Unknown state"); break;
+    }
+    QString startup;
+    switch (status.startType) {
+        case service::StartType::Automatic: startup = tr("Automatic start"); break;
+        case service::StartType::Manual: startup = tr("Manual start"); break;
+        case service::StartType::Disabled: startup = tr("Disabled"); break;
+        case service::StartType::Boot: startup = tr("Boot start"); break;
+        case service::StartType::System: startup = tr("System start"); break;
+        default: startup = tr("Startup policy unavailable"); break;
+    }
+    settingsPage_->setServiceStatus(tr("Windows service: %1 — %2").arg(state, startup));
 }
 
 void MainWindow::appendLog(const QString& line) {
@@ -1365,7 +1452,7 @@ void MainWindow::onAbout() {
     QMessageBox msg(this);
     msg.setWindowTitle(tr("About 9NS"));
     msg.setIconPixmap(QIcon(QStringLiteral(":/icons/9ns-mark.svg")).pixmap(64, 64));
-    msg.setText(tr("<h3>9NS v1.1.0</h3>"
+    msg.setText(tr("<h3>9NS v1.2.0</h3>"
                    "<p>Modern Encrypted System DNS Client & Proxy.</p>"
                    "<ul>"
                    "<li><b>Protocols:</b> Plain DNS, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, Anonymized Relays.</li>"

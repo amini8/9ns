@@ -38,7 +38,9 @@ private slots:
     void poolsAndRulesRoundTrip();
     void proxyBlocksRoundTrip();
     void proxyDefaultsAreOffAndOmitted();
+    void forwardProxyTuningRoundTrip();
     void proxyValidationRejectsBadValues();
+    void typeScopedBlockModesRoundTrip();
     void upstreamProxyRefusesLeakingTransports();
     void missingFileYieldsDefaults();
     void invalidJsonThrows();
@@ -143,6 +145,30 @@ void TestConfig::proxyDefaultsAreOffAndOmitted() {
     QVERIFY(!loadConfig(path).upstreamProxy.enabled);
 }
 
+void TestConfig::forwardProxyTuningRoundTrip() {
+    QTemporaryDir dir;
+    QVERIFY(dir.isValid());
+    const auto path = dir.path().toStdString() + "/config.json";
+    Config config = defaultConfig();
+    config.forwardProxy.enabled = true;
+    config.forwardProxy.maxClients = 64;
+    config.forwardProxy.idleTimeoutSeconds = 300;
+    config.forwardProxy.allowPlainHttp = false;
+    validateConfig(config);
+    saveConfig(path, config);
+    const Config loaded = loadConfig(path);
+    QCOMPARE(loaded.forwardProxy.maxClients, uint16_t(64));
+    QCOMPARE(loaded.forwardProxy.idleTimeoutSeconds, uint16_t(300));
+    QCOMPARE(loaded.forwardProxy.allowPlainHttp, false);
+
+    Config bad = config;
+    bad.forwardProxy.maxClients = 0;
+    QVERIFY_EXCEPTION_THROWN(validateConfig(bad), std::runtime_error);
+    bad.forwardProxy.maxClients = 64;
+    bad.forwardProxy.idleTimeoutSeconds = 4;
+    QVERIFY_EXCEPTION_THROWN(validateConfig(bad), std::runtime_error);
+}
+
 void TestConfig::proxyValidationRejectsBadValues() {
     // The proxy port must not collide with the DNS listener.
     Config collision = defaultConfig();
@@ -174,8 +200,53 @@ void TestConfig::proxyValidationRejectsBadValues() {
     QVERIFY_EXCEPTION_THROWN(validateConfig(zeroPort), std::runtime_error);
 }
 
+void TestConfig::typeScopedBlockModesRoundTrip() {
+    const std::vector<std::string> modes = {"nxdomain", "null_ip", "refused", "drop"};
+    const std::vector<std::string> types = {"A", "AAAA"};
+    QTemporaryDir dir;
+    QVERIFY(dir.isValid());
+
+    for (const std::string& mode : modes) {
+        for (const std::string& type : types) {
+            Config config = defaultConfig();
+            RuleConfig rule;
+            rule.name = "family-block";
+            rule.hostnames = {"blocked.example"};
+            rule.action = "block";
+            rule.blockMode = mode;
+            rule.queryType = type;
+            config.rules.push_back(rule);
+            validateConfig(config);
+
+            const auto path = std::filesystem::path(dir.path().toStdString()) / (mode + "-" + type + ".json");
+            saveConfig(path, config);
+            const Config loaded = loadConfig(path);
+            QCOMPARE(loaded.rules.size(), size_t(1));
+            QCOMPARE(loaded.rules.front().action, std::string("block"));
+            QCOMPARE(loaded.rules.front().blockMode, mode);
+            QCOMPARE(loaded.rules.front().queryType, type);
+        }
+    }
+}
+
 void TestConfig::upstreamProxyRefusesLeakingTransports() {
-    // Fail closed: a transport that would bypass the corporate proxy is a leak, not a warning.
+    for (const std::string& proxyType : {std::string("socks5"), std::string("http")}) {
+        Config plainProxy = defaultConfig();
+        plainProxy.upstreams.clear();
+        UpstreamConfig plain;
+        plain.name = "plain";
+        plain.type = "plain";
+        plain.address = "1.1.1.1";
+        plainProxy.upstreams.push_back(plain);
+        plainProxy.defaultTarget = plain.name;
+        plainProxy.defaultUpstream = plain.name;
+        plainProxy.upstreamProxy.enabled = true;
+        plainProxy.upstreamProxy.type = proxyType;
+        plainProxy.upstreamProxy.address = "proxy.corp.test";
+        plainProxy.upstreamProxy.port = proxyType == "http" ? 8080 : 1080;
+        validateConfig(plainProxy);
+    }
+
     Config config = defaultConfig();
     config.upstreams.clear();
     UpstreamConfig doq;
@@ -190,6 +261,21 @@ void TestConfig::upstreamProxyRefusesLeakingTransports() {
     config.upstreamProxy.address = "proxy.corp.test";
     config.upstreamProxy.port = 1080;
     QVERIFY_EXCEPTION_THROWN(validateConfig(config), std::runtime_error);
+
+    Config dnscryptProxy = defaultConfig();
+    dnscryptProxy.upstreams.clear();
+    UpstreamConfig dnscrypt;
+    dnscrypt.name = "dnscrypt";
+    dnscrypt.type = "dnscrypt";
+    dnscrypt.address = "2.dnscrypt-cert.example.test";
+    dnscryptProxy.upstreams.push_back(dnscrypt);
+    dnscryptProxy.defaultTarget = dnscrypt.name;
+    dnscryptProxy.defaultUpstream = dnscrypt.name;
+    dnscryptProxy.upstreamProxy.enabled = true;
+    dnscryptProxy.upstreamProxy.type = "socks5";
+    dnscryptProxy.upstreamProxy.address = "proxy.corp.test";
+    dnscryptProxy.upstreamProxy.port = 1080;
+    QVERIFY_EXCEPTION_THROWN(validateConfig(dnscryptProxy), std::runtime_error);
 
     // DoH needs an HTTP proxy: WinHTTP has no SOCKS support.
     Config socksDoh = defaultConfig();

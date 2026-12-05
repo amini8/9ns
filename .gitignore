@@ -4,9 +4,6 @@ src/driver/out/
 dist/
 packaging/
 packaging*
-AGENTS.md
-.mimocode*
-.mimocode/
 
 # scripts/*.py (package_windows.py, create_setup.py, create_msi.py, live_test.py)
 # are required by CI and must be tracked; ignore only generated Python outputs.

@@ -58,8 +58,12 @@ void WizardDialog::buildUi() {
     customRadio_ = new QRadioButton(tr("Manually configure a DNS server"), customBox);
     buttonGroup->addButton(customRadio_);
     customTypeCombo_ = new QComboBox(customBox);
+    customTypeCombo_->setObjectName(QStringLiteral("customUpstreamProtocol"));
+    customTypeCombo_->setLayoutDirection(Qt::LeftToRight);
     customTypeCombo_->addItems(QStringList{QStringLiteral("doh"), QStringLiteral("dot"), QStringLiteral("plain"), QStringLiteral("dnscrypt"), QStringLiteral("odoh"), QStringLiteral("doq")});
     customAddressEdit_ = new QLineEdit(customBox);
+    customAddressEdit_->setObjectName(QStringLiteral("customUpstreamAddress"));
+    customAddressEdit_->setLayoutDirection(Qt::LeftToRight);
     customAddressEdit_->setPlaceholderText(tr("e.g. https://1.1.1.1/dns-query or 8.8.8.8"));
 
     customLayout->addRow(customRadio_);

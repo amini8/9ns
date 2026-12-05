@@ -21,7 +21,22 @@ namespace {
 using Clock = std::chrono::steady_clock;
 using proxyproto::Bytes;
 constexpr uintptr_t kInvalidSocket = static_cast<uintptr_t>(INVALID_SOCKET);
-constexpr size_t kMaxClients = 128;
+
+template <typename Function>
+class ScopeExit {
+public:
+    explicit ScopeExit(Function&& function) : function_(std::move(function)) {}
+    ~ScopeExit() noexcept { function_(); }
+
+    ScopeExit(const ScopeExit&) = delete;
+    ScopeExit& operator=(const ScopeExit&) = delete;
+
+private:
+    Function function_;
+};
+
+template <typename Function>
+ScopeExit(Function) -> ScopeExit<Function>;
 
 bool nonblocking(SOCKET socket) {
     u_long enabled = 1;
@@ -83,18 +98,6 @@ bool numericEndpoint(const std::string& ip, uint16_t port, sockaddr_storage& add
     }
     return false;
 }
-
-bool loopbackOrUnspecified(const sockaddr_storage& address) {
-    if (address.ss_family == AF_INET) {
-        const auto value = ntohl(reinterpret_cast<const sockaddr_in*>(&address)->sin_addr.s_addr);
-        return value == 0 || (value >> 24) == 127;
-    }
-    const auto& ip = reinterpret_cast<const sockaddr_in6*>(&address)->sin6_addr;
-    if (IN6_IS_ADDR_LOOPBACK(&ip) || IN6_IS_ADDR_UNSPECIFIED(&ip)) return true;
-    if (IN6_IS_ADDR_V4MAPPED(&ip)) return ip.s6_addr[12] == 127 ||
-        (ip.s6_addr[12] == 0 && ip.s6_addr[13] == 0 && ip.s6_addr[14] == 0 && ip.s6_addr[15] == 0);
-    return false;
-}
 } // namespace
 
 struct ForwardProxy::State {
@@ -127,7 +130,6 @@ struct ForwardProxy::State {
     Resolver& resolver;
     Logger& logger;
     ForwardProxyConfig config;
-    uint16_t dnsPort;
     std::atomic<bool> stopping{true};
     std::atomic<bool> active{false};
     std::array<uintptr_t, 2> listeners{kInvalidSocket, kInvalidSocket};
@@ -135,8 +137,8 @@ struct ForwardProxy::State {
     std::mutex clientsMutex;
     std::vector<std::shared_ptr<Client>> clients;
 
-    State(Resolver& resolver, Logger& logger, const ForwardProxyConfig& config, uint16_t dnsPort)
-        : resolver(resolver), logger(logger), config(config), dnsPort(dnsPort) {}
+    State(Resolver& resolver, Logger& logger, const ForwardProxyConfig& config)
+        : resolver(resolver), logger(logger), config(config) {}
 
     uintptr_t bindListener(int family) {
         const SOCKET socket = ::socket(family, SOCK_STREAM, IPPROTO_TCP);
@@ -202,8 +204,11 @@ struct ForwardProxy::State {
         else if (protocol == proxyproto::Protocol::HttpConnect) reply(client, proxyproto::makeHttpResponse(codes.http), deadline);
     }
 
+    // Fills target for the tunnel. For a plain absolute-form HTTP request it fills
+    // httpForward and leaves target equal to httpForward.target.
     bool handshake(Client& client, Bytes& buffer, proxyproto::Protocol& protocol,
-                   proxyproto::Target& target, std::string& verdict) {
+                   proxyproto::Target& target, proxyproto::HttpForwardRequest& httpForward,
+                   bool& plainHttp, std::string& verdict) {
         const auto deadline = Clock::now() + std::chrono::seconds(5);
         if (!receive(client, buffer, deadline)) return false;
         protocol = proxyproto::detectProtocol(buffer);
@@ -245,18 +250,36 @@ struct ForwardProxy::State {
                 return false;
             }
         } else if (protocol == proxyproto::Protocol::HttpConnect) {
-            proxyproto::HttpConnectRequest request;
-            if (!parse(client, buffer, request, proxyproto::parseHttpConnect, deadline)) return false;
-            target = request.target;
-            if (auth && (!request.hasCredentials || request.username != config.username || request.password != config.password)) {
-                verdict = "authentication-refused";
-                refuse(client, protocol, proxyproto::Refusal::Authentication, deadline);
-                return false;
-            }
-            if (!request.isConnect) {
-                verdict = "unsupported-command";
-                refuse(client, protocol, proxyproto::Refusal::UnsupportedCommand, deadline);
-                return false;
+            // The parser is chosen from the method before any byte is consumed: CONNECT is
+            // authority-form, every other method is absolute-form.
+            if (proxyproto::httpMethod(buffer) == "CONNECT") {
+                proxyproto::HttpConnectRequest request;
+                if (!parse(client, buffer, request, proxyproto::parseHttpConnect, deadline)) return false;
+                target = request.target;
+                if (auth && (!request.hasCredentials || request.username != config.username ||
+                             request.password != config.password)) {
+                    verdict = "authentication-refused";
+                    refuse(client, protocol, proxyproto::Refusal::Authentication, deadline);
+                    return false;
+                }
+            } else {
+                if (!config.allowPlainHttp) {
+                    verdict = "plain-http-disabled";
+                    refuse(client, protocol, proxyproto::Refusal::UnsupportedCommand, deadline);
+                    return false;
+                }
+                if (!parse(client, buffer, httpForward, proxyproto::parseHttpForward, deadline)) {
+                    verdict = "malformed-or-timeout";
+                    return false;
+                }
+                target = httpForward.target;
+                plainHttp = true;
+                if (auth && (!httpForward.hasCredentials || httpForward.username != config.username ||
+                             httpForward.password != config.password)) {
+                    verdict = "authentication-refused";
+                    refuse(client, protocol, proxyproto::Refusal::Authentication, deadline);
+                    return false;
+                }
             }
         } else return false;
         return !stopping;
@@ -269,7 +292,9 @@ struct ForwardProxy::State {
             sockaddr_storage address{};
             int length = 0;
             if (!numericEndpoint(ip, port, address, length)) continue;
-            if (loopbackOrUnspecified(address) && (port == config.port || port == dnsPort || port == 53)) continue;
+            // The proxy itself listens on loopback only; forwarding to loopback would turn it into
+            // an SSRF gadget for every local service. Callers can reach those directly.
+            if (proxyproto::isLoopbackOrUnspecified(ip)) continue;
             const SOCKET socket = ::socket(address.ss_family, SOCK_STREAM, IPPROTO_TCP);
             if (socket == INVALID_SOCKET) continue;
             {
@@ -301,7 +326,8 @@ struct ForwardProxy::State {
         const std::array<SOCKET, 2> sockets{client.socket, client.upstream};
         std::array<bool, 2> reading{true, true};
         auto lastActivity = Clock::now();
-        while (!stopping && (reading[0] || reading[1]) && Clock::now() - lastActivity < std::chrono::seconds(120)) {
+        const auto idleLimit = std::chrono::seconds(config.idleTimeoutSeconds);
+        while (!stopping && (reading[0] || reading[1]) && Clock::now() - lastActivity < idleLimit) {
             fd_set reads;
             FD_ZERO(&reads);
             for (size_t i = 0; i < 2; ++i) if (reading[i]) FD_SET(sockets[i], &reads);
@@ -330,22 +356,58 @@ struct ForwardProxy::State {
     void serve(Client& client) {
         proxyproto::Protocol protocol = proxyproto::Protocol::Unknown;
         proxyproto::Target target;
+        proxyproto::HttpForwardRequest httpForward;
+        bool plainHttp = false;
         std::string verdict = "malformed-or-timeout";
+        ScopeExit completion([this, &client, &target, &verdict]() noexcept {
+            try {
+                client.closeSockets();
+            } catch (...) {
+            }
+            client.done.store(true, std::memory_order_release);
+            try {
+                logger.log(Logger::Level::Info, "Forward proxy client=" + sanitized(client.ip) +
+                    " target=" + sanitized(target.host) + ":" + std::to_string(target.port) +
+                    " verdict=" + verdict);
+            } catch (...) {
+            }
+        });
         try {
             Bytes pending;
-            if (handshake(client, pending, protocol, target, verdict)) {
+            if (handshake(client, pending, protocol, target, httpForward, plainHttp, verdict)) {
                 std::vector<std::string> addresses;
-                const auto result = resolver.resolveAddresses(target.host, client.ip, addresses);
-                if (result != LookupVerdict::Allowed) {
+                LookupVerdict result = LookupVerdict::Allowed;
+                if (target.hostIsNumeric) {
+                    addresses = {target.host};
+                } else {
+                    result = resolver.resolveAddresses(target.host, client.ip, addresses);
+                }
+                if (result != LookupVerdict::Allowed && result != LookupVerdict::PartialAllowed) {
                     const auto reason = result == LookupVerdict::Blocked ? proxyproto::Refusal::Blocked :
                         result == LookupVerdict::NotFound ? proxyproto::Refusal::NotFound : proxyproto::Refusal::Failed;
                     verdict = result == LookupVerdict::Blocked ? "blocked" : result == LookupVerdict::NotFound ? "not-found" : "resolution-failed";
                     refuse(client, protocol, reason, Clock::now() + std::chrono::seconds(2));
+                    return;
+                }
+                addresses.erase(std::remove_if(addresses.begin(), addresses.end(),
+                    [](const std::string& ip) { return proxyproto::isLoopbackOrUnspecified(ip); }),
+                    addresses.end());
+                if (addresses.empty()) {
+                    verdict = "loopback-target";
+                    refuse(client, protocol, proxyproto::Refusal::Blocked, Clock::now() + std::chrono::seconds(2));
                 } else if (!connectTarget(client, addresses, target.port)) {
                     verdict = stopping ? "cancelled" : "connect-failed";
                     refuse(client, protocol, proxyproto::Refusal::Failed, Clock::now() + std::chrono::seconds(2));
+                } else if (plainHttp) {
+                    verdict = result == LookupVerdict::PartialAllowed
+                        ? "allowed-http-ipv4-fallback" : "allowed-http";
+                    const Bytes rebuilt = proxyproto::makeHttpForwardRequest(httpForward);
+                    if (sendBytes(client.upstream, rebuilt.data(), rebuilt.size(),
+                                  Clock::now() + std::chrono::seconds(5), stopping))
+                        relay(client, pending);   // pending holds only request-body bytes
                 } else {
-                    verdict = "allowed";
+                    verdict = result == LookupVerdict::PartialAllowed
+                        ? "allowed-ipv4-fallback" : "allowed";
                     const auto response = protocol == proxyproto::Protocol::Socks5 ? proxyproto::makeSocks5Reply(0) :
                         protocol == proxyproto::Protocol::Socks4 ? proxyproto::makeSocks4Reply(90) : proxyproto::makeHttpResponse(200);
                     if (reply(client, response, Clock::now() + std::chrono::seconds(2))) relay(client, pending);
@@ -354,10 +416,6 @@ struct ForwardProxy::State {
         } catch (...) {
             verdict = "failed";
         }
-        client.closeSockets();
-        logger.log(Logger::Level::Info, "Forward proxy client=" + sanitized(client.ip) +
-            " target=" + sanitized(target.host) + ":" + std::to_string(target.port) + " verdict=" + verdict);
-        client.done = true;
     }
 
     void acceptLoop() {
@@ -384,7 +442,7 @@ struct ForwardProxy::State {
                 const SOCKET accepted = accept(socket, reinterpret_cast<sockaddr*>(&address), &length);
                 if (accepted == INVALID_SOCKET) continue;
                 std::lock_guard<std::mutex> lock(clientsMutex);
-                if (stopping || clients.size() >= kMaxClients || !nonblocking(accepted)) {
+                if (stopping || clients.size() >= config.maxClients || !nonblocking(accepted)) {
                     closesocket(accepted);
                     logger.log(Logger::Level::Info, "Forward proxy client=loopback target=- verdict=capacity-or-cancelled");
                     continue;
@@ -406,8 +464,8 @@ struct ForwardProxy::State {
     }
 };
 
-ForwardProxy::ForwardProxy(Resolver& resolver, Logger& logger, const ForwardProxyConfig& config, uint16_t dnsPort)
-    : state_(std::make_unique<State>(resolver, logger, config, dnsPort)) {}
+ForwardProxy::ForwardProxy(Resolver& resolver, Logger& logger, const ForwardProxyConfig& config)
+    : state_(std::make_unique<State>(resolver, logger, config)) {}
 
 ForwardProxy::~ForwardProxy() { stop(); }
 

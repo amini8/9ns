@@ -47,7 +47,7 @@ constexpr UINT kStatusMessage = WM_APP + 1;
 constexpr UINT kCompleteMessage = WM_APP + 2;
 // Single source of the version this installer reports. Keep in step with
 // packaging/9ns.wxs, packaging/9ns-setup.iss and the scripts that name the output.
-constexpr wchar_t kAppVersion[] = L"1.1.0";
+constexpr wchar_t kAppVersion[] = L"1.2.0";
 constexpr wchar_t kUninstallKey[] = L"Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\9NS";
 enum class Page { Welcome, License, Mode, Destination, Components, Review, Remove, Progress, Finish };
 constexpr int kPageCount = 9;
@@ -309,7 +309,7 @@ int driverServiceState() {
         return 0;
     }
     int state = 0;
-    SC_HANDLE svc = OpenServiceW(scm, L"NineNsFlt", SERVICE_QUERY_STATUS);
+    SC_HANDLE svc = OpenServiceW(scm, service::kDriverServiceName, SERVICE_QUERY_STATUS);
     if (svc) {
         SERVICE_STATUS_PROCESS ssp{};
         DWORD needed = 0;
@@ -1140,31 +1140,65 @@ bool removeServiceByName(const wchar_t* name, std::wstring& error) {
     const DWORD opened = GetLastError();
     CloseServiceHandle(scm);
     if (!svc) {
-        if (opened == ERROR_SERVICE_DOES_NOT_EXIST || opened == ERROR_SERVICE_MARKED_FOR_DELETE) return true;
+        if (opened == ERROR_SERVICE_DOES_NOT_EXIST) return true;
         error = L"Cannot open service " + std::wstring(name) + L" (Windows error " + std::to_wstring(opened) + L").";
         return false;
     }
-    SERVICE_STATUS status{};
-    const ULONGLONG deadline = GetTickCount64() + 15000;
-    if (ControlService(svc, SERVICE_CONTROL_STOP, &status) || GetLastError() == ERROR_SERVICE_NOT_ACTIVE) {
+    constexpr DWORD kTimeoutMs = 60000;
+    constexpr DWORD kPollMs = 200;
+    const ULONGLONG deadline = GetTickCount64() + kTimeoutMs;
+    bool stopped = false;
+    while (GetTickCount64() < deadline) {
         SERVICE_STATUS_PROCESS current{};
         DWORD needed = 0;
-        do {
-            if (!QueryServiceStatusEx(svc, SC_STATUS_PROCESS_INFO, reinterpret_cast<BYTE*>(&current),
-                                      sizeof(current), &needed))
-                break;
-            if (current.dwCurrentState == SERVICE_STOPPED) break;
-            Sleep(200);
-        } while (GetTickCount64() < deadline);
+        if (!QueryServiceStatusEx(svc, SC_STATUS_PROCESS_INFO, reinterpret_cast<BYTE*>(&current),
+                                  sizeof(current), &needed)) {
+            error = L"Cannot query driver service state (Windows error " + std::to_wstring(GetLastError()) + L").";
+            CloseServiceHandle(svc);
+            return false;
+        }
+        if (current.dwCurrentState == SERVICE_STOPPED) {
+            stopped = true;
+            break;
+        }
+        if (current.dwCurrentState != SERVICE_STOP_PENDING && current.dwCurrentState != SERVICE_START_PENDING) {
+            SERVICE_STATUS ignored{};
+            if (!ControlService(svc, SERVICE_CONTROL_STOP, &ignored)) {
+                const DWORD code = GetLastError();
+                if (code != ERROR_SERVICE_NOT_ACTIVE && code != ERROR_SERVICE_CANNOT_ACCEPT_CTRL) {
+                    error = L"Driver service could not be stopped (Windows error " + std::to_wstring(code) + L").";
+                    CloseServiceHandle(svc);
+                    return false;
+                }
+            }
+        }
+        Sleep(kPollMs);
     }
-    const bool ok = DeleteService(svc) || GetLastError() == ERROR_SERVICE_MARKED_FOR_DELETE;
-    const DWORD code = GetLastError();
+    if (!stopped) {
+        error = L"Driver service did not reach STOPPED within 60 seconds; its package and binary were retained.";
+        CloseServiceHandle(svc);
+        return false;
+    }
+    const BOOL deleted = DeleteService(svc);
+    const DWORD deleteError = deleted ? ERROR_SUCCESS : GetLastError();
     CloseServiceHandle(svc);
-    // DeleteService leaves the service in delete-pending until its handles close, so a
-    // failure here is only a warning: the next boot completes the removal.
-    if (!ok) error = L"Service " + std::wstring(name) + L" could not be deleted (Windows error " +
-                     std::to_wstring(code) + L").";
-    return ok;
+    if (!deleted && deleteError != ERROR_SERVICE_MARKED_FOR_DELETE) {
+        error = L"Service " + std::wstring(name) + L" could not be deleted (Windows error " +
+                std::to_wstring(deleteError) + L"); its package and binary were retained.";
+        return false;
+    }
+    while (GetTickCount64() < deadline) {
+        SC_HANDLE manager = OpenSCManagerW(nullptr, nullptr, SC_MANAGER_CONNECT);
+        if (!manager) break;
+        SC_HANDLE remaining = OpenServiceW(manager, name, SERVICE_QUERY_STATUS);
+        const DWORD code = remaining ? ERROR_SUCCESS : GetLastError();
+        if (remaining) CloseServiceHandle(remaining);
+        CloseServiceHandle(manager);
+        if (!remaining && code == ERROR_SERVICE_DOES_NOT_EXIST) return true;
+        Sleep(kPollMs);
+    }
+    error = L"Driver service is stopped but remains registered or delete-pending; its package and binary were retained.";
+    return false;
 }
 
 // Locates the published oemXX.inf for NineNsFlt by reading its Model/Provider registry
@@ -1208,7 +1242,7 @@ void detectState(DetectedState& state) {
         state.serviceExists = false;
         state.serviceRunning = false;
     }
-    if (!serviceStatus(L"NineNsFlt", state.driverServiceExists, state.driverRunning)) {
+    if (!serviceStatus(service::kDriverServiceName, state.driverServiceExists, state.driverRunning)) {
         state.driverServiceExists = false;
         state.driverRunning = false;
     }
@@ -1292,7 +1326,7 @@ bool preflight(protected_paths::InstallManifest& previous, std::wstring& error) 
         error = L"The destination cannot be inspected."; return false;
     }
     if (!serviceIsStopped(service::kServiceName, error)) return false;
-    if (g_options.driver && !serviceIsStopped(L"NineNsFlt", error)) return false;
+    if (g_options.driver && !serviceIsStopped(service::kDriverServiceName, error)) return false;
     HANDLE snapshot = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
     if (snapshot == INVALID_HANDLE_VALUE) { error = L"Cannot check for running 9NS processes."; return false; }
     PROCESSENTRY32W process{};
@@ -1472,17 +1506,18 @@ Completion performUninstall() {
     report(40, L"Removing the optional DNS guard driver...");
     {
         std::wstring driverError;
-        if (!removeServiceByName(L"NineNsFlt", driverError)) warn(driverError);
-        const std::wstring inf = publishedDriverInf();
-        if (!inf.empty()) {
-            if (!SetupUninstallOEMInfW(inf.c_str(), SUOI_FORCEDELETE, nullptr))
+        if (!removeServiceByName(service::kDriverServiceName, driverError)) {
+            warn(driverError);
+        } else {
+            const std::wstring inf = publishedDriverInf();
+            if (!inf.empty() && !SetupUninstallOEMInfW(inf.c_str(), SUOI_FORCEDELETE, nullptr))
                 warn(L"The driver package " + inf + L" could not be removed from the Windows driver store.");
-        }
-        wchar_t windows[MAX_PATH] = {};
-        if (GetWindowsDirectoryW(windows, MAX_PATH)) {
-            const std::wstring binary = std::wstring(windows) + L"\\System32\\drivers\\NineNsFlt.sys";
-            if (PathFileExistsW(binary.c_str()) && !DeleteFileW(binary.c_str()))
-                warn(L"The driver binary " + binary + L" could not be deleted.");
+            wchar_t windows[MAX_PATH] = {};
+            if (GetWindowsDirectoryW(windows, MAX_PATH)) {
+                const std::wstring binary = std::wstring(windows) + L"\\System32\\drivers\\NineNsFlt.sys";
+                if (PathFileExistsW(binary.c_str()) && !DeleteFileW(binary.c_str()))
+                    warn(L"The driver binary " + binary + L" could not be deleted.");
+            }
         }
     }
 

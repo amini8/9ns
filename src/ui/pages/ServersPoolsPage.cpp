@@ -1,5 +1,6 @@
 #include "ui/pages/ServersPoolsPage.h"
 
+#include <QCoreApplication>
 #include <QComboBox>
 #include <QGroupBox>
 #include <QHBoxLayout>
@@ -125,9 +126,8 @@ void ServersPoolsPage::setUpstreams(const std::vector<UpstreamConfig>& upstreams
         upstreamTable_->setItem(i, 1, new QTableWidgetItem(QString::fromStdString(up.type)));
         upstreamTable_->setItem(i, 2, new QTableWidgetItem(QString::fromStdString(up.address)));
         upstreamTable_->setItem(i, 3, new QTableWidgetItem(up.port != 0 ? QString::number(up.port) : tr("Default")));
-        if (!upstreamTable_->item(i, 4)) {
-            upstreamTable_->setItem(i, 4, new QTableWidgetItem(tr("Ready")));
-        }
+        upstreamTable_->setItem(
+            i, 4, new QTableWidgetItem(QCoreApplication::translate("OverviewPage", "Not tested")));
     }
     if (selected >= 0 && selected < upstreamTable_->rowCount()) {
         upstreamTable_->selectRow(selected);
@@ -141,7 +141,16 @@ void ServersPoolsPage::setPools(const std::vector<PoolConfig>& pools) {
     for (int i = 0; i < static_cast<int>(pools.size()); ++i) {
         const PoolConfig& p = pools[static_cast<size_t>(i)];
         poolTable_->setItem(i, 0, new QTableWidgetItem(QString::fromStdString(p.name)));
-        poolTable_->setItem(i, 1, new QTableWidgetItem(QString::fromStdString(p.strategy)));
+        QString strategy = QString::fromStdString(p.strategy);
+        if (p.strategy == "failover")
+            strategy = QCoreApplication::translate("PoolDialog", "Failover (Priority order)");
+        else if (p.strategy == "round_robin")
+            strategy = QCoreApplication::translate("PoolDialog", "Round Robin (Balanced load)");
+        else if (p.strategy == "fastest")
+            strategy = QCoreApplication::translate("PoolDialog", "Fastest (Lowest latency)");
+        else if (p.strategy == "random")
+            strategy = QCoreApplication::translate("PoolDialog", "Random");
+        poolTable_->setItem(i, 1, new QTableWidgetItem(strategy));
         QStringList members;
         for (const auto& s : p.servers) members << QString::fromStdString(s);
         poolTable_->setItem(i, 2, new QTableWidgetItem(members.join(QStringLiteral(", "))));
@@ -183,6 +192,7 @@ void ServersPoolsPage::selectUpstreamRow(int row) {
 }
 
 void ServersPoolsPage::setUpstreamStatus(int row, const QString& text, bool isFailure) {
+    if (row < 0 || row >= upstreamTable_->rowCount()) return;
     auto* item = new QTableWidgetItem(text);
     item->setForeground(isFailure ? Theme::danger() : Theme::success());
     upstreamTable_->setItem(row, 4, item);

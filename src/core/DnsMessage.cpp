@@ -56,19 +56,22 @@ bool skipName(const Bytes& p, size_t& off) {
     }
 }
 
-bool readName(const Bytes& p, size_t& off, std::string& name) {
+bool readName(const Bytes& p, size_t& off, std::string& name, size_t encodedEnd) {
+    if (encodedEnd > p.size()) {
+        return false;
+    }
     name.clear();
     size_t cursor = off;
     bool jumped = false;
     size_t jumps = 0;
 
     for (;;) {
-        if (cursor >= p.size()) {
+        if (cursor >= p.size() || (!jumped && cursor >= encodedEnd)) {
             return false;
         }
         const uint8_t len = p[cursor];
         if ((len & 0xC0) == 0xC0) {
-            if (cursor + 2 > p.size()) {
+            if (cursor + 2 > p.size() || (!jumped && cursor + 2 > encodedEnd)) {
                 return false;
             }
             if (!jumped) {
@@ -88,7 +91,7 @@ bool readName(const Bytes& p, size_t& off, std::string& name) {
         if (len == 0) {
             break;
         }
-        if (cursor + len > p.size()) {
+        if (cursor + len > p.size() || (!jumped && cursor + len > encodedEnd)) {
             return false;
         }
         if (!name.empty()) {
@@ -108,6 +111,22 @@ bool readName(const Bytes& p, size_t& off, std::string& name) {
         off = cursor;
     }
     return true;
+}
+
+bool readName(const Bytes& p, size_t& off, std::string& name) {
+    return readName(p, off, name, p.size());
+}
+
+bool readRdataName(const Bytes& packet, size_t start, size_t end, std::string& name) {
+    if (start >= end || end > packet.size()) {
+        return false;
+    }
+    size_t nameOffset = start;
+    return readName(packet, nameOffset, name, end) && nameOffset == end;
+}
+
+std::string displayDnsName(const std::string& name) {
+    return name.empty() ? "." : name;
 }
 
 bool readQuestionName(const Bytes& p, size_t& off, std::string& name) {
@@ -296,21 +315,46 @@ bool parseMessage(const Bytes& packet, ParsedMessage& out) {
             }
             r.rdata.assign(packet.begin() + off, packet.begin() + off + rdlen);
 
+            bool formatted = false;
+            const size_t rdataEnd = off + rdlen;
             if (r.type == kTypeA && rdlen == 4) {
                 char ipStr[INET_ADDRSTRLEN] = {};
                 inet_ntop(AF_INET, packet.data() + off, ipStr, sizeof(ipStr));
                 r.dataFormatted = ipStr;
+                formatted = true;
             } else if (r.type == kTypeAaaa && rdlen == 16) {
                 char ipStr[INET6_ADDRSTRLEN] = {};
                 inet_ntop(AF_INET6, packet.data() + off, ipStr, sizeof(ipStr));
                 r.dataFormatted = ipStr;
+                formatted = true;
             } else if (r.type == kTypeCname || r.type == kTypePtr || r.type == kTypeNs) {
-                size_t nameOff = off;
                 std::string target;
-                if (readName(packet, nameOff, target)) {
-                    r.dataFormatted = target;
+                if (readRdataName(packet, off, rdataEnd, target)) {
+                    r.dataFormatted = "Target: " + displayDnsName(target);
+                    formatted = true;
                 }
-            } else {
+            } else if (r.type == kTypeMx && rdlen >= 3) {
+                const uint16_t preference = readU16(packet, off);
+                std::string exchange;
+                if (readRdataName(packet, off + 2, rdataEnd, exchange)) {
+                    r.dataFormatted = "Preference: " + std::to_string(preference) +
+                                      " | Exchange: " + displayDnsName(exchange);
+                    formatted = true;
+                }
+            } else if (r.type == kTypeSrv && rdlen >= 7) {
+                const uint16_t priority = readU16(packet, off);
+                const uint16_t weight = readU16(packet, off + 2);
+                const uint16_t port = readU16(packet, off + 4);
+                std::string target;
+                if (readRdataName(packet, off + 6, rdataEnd, target)) {
+                    r.dataFormatted = "Priority: " + std::to_string(priority) +
+                                      " | Weight: " + std::to_string(weight) +
+                                      " | Port: " + std::to_string(port) +
+                                      " | Target: " + displayDnsName(target);
+                    formatted = true;
+                }
+            }
+            if (!formatted) {
                 std::ostringstream ss;
                 ss << rdlen << " bytes";
                 r.dataFormatted = ss.str();

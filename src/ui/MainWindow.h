@@ -16,6 +16,7 @@
 #include "ui/QueryLogModel.h"
 #include "ui/ResolverJobs.h"
 
+class QAction;
 class QLabel;
 class QListWidget;
 class QPushButton;
@@ -83,6 +84,11 @@ private slots:
     void runFirstStartWizard();
     void installWindowsService();
     void uninstallWindowsService();
+    void startWindowsService();
+    void stopWindowsService();
+    void enableWindowsServiceAutostart();
+    void disableWindowsServiceAutostart();
+    void refreshWindowsServiceStatus();
 
     // Query Details & Actions
     void blockDomainFromLog(const QString& domain);
@@ -154,6 +160,8 @@ private:
     // Navigation: named sidebar entries mapped 1:1 onto the page stack.
     QListWidget* sidebar_ = nullptr;
     QStackedWidget* stack_ = nullptr;
+    QAction* queryLogPageAction_ = nullptr;
+    QAction* systemLogPageAction_ = nullptr;
 
     // Header Card Controls
     QLabel* headerStatusBadge_ = nullptr;

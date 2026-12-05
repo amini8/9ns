@@ -196,11 +196,19 @@ Config fromJson(const json& root) {
     config.closeToTray = root.value("close_to_tray", defaults.closeToTray);
     if (root.contains("forward_proxy")) {
         const auto& item = root.at("forward_proxy");
-        checkProxyObject(item, "forward_proxy", {"enabled", "port", "username", "password"});
+        checkProxyObject(item, "forward_proxy",
+                         {"enabled", "port", "username", "password", "max_clients",
+                          "idle_timeout_s", "allow_plain_http"});
         config.forwardProxy.enabled = item.value("enabled", false);
         config.forwardProxy.port = proxyPort(item, 1080, "forward_proxy");
         config.forwardProxy.username = item.value("username", std::string());
         config.forwardProxy.password = item.value("password", std::string());
+        config.forwardProxy.maxClients =
+            static_cast<uint16_t>(item.value("max_clients", int(config.forwardProxy.maxClients)));
+        config.forwardProxy.idleTimeoutSeconds = static_cast<uint16_t>(
+            item.value("idle_timeout_s", int(config.forwardProxy.idleTimeoutSeconds)));
+        config.forwardProxy.allowPlainHttp =
+            item.value("allow_plain_http", config.forwardProxy.allowPlainHttp);
     }
     if (root.contains("upstream_proxy")) {
         const auto& item = root.at("upstream_proxy");
@@ -338,6 +346,10 @@ json toJson(const Config& config) {
     if (config.forwardProxy.port != 1080) forward["port"] = config.forwardProxy.port;
     if (!config.forwardProxy.username.empty()) forward["username"] = config.forwardProxy.username;
     if (!config.forwardProxy.password.empty()) forward["password"] = config.forwardProxy.password;
+    if (config.forwardProxy.maxClients != 128) forward["max_clients"] = config.forwardProxy.maxClients;
+    if (config.forwardProxy.idleTimeoutSeconds != 120)
+        forward["idle_timeout_s"] = config.forwardProxy.idleTimeoutSeconds;
+    if (!config.forwardProxy.allowPlainHttp) forward["allow_plain_http"] = false;
     if (!forward.empty()) result["forward_proxy"] = std::move(forward);
     json upstream = json::object();
     if (config.upstreamProxy.enabled) upstream["enabled"] = true;
@@ -379,6 +391,12 @@ void validateConfig(const Config& config) {
     }
     if (config.forwardProxy.port == 0 || config.forwardProxy.port == config.listenPort) {
         throw std::runtime_error("forward_proxy.port must be nonzero and distinct from listen_port");
+    }
+    if (config.forwardProxy.maxClients == 0 || config.forwardProxy.maxClients > 1024) {
+        throw std::runtime_error("forward_proxy.max_clients must be between 1 and 1024");
+    }
+    if (config.forwardProxy.idleTimeoutSeconds < 5 || config.forwardProxy.idleTimeoutSeconds > 3600) {
+        throw std::runtime_error("forward_proxy.idle_timeout_s must be between 5 and 3600");
     }
     validateCredentials(config.forwardProxy.username, config.forwardProxy.password, "forward_proxy");
     validateCredentials(config.upstreamProxy.username, config.upstreamProxy.password, "upstream_proxy");

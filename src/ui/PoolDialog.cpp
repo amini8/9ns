@@ -44,6 +44,7 @@ void PoolDialog::buildUi() {
 
     auto* listRow = new QHBoxLayout();
     serverList_ = new QListWidget(this);
+    serverList_->setObjectName(QStringLiteral("poolServerList"));
 
     // Members keep their saved priority order at the top of the list so that
     // saving without touching anything cannot reorder the pool. Members whose
@@ -71,11 +72,13 @@ void PoolDialog::buildUi() {
 
     auto* moveCol = new QVBoxLayout();
     moveUpBtn_ = new QPushButton(tr("Move Up"), this);
+    moveUpBtn_->setObjectName(QStringLiteral("poolMoveUp"));
     moveUpBtn_->setToolTip(tr("Raise the selected member's priority"));
     moveUpBtn_->setAccessibleName(tr("Move selected pool member up"));
     connect(moveUpBtn_, &QPushButton::clicked, this, &PoolDialog::onMoveUp);
     moveCol->addWidget(moveUpBtn_);
     moveDownBtn_ = new QPushButton(tr("Move Down"), this);
+    moveDownBtn_->setObjectName(QStringLiteral("poolMoveDown"));
     moveDownBtn_->setToolTip(tr("Lower the selected member's priority"));
     moveDownBtn_->setAccessibleName(tr("Move selected pool member down"));
     connect(moveDownBtn_, &QPushButton::clicked, this, &PoolDialog::onMoveDown);
@@ -88,6 +91,10 @@ void PoolDialog::buildUi() {
     connect(buttonBox, &QDialogButtonBox::accepted, this, &PoolDialog::onSaveClicked);
     connect(buttonBox, &QDialogButtonBox::rejected, this, &QDialog::reject);
     root->addWidget(buttonBox);
+    connect(serverList_, &QListWidget::currentRowChanged, this, [this] {
+        updateMoveButtonState();
+    });
+    updateMoveButtonState();
 }
 
 void PoolDialog::onMoveUp() {
@@ -98,6 +105,7 @@ void PoolDialog::onMoveUp() {
     auto* item = serverList_->takeItem(row);
     serverList_->insertItem(row - 1, item);
     serverList_->setCurrentItem(item);
+    updateMoveButtonState();
 }
 
 void PoolDialog::onMoveDown() {
@@ -108,6 +116,13 @@ void PoolDialog::onMoveDown() {
     auto* item = serverList_->takeItem(row);
     serverList_->insertItem(row + 1, item);
     serverList_->setCurrentItem(item);
+    updateMoveButtonState();
+}
+
+void PoolDialog::updateMoveButtonState() {
+    const int row = serverList_->currentRow();
+    moveUpBtn_->setEnabled(row > 0);
+    moveDownBtn_->setEnabled(row >= 0 && row + 1 < serverList_->count());
 }
 
 void PoolDialog::onSaveClicked() {

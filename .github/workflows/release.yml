@@ -1,4 +1,4 @@
-# 9NS CI/CD: build the Qt6 app (MSYS2 MinGW64) + the NineNsFlt WDK
+# 9NS CI/CD: build the Qt6 app (MSYS2 UCRT64) + the NineNsFlt WDK
 # kernel driver, package a portable zip, a setup installer and an MSI, upload
 # them as artifacts, and (on v* tags) publish a GitHub Release with all three.
 #
@@ -43,24 +43,27 @@ jobs:
           Invoke-WebRequest -Uri 'https://go.microsoft.com/fwlink/?linkid=2335869' -OutFile $wdk
           Start-Process -FilePath $wdk -ArgumentList '/quiet','/norestart' -Wait
 
-      # MSYS2 MinGW64 toolchain for the Qt6 app and the packaging scripts.
+      # MSYS2 UCRT64 toolchain for the Qt6 app and the packaging scripts.
       - name: Setup MSYS2
         uses: msys2/setup-msys2@v2  # pin to SHA for release integrity
         with:
-          msystem: MINGW64
+          msystem: UCRT64
           update: true
           install: >-
-            mingw-w64-x86_64-gcc
-            mingw-w64-x86_64-cmake
-            mingw-w64-x86_64-ninja
-            mingw-w64-x86_64-qt6-base
-            mingw-w64-x86_64-qt6-svg
-            mingw-w64-x86_64-openssl
-            mingw-w64-x86_64-libsodium
-            mingw-w64-x86_64-nlohmann-json
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-cmake
+            mingw-w64-ucrt-x86_64-ninja
+            mingw-w64-ucrt-x86_64-qt6-base
+            mingw-w64-ucrt-x86_64-qt6-svg
+            mingw-w64-ucrt-x86_64-qt6-tools
+            mingw-w64-ucrt-x86_64-qt6-declarative
+            mingw-w64-ucrt-x86_64-openssl
+            mingw-w64-ucrt-x86_64-libsodium
+            mingw-w64-ucrt-x86_64-nlohmann-json
+            python
 
       # Configure and build the Qt6 app. OPENSSL_ROOT_DIR points at the MSYS2
-      # MinGW64 prefix (located via $MSYSTEM_PREFIX inside the MSYS2 shell) so
+      # UCRT64 prefix (located via $MSYSTEM_PREFIX inside the MSYS2 shell) so
       # a scoop/MSVC OpenSSL on PATH can never shadow the MinGW one; harmless
       # when nothing shadows it.
       - name: Build app
@@ -94,7 +97,7 @@ jobs:
           Add-Content -Path $env:GITHUB_PATH -Value $wixBin
 
       # Packaging needs MSYS2 tools on PATH: package_windows.py uses objdump,
-      # create_setup.py invokes g++/windres from the MinGW64 toolchain,
+      # create_setup.py invokes g++/windres from the UCRT64 toolchain,
       # create_msi.py invokes heat/candle/light from the WiX Toolset.
       # Requires the driver trio (src\driver\out\NineNsFlt.{sys,cat,inf}).
       - name: Package portable zip, setup installer and MSI

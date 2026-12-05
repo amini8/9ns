@@ -1,5 +1,6 @@
 #include "ui/pages/RulesPage.h"
 
+#include <QCoreApplication>
 #include <QHBoxLayout>
 #include <QHeaderView>
 #include <QLabel>
@@ -8,6 +9,27 @@
 #include <QVBoxLayout>
 
 #include "ui/Theme.h"
+
+namespace {
+
+QString actionLabel(const std::string& action) {
+    if (action == "process" || action == "forward")
+        return QCoreApplication::translate("RuleDialog", "Process (Forward to Server/Pool)");
+    if (action == "block") return QCoreApplication::translate("RuleDialog", "Block Query");
+    if (action == "bypass") return QCoreApplication::translate("RuleDialog", "Bypass Proxy (Direct to System DNS)");
+    if (action == "local") return QCoreApplication::translate("RuleDialog", "Local Static IP");
+    return QString::fromStdString(action);
+}
+
+QString blockModeLabel(const std::string& mode) {
+    if (mode == "nxdomain") return QCoreApplication::translate("RuleDialog", "NXDOMAIN (Domain not found)");
+    if (mode == "null_ip") return QCoreApplication::translate("RuleDialog", "Null IP (0.0.0.0 / ::)");
+    if (mode == "refused") return QCoreApplication::translate("RuleDialog", "REFUSED (Refused error)");
+    if (mode == "drop") return QCoreApplication::translate("RuleDialog", "DROP (Silent drop, no response)");
+    return QString::fromStdString(mode);
+}
+
+}  // namespace
 
 RulesPage::RulesPage(QWidget* parent) : QWidget(parent) {
     auto* root = new QVBoxLayout(this);
@@ -80,10 +102,12 @@ void RulesPage::setRules(const std::vector<RuleConfig>& rules) {
         for (const auto& h : r.hostnames) hosts << QString::fromStdString(h);
         if (hosts.isEmpty() && !r.pattern.empty()) hosts << QString::fromStdString(r.pattern);
         if (!r.hostsFile.empty()) hosts << tr("[Hosts File]");
-        ruleTable_->setItem(i, 1, new QTableWidgetItem(hosts.join(QStringLiteral(", "))));
-        ruleTable_->setItem(i, 2, new QTableWidgetItem(QString::fromStdString(r.action)));
+        auto* hostsItem = new QTableWidgetItem(hosts.join(QStringLiteral(", ")));
+        hostsItem->setToolTip(hosts.join(QLatin1Char('\n')));
+        ruleTable_->setItem(i, 1, hostsItem);
+        ruleTable_->setItem(i, 2, new QTableWidgetItem(actionLabel(r.action)));
         QString details = QString::fromStdString(!r.target.empty() ? r.target : r.upstream);
-        if (r.action == "block") details = QString::fromStdString(r.blockMode);
+        if (r.action == "block") details = blockModeLabel(r.blockMode);
         if (r.action == "local") details = QString::fromStdString(r.localIp);
         ruleTable_->setItem(i, 3, new QTableWidgetItem(details));
     }

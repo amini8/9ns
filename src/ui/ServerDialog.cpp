@@ -46,6 +46,8 @@ void ServerDialog::buildUi() {
     nameEdit_->setText(QString::fromStdString(server_.name));
 
     typeCombo_ = new QComboBox(this);
+    typeCombo_->setObjectName(QStringLiteral("serverProtocol"));
+    typeCombo_->setLayoutDirection(Qt::LeftToRight);
     typeCombo_->addItems(QStringList{QStringLiteral("doh"), QStringLiteral("dot"), QStringLiteral("plain"), QStringLiteral("dnscrypt"), QStringLiteral("odoh"), QStringLiteral("doq")});
     if (!server_.type.empty()) {
         // Keep types the combo does not list (e.g. "relay") selectable so
@@ -57,14 +59,20 @@ void ServerDialog::buildUi() {
     }
 
     addressEdit_ = new QLineEdit(this);
+    addressEdit_->setObjectName(QStringLiteral("serverAddress"));
+    addressEdit_->setLayoutDirection(Qt::LeftToRight);
     addressEdit_->setText(QString::fromStdString(server_.address));
 
     portSpin_ = new QSpinBox(this);
+    portSpin_->setObjectName(QStringLiteral("serverPort"));
+    portSpin_->setLayoutDirection(Qt::LeftToRight);
     portSpin_->setRange(0, 65535);
     portSpin_->setSpecialValueText(tr("Default"));
     portSpin_->setValue(server_.port);
 
     bootstrapEdit_ = new QLineEdit(this);
+    bootstrapEdit_->setObjectName(QStringLiteral("serverBootstrapIps"));
+    bootstrapEdit_->setLayoutDirection(Qt::LeftToRight);
     QStringList bootstraps;
     for (const auto& ip : server_.bootstrapIps) {
         bootstraps << QString::fromStdString(ip);
@@ -73,9 +81,13 @@ void ServerDialog::buildUi() {
     bootstrapEdit_->setPlaceholderText(tr("Comma-separated IP addresses"));
 
     sniEdit_ = new QLineEdit(this);
+    sniEdit_->setObjectName(QStringLiteral("serverSni"));
+    sniEdit_->setLayoutDirection(Qt::LeftToRight);
     sniEdit_->setText(QString::fromStdString(server_.sni));
 
     proxyEdit_ = new QLineEdit(this);
+    proxyEdit_->setObjectName(QStringLiteral("serverProxyUrl"));
+    proxyEdit_->setLayoutDirection(Qt::LeftToRight);
     proxyEdit_->setText(QString::fromStdString(server_.proxy));
     proxyEdit_->setPlaceholderText(tr("https://relay-host/path (optional ODoH relay)"));
 

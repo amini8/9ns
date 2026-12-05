@@ -12,8 +12,7 @@ class Resolver;
 // The resolver must outlive this listener and all its clients.
 class ForwardProxy {
 public:
-    ForwardProxy(Resolver& resolver, Logger& logger, const ForwardProxyConfig& config,
-                 uint16_t dnsPort);
+    ForwardProxy(Resolver& resolver, Logger& logger, const ForwardProxyConfig& config);
     ~ForwardProxy();
     ForwardProxy(const ForwardProxy&) = delete;
     ForwardProxy& operator=(const ForwardProxy&) = delete;

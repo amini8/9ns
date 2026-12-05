@@ -1,6 +1,6 @@
 # Offline regression tests. Linked only when BUILD_TESTING is ON.
-# These tests must never touch ProgramData, real adapters, the registry,
-# Windows services or the network: they use QTemporaryDir and fakes only.
+# These tests must never touch ProgramData, real adapters, the registry, Windows
+# services or external networks. Proxy integration tests bind fake peers to loopback.
 
 find_package(Qt6 6.5 REQUIRED COMPONENTS Test)
 
@@ -22,6 +22,41 @@ target_include_directories(test_proxyprotocol PRIVATE ${CMAKE_SOURCE_DIR}/src)
 target_link_libraries(test_proxyprotocol PRIVATE Qt6::Test)
 add_test(NAME test_proxyprotocol COMMAND test_proxyprotocol)
 set_tests_properties(test_proxyprotocol PROPERTIES TIMEOUT 30)
+
+add_executable(test_proxytunnel test_proxytunnel.cpp
+    ${CMAKE_SOURCE_DIR}/src/transports/ProxyTunnel.cpp
+    ${CMAKE_SOURCE_DIR}/src/core/ProxyProtocol.cpp
+)
+target_include_directories(test_proxytunnel PRIVATE ${CMAKE_SOURCE_DIR}/src)
+target_compile_definitions(test_proxytunnel PRIVATE UNICODE _UNICODE NOMINMAX)
+target_link_libraries(test_proxytunnel PRIVATE Qt6::Test winhttp ws2_32)
+add_test(NAME test_proxytunnel COMMAND test_proxytunnel)
+set_tests_properties(test_proxytunnel PROPERTIES TIMEOUT 30)
+add_executable(test_plainupstreamproxy test_plainupstreamproxy.cpp
+    ${CMAKE_SOURCE_DIR}/src/core/DnsMessage.cpp
+    ${CMAKE_SOURCE_DIR}/src/core/ProxyProtocol.cpp
+    ${CMAKE_SOURCE_DIR}/src/transports/PlainUpstream.cpp
+    ${CMAKE_SOURCE_DIR}/src/transports/ProxyTunnel.cpp
+)
+target_include_directories(test_plainupstreamproxy PRIVATE ${CMAKE_SOURCE_DIR}/src)
+target_compile_definitions(test_plainupstreamproxy PRIVATE UNICODE _UNICODE NOMINMAX)
+target_link_libraries(test_plainupstreamproxy PRIVATE Qt6::Test winhttp ws2_32)
+add_test(NAME test_plainupstreamproxy COMMAND test_plainupstreamproxy)
+set_tests_properties(test_plainupstreamproxy PROPERTIES TIMEOUT 30)
+add_executable(test_resolver test_resolver.cpp
+    ${CMAKE_SOURCE_DIR}/src/core/Cache.cpp
+    ${CMAKE_SOURCE_DIR}/src/core/DnsMessage.cpp
+    ${CMAKE_SOURCE_DIR}/src/core/DnsSec.cpp
+    ${CMAKE_SOURCE_DIR}/src/core/Logger.cpp
+    ${CMAKE_SOURCE_DIR}/src/core/Pool.cpp
+    ${CMAKE_SOURCE_DIR}/src/core/Resolver.cpp
+    ${CMAKE_SOURCE_DIR}/src/core/Rules.cpp
+)
+target_include_directories(test_resolver PRIVATE ${CMAKE_SOURCE_DIR}/src)
+target_compile_definitions(test_resolver PRIVATE UNICODE _UNICODE NOMINMAX)
+target_link_libraries(test_resolver PRIVATE Qt6::Test ws2_32)
+add_test(NAME test_resolver COMMAND test_resolver)
+set_tests_properties(test_resolver PROPERTIES TIMEOUT 30)
 
 # --- ConfigSession: draft/saved/running semantics, dirty tracking ---
 add_executable(test_configsession test_configsession.cpp
@@ -53,6 +88,12 @@ add_executable(test_querylog test_querylog.cpp
 target_include_directories(test_querylog PRIVATE ${CMAKE_SOURCE_DIR}/src)
 target_link_libraries(test_querylog PRIVATE Qt6::Test Qt6::Widgets nlohmann_json::nlohmann_json)
 add_test(NAME test_querylog COMMAND test_querylog)
+add_dependencies(test_querylog 9ns_lrelease)
+qt_add_resources(test_querylog test_querylog_translation
+    PREFIX "/i18n"
+    BASE "${CMAKE_BINARY_DIR}"
+    FILES "${CMAKE_BINARY_DIR}/9ns_de.qm"
+)
 
 # --- Dialog ordering and candidate validation (pool/rule/server round-trip) ---
 add_executable(test_dialogs test_dialogs.cpp
@@ -75,8 +116,19 @@ target_compile_definitions(test_querypage PRIVATE UNICODE _UNICODE NOMINMAX)
 target_link_libraries(test_querypage PRIVATE Qt6::Test Qt6::Widgets)
 add_test(NAME test_querypage COMMAND test_querypage)
 set_tests_properties(test_querypage PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 30)
+add_executable(test_querydetails test_querydetails.cpp
+    ${CMAKE_SOURCE_DIR}/src/core/DnsMessage.cpp
+    ${CMAKE_SOURCE_DIR}/src/ui/QueryDetailsDialog.cpp
+)
+target_include_directories(test_querydetails PRIVATE ${CMAKE_SOURCE_DIR}/src)
+target_compile_definitions(test_querydetails PRIVATE UNICODE _UNICODE NOMINMAX)
+target_link_libraries(test_querydetails PRIVATE Qt6::Test Qt6::Widgets ws2_32)
+add_test(NAME test_querydetails COMMAND test_querydetails)
+set_tests_properties(test_querydetails PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 30)
 
 add_executable(test_settingspages test_settingspages.cpp
+    ${CMAKE_SOURCE_DIR}/src/ui/Localization.cpp
+    ${CMAKE_SOURCE_DIR}/src/ui/PoolDialog.cpp
     ${CMAKE_SOURCE_DIR}/src/ui/Theme.cpp
     ${CMAKE_SOURCE_DIR}/src/ui/pages/OverviewPage.cpp
     ${CMAKE_SOURCE_DIR}/src/ui/pages/RulesPage.cpp
@@ -85,8 +137,23 @@ add_executable(test_settingspages test_settingspages.cpp
     ${CMAKE_SOURCE_DIR}/src/ui/pages/SystemLogPage.cpp
 )
 target_include_directories(test_settingspages PRIVATE ${CMAKE_SOURCE_DIR}/src)
-target_compile_definitions(test_settingspages PRIVATE UNICODE _UNICODE NOMINMAX)
+target_compile_definitions(test_settingspages PRIVATE UNICODE _UNICODE NOMINMAX NS9_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
 target_link_libraries(test_settingspages PRIVATE Qt6::Test Qt6::Widgets)
+add_dependencies(test_settingspages 9ns_lrelease)
+qt_add_lrelease(test_settingspages
+    TS_FILES ${CMAKE_CURRENT_SOURCE_DIR}/fixtures/qt_numerus_fr.ts
+    QM_FILES_OUTPUT_VARIABLE TEST_NUMERUS_QM_FILES
+)
+qt_add_resources(test_settingspages test_settingspage_translations
+    PREFIX "/i18n"
+    BASE "${CMAKE_BINARY_DIR}"
+    FILES ${NS9_TRANSLATION_QM_FILES}
+)
+qt_add_resources(test_settingspages test_settingspage_numerus_translation
+    PREFIX "/i18n"
+    BASE "${CMAKE_CURRENT_BINARY_DIR}"
+    FILES ${TEST_NUMERUS_QM_FILES}
+)
 add_test(NAME test_settingspages COMMAND test_settingspages)
 set_tests_properties(test_settingspages PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 30)
 
@@ -99,6 +166,21 @@ target_compile_definitions(test_ruledialog PRIVATE UNICODE _UNICODE NOMINMAX)
 target_link_libraries(test_ruledialog PRIVATE Qt6::Test Qt6::Widgets)
 add_test(NAME test_ruledialog COMMAND test_ruledialog)
 set_tests_properties(test_ruledialog PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 30)
+add_executable(test_technicalinputs test_technicalinputs.cpp
+    ${CMAKE_SOURCE_DIR}/src/ui/ResolverJobs.h
+    ${CMAKE_SOURCE_DIR}/src/ui/ResolverJobs.cpp
+    ${CMAKE_SOURCE_DIR}/src/ui/ServerDialog.h
+    ${CMAKE_SOURCE_DIR}/src/ui/ServerDialog.cpp
+    ${CMAKE_SOURCE_DIR}/src/ui/WizardDialog.h
+    ${CMAKE_SOURCE_DIR}/src/ui/WizardDialog.cpp
+    ${CMAKE_SOURCE_DIR}/src/ui/RuleDialog.h
+    ${CMAKE_SOURCE_DIR}/src/ui/RuleDialog.cpp
+)
+target_include_directories(test_technicalinputs PRIVATE ${CMAKE_SOURCE_DIR}/src)
+target_compile_definitions(test_technicalinputs PRIVATE UNICODE _UNICODE NOMINMAX)
+target_link_libraries(test_technicalinputs PRIVATE Qt6::Test Qt6::Widgets)
+add_test(NAME test_technicalinputs COMMAND test_technicalinputs)
+set_tests_properties(test_technicalinputs PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 30)
 
 # Protocol framing and hosts parsing use fake I/O / temporary files only.
 add_executable(test_doq test_doq.cpp
@@ -245,3 +327,25 @@ target_compile_definitions(test_setupfiles PRIVATE NS9_INSTALLER_TEST UNICODE _U
 target_link_libraries(test_setupfiles PRIVATE Qt6::Test comctl32 shlwapi ole32 uuid shell32 advapi32 setupapi gdi32)
 add_test(NAME test_setupfiles COMMAND test_setupfiles)
 set_tests_properties(test_setupfiles PROPERTIES TIMEOUT 30)
+add_executable(test_windowsserviceinstall
+    test_windowsserviceinstall.cpp
+    ${CMAKE_SOURCE_DIR}/src/core/WindowsServiceInstall.cpp
+)
+target_include_directories(test_windowsserviceinstall PRIVATE ${CMAKE_SOURCE_DIR}/src)
+target_compile_definitions(test_windowsserviceinstall PRIVATE UNICODE _UNICODE NOMINMAX)
+target_link_libraries(test_windowsserviceinstall PRIVATE Qt6::Test advapi32)
+add_test(NAME test_windowsserviceinstall COMMAND test_windowsserviceinstall)
+set_tests_properties(test_windowsserviceinstall PROPERTIES TIMEOUT 30)
+add_executable(benchmark_resolver_packetloss
+    benchmark_resolver_packetloss.cpp
+    ${CMAKE_SOURCE_DIR}/src/core/Cache.cpp
+    ${CMAKE_SOURCE_DIR}/src/core/DnsMessage.cpp
+    ${CMAKE_SOURCE_DIR}/src/core/DnsSec.cpp
+    ${CMAKE_SOURCE_DIR}/src/core/Logger.cpp
+    ${CMAKE_SOURCE_DIR}/src/core/Pool.cpp
+    ${CMAKE_SOURCE_DIR}/src/core/Resolver.cpp
+    ${CMAKE_SOURCE_DIR}/src/core/Rules.cpp
+)
+target_include_directories(benchmark_resolver_packetloss PRIVATE ${CMAKE_SOURCE_DIR}/src)
+target_compile_definitions(benchmark_resolver_packetloss PRIVATE UNICODE _UNICODE NOMINMAX)
+target_link_libraries(benchmark_resolver_packetloss PRIVATE ws2_32)

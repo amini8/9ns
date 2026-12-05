@@ -49,7 +49,7 @@ private slots:
     void sortingUsesClickedColumn();
     void searchFocusAndClearAreSignalsOnly();
     void contextInspectionKeepsEvictedSnapshot();
-    void doubleClickInspectsClickedRow();
+    void keyboardActivationInspectsCurrentRow();
     void rebindingDisconnectsPreviousModel();
     void filteredFirstArrivalUpdatesEmptyMessage();
     void proxyWithoutSourceRemainsEmpty();
@@ -189,7 +189,7 @@ void TestQueryPage::contextInspectionKeepsEvictedSnapshot() {
     QCOMPARE(QString::fromStdString(model.snapshot(0)->queryName), QStringLiteral("replacement.example"));
 }
 
-void TestQueryPage::doubleClickInspectsClickedRow() {
+void TestQueryPage::keyboardActivationInspectsCurrentRow() {
     QueryLogModel model;
     QueryLogFilterProxyModel proxy;
     QueryLogPage page;
@@ -198,13 +198,18 @@ void TestQueryPage::doubleClickInspectsClickedRow() {
     page.setModels(&model, &proxy);
     auto* table = page.findChild<QTableView*>();
     QVERIFY(table);
+    page.resize(800, 400);
+    page.show();
+    QCoreApplication::processEvents();
     QString inspected;
     connect(&page, &QueryLogPage::inspectRequested, this, [&inspected](const ResolveEvent& entry) {
         inspected = QString::fromStdString(entry.queryName);
     });
-    table->selectRow(0);
-    table->doubleClicked(proxy.index(1, QueryLogModel::ColDomain));
-    QCOMPARE(inspected, proxy.index(1, QueryLogModel::ColDomain).data().toString());
+    const QModelIndex target = proxy.index(1, QueryLogModel::ColDomain);
+    table->setCurrentIndex(target);
+    table->setFocus();
+    QTest::keyClick(table, Qt::Key_Return);
+    QCOMPARE(inspected, QStringLiteral("first.example"));
 }
 
 void TestQueryPage::rebindingDisconnectsPreviousModel() {

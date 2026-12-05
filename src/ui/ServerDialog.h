@@ -49,10 +49,10 @@ inline UpstreamConfig upstreamFromServerFields(const UpstreamConfig& base, const
     return out;
 }
 
-// The dialog itself needs Qt Widgets. Offline tests link only Qt Test and
-// include this header for the mapping above, so keep the widgets behind
-// __has_include: the class is absent exactly where Widgets cannot be found.
-#if __has_include(<QDialog>)
+// The dialog itself needs Qt Widgets. Offline tests can include this header for
+// the mapping above without Widgets, while Qt's meta-object compiler must still
+// see the class declaration for widget-enabled targets.
+#if (defined(Q_MOC_RUN) && defined(QT_WIDGETS_LIB)) || __has_include(<QDialog>)
 
 #include <QDialog>
 

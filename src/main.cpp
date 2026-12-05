@@ -4,6 +4,8 @@
 
 #include <QApplication>
 #include <QAbstractNativeEventFilter>
+#include <QCoreApplication>
+#include <QTranslator>
 #include <vector>
 
 #include <cerrno>
@@ -20,10 +22,17 @@
 #include "core/SystemDns.h"
 #include "core/Text.h"
 #include "core/WindowsService.h"
+#include "ui/Localization.h"
 
 namespace {
 
 constexpr wchar_t kAppTitle[] = L"9NS";
+
+QString translatedBootstrapMessage(const QTranslator& translator, const QString& source) {
+    const QByteArray sourceUtf8 = source.toUtf8();
+    const QString translated = translator.translate("Bootstrap", sourceUtf8.constData());
+    return translated.isEmpty() ? source : translated;
+}
 
 class MaintenanceShutdownFilter : public QAbstractNativeEventFilter {
 public:
@@ -142,9 +151,17 @@ int main(int argc, char* argv[]) {
     std::wstring action;
     for (const auto& token : tokens) {
         if (token == L"--quiet" && !quiet) quiet = true;
-        else if ((token == L"--install-service" || token == L"--uninstall-service" || token == L"--restore-dns") && action.empty()) action = token;
+        else if ((token == L"--install-service" || token == L"--uninstall-service" || token == L"--start-service" ||
+                  token == L"--stop-service" || token == L"--enable-service-autostart" ||
+                  token == L"--disable-service-autostart" || token == L"--restore-dns") && action.empty()) action = token;
         else if (!action.empty() || quiet || token.compare(0, 2, L"--") == 0) return ERROR_INVALID_PARAMETER;
     }
+
+    const QString preferredLocale = Localization::preferredLanguage();
+    QTranslator translator;
+    const bool translationLoaded = Localization::loadTranslator(preferredLocale, translator);
+    const QString activeLocale = translationLoaded ? preferredLocale : QStringLiteral("en");
+
     if (!action.empty()) {
         std::string error;
         bool ok = false;
@@ -165,9 +182,21 @@ int main(int argc, char* argv[]) {
             WSACleanup();
             return ok ? 0 : 1;
         }
-        ok = action == L"--install-service" ? service::installService(error) : service::uninstallService(error);
-        if (!quiet) MessageBoxW(nullptr, ok ? L"9NS service action completed." : widen(error).c_str(),
+        if (action == L"--install-service") ok = service::installService(error);
+        else if (action == L"--uninstall-service") ok = service::uninstallService(error);
+        else if (action == L"--start-service") ok = service::startService(service::kServiceName, error);
+        else if (action == L"--stop-service") ok = service::stopService(service::kServiceName, error);
+        else if (action == L"--enable-service-autostart") ok = service::setAutomaticStart(service::kServiceName, true, error);
+        else ok = service::setAutomaticStart(service::kServiceName, false, error);
+        if (!quiet) {
+            const QString message = ok
+                ? translatedBootstrapMessage(translator, QCoreApplication::translate(
+                      "Bootstrap", "9NS service action completed."))
+                : translatedBootstrapMessage(translator, QCoreApplication::translate(
+                      "Bootstrap", "9NS service action failed: %1")).arg(QString::fromStdWString(widen(error)));
+            MessageBoxW(nullptr, message.toStdWString().c_str(),
                                 kAppTitle, MB_OK | (ok ? MB_ICONINFORMATION : MB_ICONERROR));
+        }
         return ok ? 0 : 1;
     }
     if (quiet) return ERROR_INVALID_PARAMETER;
@@ -175,7 +204,9 @@ int main(int argc, char* argv[]) {
     // Two instances would fight over port 53 and over the adapter DNS backup.
     HANDLE instanceLock = CreateMutexW(nullptr, FALSE, L"Local\\9NSSingleInstance");
     if (instanceLock && GetLastError() == ERROR_ALREADY_EXISTS) {
-        MessageBoxW(nullptr, L"9NS is already running.", kAppTitle, MB_OK | MB_ICONINFORMATION);
+        const QString message = translatedBootstrapMessage(translator, QCoreApplication::translate(
+            "Bootstrap", "9NS is already running."));
+        MessageBoxW(nullptr, message.toStdWString().c_str(), kAppTitle, MB_OK | MB_ICONINFORMATION);
         CloseHandle(instanceLock);
         return 0;
     }
@@ -185,10 +216,10 @@ int main(int argc, char* argv[]) {
     std::wstring dataDir;
     std::string dirError;
     if (!protected_runtime::ensureDataDirectory(dataDir, dirError)) {
-        MessageBoxW(nullptr,
-                    widen("The data folder %ProgramData%\\9NS could not be created or secured: " + dirError)
-                        .c_str(),
-                    kAppTitle, MB_OK | MB_ICONERROR);
+        const QString message = translatedBootstrapMessage(translator, QCoreApplication::translate(
+            "Bootstrap", "The data folder %ProgramData%\\9NS could not be created or secured: %1"))
+                .arg(QString::fromStdWString(widen(dirError)));
+        MessageBoxW(nullptr, message.toStdWString().c_str(), kAppTitle, MB_OK | MB_ICONERROR);
         if (instanceLock) {
             CloseHandle(instanceLock);
         }
@@ -200,7 +231,9 @@ int main(int argc, char* argv[]) {
 
     WSADATA wsa{};
     if (WSAStartup(MAKEWORD(2, 2), &wsa) != 0) {
-        MessageBoxW(nullptr, L"Winsock could not be initialized.", kAppTitle, MB_OK | MB_ICONERROR);
+        const QString message = translatedBootstrapMessage(translator, QCoreApplication::translate(
+            "Bootstrap", "Winsock could not be initialized."));
+        MessageBoxW(nullptr, message.toStdWString().c_str(), kAppTitle, MB_OK | MB_ICONERROR);
         if (instanceLock) {
             CloseHandle(instanceLock);
         }
@@ -213,7 +246,12 @@ int main(int argc, char* argv[]) {
         QApplication app(argc, argv);
         MaintenanceShutdownFilter maintenanceShutdown;
         app.installNativeEventFilter(&maintenanceShutdown);
+        QApplication::setOrganizationName(QStringLiteral("9NS"));
         QApplication::setApplicationName(QStringLiteral("9NS"));
+        if (translationLoaded && activeLocale != QLatin1String("en")) {
+            app.installTranslator(&translator);
+        }
+        QApplication::setLayoutDirection(Localization::layoutDirection(activeLocale));
         Theme::apply(app);
 
         Logger logger;

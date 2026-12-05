@@ -8,6 +8,7 @@
 #include <QSignalSpy>
 #include <QSortFilterProxyModel>
 #include <QAbstractItemModelTester>
+#include <QTranslator>
 
 #include <chrono>
 #include <thread>
@@ -30,6 +31,27 @@ ResolveEvent makeEvent(const std::string& name, const std::string& action = "Res
     return ev;
 }
 
+class TranslatorGuard final {
+public:
+    explicit TranslatorGuard(QTranslator& translator)
+        : translator_(translator), installed_(QCoreApplication::installTranslator(&translator_)) {}
+
+    ~TranslatorGuard() {
+        if (installed_) {
+            QCoreApplication::removeTranslator(&translator_);
+        }
+    }
+
+    TranslatorGuard(const TranslatorGuard&) = delete;
+    TranslatorGuard& operator=(const TranslatorGuard&) = delete;
+
+    bool isInstalled() const { return installed_; }
+
+private:
+    QTranslator& translator_;
+    bool installed_;
+};
+
 }  // namespace
 
 class TestQueryLog : public QObject {
@@ -44,6 +66,7 @@ private slots:
     void clearResetsRows();
     void domainFilterIsCaseInsensitive();
     void statusFilterIsExact();
+    void statusFilterUsesStableActionWhenDisplayIsTranslated();
     void domainAndStatusCombineWithAnd();
     void changingAndClearingFiltersUpdatesExistingRows();
     void filterMatchesAllActionValues();
@@ -142,6 +165,24 @@ void TestQueryLog::statusFilterIsExact() {
     proxy.setStatusFilter(QStringLiteral("Blocked"));
     QCOMPARE(proxy.rowCount(), 1);
     QCOMPARE(proxy.data(proxy.index(0, QueryLogModel::ColDomain)).toString(), QStringLiteral("ads.example"));
+}
+
+void TestQueryLog::statusFilterUsesStableActionWhenDisplayIsTranslated() {
+    QTranslator translator;
+    QVERIFY(translator.load(QStringLiteral(":/i18n/9ns_de.qm")));
+    TranslatorGuard translatorGuard(translator);
+    QVERIFY(translatorGuard.isInstalled());
+
+    QueryLogModel model;
+    model.addEvent(makeEvent("ads.example", "Blocked"));
+    QueryLogFilterProxyModel proxy;
+    proxy.setSourceModel(&model);
+    proxy.setStatusFilter(QStringLiteral("Blocked"));
+
+    QCOMPARE(model.data(model.index(0, QueryLogModel::ColAction)).toString(), QStringLiteral("Blockiert"));
+    QCOMPARE(model.data(model.index(0, QueryLogModel::ColAction), QueryLogModel::ActionFilterRole).toString(),
+             QStringLiteral("Blocked"));
+    QCOMPARE(proxy.rowCount(), 1);
 }
 
 void TestQueryLog::domainAndStatusCombineWithAnd() {

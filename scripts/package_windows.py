@@ -21,6 +21,7 @@ ZIP_OUTPUT = os.path.join(DIST_DIR, "9ns-windows-x64.zip")
 
 SYSTEM_DLLS = {
     "advapi32.dll", "kernel32.dll", "user32.dll", "gdi32.dll", "msvcrt.dll",
+    "ucrtbase.dll",
     "shell32.dll", "ole32.dll", "oleaut32.dll", "comctl32.dll", "comdlg32.dll",
     "winspool.drv", "imm32.dll", "ws2_32.dll", "winmm.dll", "shlwapi.dll",
     "version.dll", "iphlpapi.dll", "netapi32.dll", "winhttp.dll", "crypt32.dll",
@@ -31,17 +32,17 @@ SYSTEM_DLLS = {
 }
 
 def detect_toolchain():
-    """Returns (mingw_bin, qt_plugins_dir, objdump) for the MSYS2 MinGW64 environment."""
+    """Returns (toolchain_bin, qt_plugins_dir, objdump) for the active MSYS2 environment."""
     objdump = shutil.which("objdump")
     if objdump:
-        mingw_bin = os.path.dirname(os.path.abspath(objdump))
-        plugins = os.path.normpath(os.path.join(mingw_bin, os.pardir, "share", "qt6", "plugins"))
-        if os.path.isfile(os.path.join(mingw_bin, "Qt6Core.dll")) and os.path.isdir(plugins):
-            return mingw_bin, plugins, objdump
-    sys.exit("Error: MSYS2 MinGW64 toolchain not found. Run from the MSYS2 MinGW64 shell "
-             "(mingw64/bin first on PATH).")
+        toolchain_bin = os.path.dirname(os.path.abspath(objdump))
+        plugins = os.path.normpath(os.path.join(toolchain_bin, os.pardir, "share", "qt6", "plugins"))
+        if os.path.isfile(os.path.join(toolchain_bin, "Qt6Core.dll")) and os.path.isdir(plugins):
+            return toolchain_bin, plugins, objdump
+    sys.exit("Error: MSYS2 UCRT64 toolchain not found. Run from the MSYS2 UCRT64 shell "
+             "(ucrt64/bin first on PATH).")
 
-MINGW_BIN, QT_PLUGINS_DIR, OBJDUMP = detect_toolchain()
+TOOLCHAIN_BIN, QT_PLUGINS_DIR, OBJDUMP = detect_toolchain()
 BUILD_EXE = "build-win/9ns.exe"
 
 def get_imported_dlls(filepath):
@@ -60,7 +61,7 @@ def main():
         sys.exit(1)
 
     print("=== Creating 9NS Windows x64 Distribution Package ===")
-    print(f"Toolchain bin: {MINGW_BIN}")
+    print(f"Toolchain bin: {TOOLCHAIN_BIN}")
     print(f"Qt plugins:    {QT_PLUGINS_DIR}")
     
     # 1. Clean staging directory
@@ -93,7 +94,7 @@ def main():
             print(f"Copied imageformats/{img}")
 
     # 4. Resolve transitive dependencies
-    available_dlls = {f.lower(): f for f in os.listdir(MINGW_BIN) if f.lower().endswith(".dll")}
+    available_dlls = {f.lower(): f for f in os.listdir(TOOLCHAIN_BIN) if f.lower().endswith(".dll")}
 
     to_analyze = [
         os.path.join(STAGE_DIR, "9ns.exe"),
@@ -116,7 +117,7 @@ def main():
                 continue
             if dep in available_dlls:
                 real_name = available_dlls[dep]
-                src = os.path.join(MINGW_BIN, real_name)
+                src = os.path.join(TOOLCHAIN_BIN, real_name)
                 dst = os.path.join(STAGE_DIR, real_name)
                 shutil.copy2(src, dst)
                 copied_dlls.add(dep)

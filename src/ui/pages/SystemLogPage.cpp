@@ -3,6 +3,7 @@
 #include <QHBoxLayout>
 #include <QPlainTextEdit>
 #include <QPushButton>
+#include <QScrollBar>
 #include <QVBoxLayout>
 
 #include "ui/Theme.h"
@@ -31,7 +32,11 @@ SystemLogPage::SystemLogPage(QWidget* parent) : QWidget(parent) {
 }
 
 void SystemLogPage::appendLine(const QString& line) {
+    QScrollBar* scrollBar = logView_->verticalScrollBar();
+    const int previousPosition = scrollBar->value();
+    const bool wasFollowingNewest = previousPosition >= scrollBar->maximum();
     logView_->appendPlainText(line);
+    scrollBar->setValue(wasFollowingNewest ? scrollBar->maximum() : previousPosition);
 }
 
 void SystemLogPage::clear() {

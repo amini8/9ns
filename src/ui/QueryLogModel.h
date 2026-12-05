@@ -36,6 +36,9 @@ public:
         SortTimestamp = Qt::UserRole + 1,
         SortLatency,
     };
+    enum FilterRole {
+        ActionFilterRole = Qt::UserRole + 3,
+    };
 
     explicit QueryLogModel(QObject* parent = nullptr, size_t maxEntries = 5000);
     ~QueryLogModel() override = default;

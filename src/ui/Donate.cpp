@@ -7,14 +7,65 @@
 #include <QHBoxLayout>
 #include <QIcon>
 #include <QLabel>
+#include <QMessageBox>
 #include <QObject>
 #include <QPushButton>
+#include <QSettings>
 #include <QString>
 #include <QVBoxLayout>
 
 namespace Donate {
 
+namespace {
+
+constexpr auto kDonationPromptSetting = "donate/introPromptShown";
+
+bool shouldOpenDonationDetails(QWidget* parent) {
+    static bool promptShownThisSession = false;
+    if (promptShownThisSession) {
+        return true;
+    }
+
+    QSettings settings(QStringLiteral("9NS"), QStringLiteral("9NS"));
+    settings.sync();
+
+    if (settings.status() != QSettings::NoError) {
+        promptShownThisSession = true;
+        return true;
+    }
+    if (settings.value(QLatin1String(kDonationPromptSetting), false).toBool()) {
+        promptShownThisSession = true;
+        return true;
+    }
+
+    QMessageBox prompt(QMessageBox::Question,
+                       QObject::tr("Donate to 9NS"),
+                       QObject::tr("Enjoying 9NS?"),
+                       QMessageBox::NoButton,
+                       parent);
+    const QIcon appIcon(QStringLiteral(":/icons/9ns-mark.svg"));
+    prompt.setWindowIcon(appIcon);
+    prompt.setIconPixmap(appIcon.pixmap(40, 40));
+    prompt.setInformativeText(QObject::tr("9NS is free and open-source software. If it is useful to you, "
+                                          "please consider supporting its maintenance with a donation."));
+    auto* donateButton = prompt.addButton(QObject::tr("View donation details"), QMessageBox::AcceptRole);
+    prompt.addButton(QObject::tr("Maybe later"), QMessageBox::RejectRole);
+    prompt.setDefaultButton(donateButton);
+    prompt.exec();
+
+    promptShownThisSession = true;
+    settings.setValue(QLatin1String(kDonationPromptSetting), true);
+    settings.sync();
+    return prompt.clickedButton() == donateButton;
+}
+
+}
+
 void showDialog(QWidget* parent) {
+    if (!shouldOpenDonationDetails(parent)) {
+        return;
+    }
+
     QDialog dlg(parent);
     dlg.setWindowTitle(QObject::tr("Donate to 9NS"));
     dlg.setWindowIcon(QIcon(QStringLiteral(":/icons/9ns-mark.svg")));

@@ -75,7 +75,20 @@ Bytes makeHttpConnectRequest(const HttpConnectRequest& request);
 // Responses contain no body; 407 includes a Basic proxy-auth challenge.
 Bytes makeHttpResponse(int statusCode);
 Stage parseHttpResponse(const Bytes& bytes, HttpResponse& out, size_t& consumed);
+std::string httpMethod(const Bytes& bytes);
+struct HttpForwardRequest {
+    Target target;
+    std::string method;
+    std::string originForm;  
+    std::vector<std::pair<std::string, std::string>> headers;
+    bool hasCredentials = false;
+    std::string username;
+    std::string password;
+};
+Stage parseHttpForward(const Bytes& bytes, HttpForwardRequest& out, size_t& consumed);
+Bytes makeHttpForwardRequest(const HttpForwardRequest& request);
 bool decodeBase64(const std::string& encoded, std::string& decoded);
+bool isLoopbackOrUnspecified(const std::string& numericHost);
 
 // Builders reject invalid fields with std::invalid_argument.
 enum class Refusal { Blocked, NotFound, Failed, Authentication, UnsupportedCommand, UnsupportedAddress };

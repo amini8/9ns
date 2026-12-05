@@ -29,7 +29,7 @@ failed_tests = 0
 
 OBJDUMP = shutil.which("objdump")
 if not OBJDUMP:
-    raise SystemExit("Error: objdump not found. Run from the MSYS2 MinGW64 shell (mingw64/bin first on PATH).")
+    raise SystemExit("Error: objdump not found. Run from the MSYS2 UCRT64 shell (ucrt64/bin first on PATH).")
 
 def report(name, success, detail=""):
     global passed_tests, failed_tests

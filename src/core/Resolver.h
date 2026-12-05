@@ -5,6 +5,7 @@
 #include <mutex>
 #include <string>
 #include <unordered_map>
+#include <vector>
 
 #include "core/Cache.h"
 #include "core/Config.h"
@@ -31,7 +32,7 @@ struct ResolveEvent {
 };
 
 // Outcome of a hostname lookup performed for the local forwarding proxy.
-enum class LookupVerdict { Allowed, Blocked, NotFound, Failed };
+enum class LookupVerdict { Allowed, PartialAllowed, Blocked, NotFound, Failed };
 
 // Answers one DNS query. Coordinates Rules, Pools, Upstreams, Reply Cache, and DNSSEC Validation.
 class Resolver {
@@ -48,9 +49,11 @@ public:
     dns::Bytes resolve(const dns::Bytes& query, const dns::Query& parsed, const std::string& clientIp = "127.0.0.1");
 
     // Resolves a host name for the local forwarding proxy through the same rules, cache,
-    // pools and DNSSEC path as a DNS query, so a blocked name is reported instead of being
-    // connected to. Addresses are numeric text, IPv4 before IPv6. A blocked, missing or
-    // failed lookup leaves addresses empty. Safe to call from multiple threads.
+    // pools and DNSSEC path as a DNS query. Query-type block rules exclude only that address
+    // family; a usable answer from the other family may still be connected to. A usable A answer
+    // may be returned as PartialAllowed if the AAAA lookup has a transient failure; security and
+    // malformed-response failures remain fail-closed. Addresses are numeric text, IPv4 before IPv6.
+    // Safe to call from multiple threads.
     LookupVerdict resolveAddresses(const std::string& name, const std::string& clientIp,
                                    std::vector<std::string>& addresses);
 
@@ -58,6 +61,11 @@ public:
     Cache& cache() { return cache_; }
 
 private:
+    enum class QueryOutcome { Normal, TransientFailure, SecurityFailure, MalformedFailure };
+
+    dns::Bytes resolveInternal(const dns::Bytes& query, const dns::Query& parsed,
+                               const std::string& clientIp, QueryOutcome* outcome);
+
     Logger& logger_;
     Config config_;
     Rules rules_;

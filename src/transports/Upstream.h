@@ -14,8 +14,8 @@ public:
     virtual ~Upstream() = default;
 
     // Builds the upstream for a config entry. Throws std::runtime_error if the address is unusable.
-    // The optional upstream proxy is applied to every transport that can traverse it; DoQ and
-    // DNSCrypt-over-UDP cannot and validateConfig rejects that combination up front.
+    // The optional upstream proxy is applied only to supported transports; DoQ and DNSCrypt are
+    // rejected by validateConfig because they cannot use this proxy path.
     static std::unique_ptr<Upstream> create(const UpstreamConfig& config,
                                             const UpstreamProxyConfig& proxy = {});
 
@@ -47,8 +47,8 @@ public:
     }
 
 protected:
-    Upstream(std::string name, std::string type)
-        : name_(std::move(name)), type_(std::move(type)) {}
+    Upstream(std::string name, std::string type, UpstreamProxyConfig proxy = {})
+        : name_(std::move(name)), type_(std::move(type)), upstreamProxy_(std::move(proxy)) {}
 
     // Declares this channel's trust provenance. create() sets it from the resolved
     // transport and tls_verify; test fakes may set it directly.

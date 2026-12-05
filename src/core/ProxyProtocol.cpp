@@ -4,6 +4,7 @@
 #include <array>
 #include <stdexcept>
 #include <utility>
+#include <vector>
 
 namespace proxyproto {
 namespace {
@@ -302,6 +303,25 @@ std::string encodeBase64(const std::string& input) {
     }
     return result;
 }
+bool httpAuthority(const std::string& text, uint16_t defaultPort, Target& target) {
+    if (text.empty()) return false;
+    if (text.size() > 1 && text[0] == '[') {
+        return authority(text, target);
+    }
+    const size_t colon = text.find(':');
+    if (colon == std::string::npos) {
+        if (!validHost(text, target.hostIsNumeric)) return false;
+        target.host = text;
+        target.port = defaultPort;
+        return true;
+    }
+    if (text.find(':', colon + 1) != std::string::npos) return false;
+    return authority(text, target);
+}
+bool hopByHop(const std::string& name) {
+    return name == "proxy-authorization" || name == "proxy-connection" || name == "connection" ||
+           name == "keep-alive";
+}
 
 } // namespace
 
@@ -496,6 +516,24 @@ bool decodeBase64(const std::string& encoded, std::string& decoded) {
     decoded = std::move(result);
     return true;
 }
+bool isLoopbackOrUnspecified(const std::string& numericHost) {
+    Bytes address;
+    if (ipv4(numericHost, address)) {
+        return address[0] == 0 || address[0] == 127;
+    }
+    if (!ipv6(numericHost, address)) return false;
+    const bool zeroPrefix = std::all_of(address.begin(), address.begin() + 10,
+                                       [](uint8_t b) { return b == 0; });
+    const uint16_t tail = word(address, 10);
+    if (zeroPrefix && (tail == 0 || tail == 1)) return true;
+    if (zeroPrefix && tail == 0xFFFF) {
+        return address[12] == 0 || address[12] == 127;
+    }
+    if (std::all_of(address.begin(), address.begin() + 12, [](uint8_t b) { return b == 0; })) {
+        return address[12] == 0 || address[12] == 127;
+    }
+    return false;
+}
 Stage parseHttpConnect(const Bytes& bytes, HttpConnectRequest& out, size_t& consumed) {
     consumed = 0;
     HttpHead head;
@@ -596,6 +634,96 @@ Stage parseHttpResponse(const Bytes& bytes, HttpResponse& out, size_t& consumed)
     out.statusCode = status;
     consumed = end;
     return Stage::Done;
+}
+std::string httpMethod(const Bytes& bytes) {
+    const size_t space = std::find(bytes.begin(), bytes.end(), ' ') - bytes.begin();
+    if (space >= bytes.size()) return {};
+    std::string method(bytes.begin(), bytes.begin() + space);
+    return token(method) ? method : std::string();
+}
+Stage parseHttpForward(const Bytes& bytes, HttpForwardRequest& out, size_t& consumed) {
+    consumed = 0;
+    HttpHead head;
+    size_t end = 0;
+    const Stage stage = httpHead(bytes, head, end);
+    if (stage != Stage::Done) return stage;
+    const size_t firstSpace = head.first.find(' ');
+    if (firstSpace == std::string::npos) return Stage::Malformed;
+    const size_t secondSpace = head.first.find(' ', firstSpace + 1);
+    if (secondSpace == std::string::npos) return Stage::Malformed;
+    HttpForwardRequest parsed;
+    parsed.method = head.first.substr(0, firstSpace);
+    if (!token(parsed.method)) return Stage::Malformed;
+    const std::string version = head.first.substr(secondSpace + 1);
+    if (version != "HTTP/1.1" && version != "HTTP/1.0") return Stage::Malformed;
+    const std::string uri = head.first.substr(firstSpace + 1, secondSpace - firstSpace - 1);
+    if (uri.compare(0, 7, "http://") != 0) return Stage::Malformed;
+    const std::string rest = uri.substr(7);
+    const size_t slash = rest.find('/');
+    const std::string authorityText = slash == std::string::npos ? rest : rest.substr(0, slash);
+    if (!httpAuthority(authorityText, 80, parsed.target)) return Stage::Malformed;
+    parsed.originForm = slash == std::string::npos ? "/" : rest.substr(slash);
+    if (parsed.originForm.empty() || parsed.originForm.size() > 4096 ||
+        !clean(parsed.originForm) || parsed.originForm.find(' ') != std::string::npos)
+        return Stage::Malformed;
+    const std::string expectedHost =
+        parsed.target.host.find(':') == std::string::npos ? parsed.target.host
+                                                          : "[" + parsed.target.host + "]";
+    bool sawAuthorization = false;
+    for (const auto& header : head.headers) {
+        if (header.first == "host") {
+            const std::string declared = lowercase(header.second);
+            const bool matches = declared == lowercase(expectedHost) ||
+                declared == lowercase(expectedHost + ":" + std::to_string(parsed.target.port)) ||
+                (parsed.target.port == 80 && declared == lowercase(expectedHost + ":80"));
+            if (!matches) return Stage::Malformed;
+            continue;
+        }
+        if (header.first == "proxy-authorization") {
+            if (sawAuthorization) return Stage::Malformed;
+            sawAuthorization = true;
+            const size_t space = header.second.find_first_of(" \t");
+            if (lowercase(header.second.substr(0, space)) != "basic") continue;
+            if (space == std::string::npos) return Stage::Malformed;
+            const std::string encoded = trim(header.second.substr(space + 1));
+            std::string decoded;
+            if (encoded.empty() || !decodeBase64(encoded, decoded)) return Stage::Malformed;
+            const size_t colon = decoded.find(':');
+            if (colon == std::string::npos) return Stage::Malformed;
+            parsed.username = decoded.substr(0, colon);
+            parsed.password = decoded.substr(colon + 1);
+            if (!credential(parsed.username) || !credential(parsed.password, true))
+                return Stage::Malformed;
+            parsed.hasCredentials = true;
+            continue;
+        }
+        if (!hopByHop(header.first) && !clean(header.second)) return Stage::Malformed;
+        if (!hopByHop(header.first)) parsed.headers.push_back(header);
+    }
+    out = std::move(parsed);
+    consumed = end;
+    return Stage::Done;
+}
+
+Bytes makeHttpForwardRequest(const HttpForwardRequest& request) {
+    require(token(request.method), "invalid HTTP forwarding method");
+    require(!request.originForm.empty() && request.originForm[0] == '/' &&
+                clean(request.originForm) && request.originForm.find(' ') == std::string::npos,
+            "invalid HTTP forwarding target");
+    require(request.target.port != 0, "invalid HTTP forwarding port");
+    const std::string host = request.target.host.find(':') == std::string::npos
+                                 ? request.target.host
+                                 : "[" + request.target.host + "]";
+    const std::string hostHeader =
+        request.target.port == 80 ? host : host + ":" + std::to_string(request.target.port);
+    std::string result = request.method + " " + request.originForm + " HTTP/1.1\r\n";
+    for (const auto& header : request.headers) {
+        if (hopByHop(header.first) || header.first == "host") continue;
+        if (!token(header.first) || !clean(header.second)) continue;
+        result += header.first + ": " + header.second + "\r\n";
+    }
+    result += "Host: " + hostHeader + "\r\nConnection: close\r\n\r\n";
+    return Bytes(result.begin(), result.end());
 }
 RefusalCodes refusalFor(Refusal refusal) {
     switch (refusal) {

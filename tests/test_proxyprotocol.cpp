@@ -45,6 +45,9 @@ void malformed(const Bytes& frame, Parser parser) {
 Bytes http(const std::string& authority, const std::string& headers = {}) {
     return bytes("CONNECT " + authority + " HTTP/1.1\r\n" + headers + "\r\n");
 }
+Bytes httpForward(const std::string& method, const std::string& uri, const std::string& headers = {}) {
+    return bytes(method + " " + uri + " HTTP/1.1\r\n" + headers + "\r\n");
+}
 }
 
 class TestProxyProtocol : public QObject {
@@ -60,6 +63,14 @@ private slots:
         QCOMPARE(detectProtocol('G'), Protocol::HttpConnect);
         for (uint8_t value : {uint8_t(0), uint8_t(1), uint8_t(32), uint8_t(127), uint8_t(255)})
             QCOMPARE(detectProtocol(value), Protocol::Unknown);
+    }
+    void loopbackDestinations() {
+        for (const char* host : {"127.0.0.1", "127.255.0.9", "0.0.0.0", "::1", "::",
+                                 "::ffff:127.0.0.1", "0:0:0:0:0:0:0:1"})
+            QVERIFY2(isLoopbackOrUnspecified(host), host);
+        for (const char* host : {"10.0.0.1", "192.168.1.1", "8.8.8.8", "fe80::1", "2001:db8::1",
+                                 "example.com", "", "127.0.0.1x"})
+            QVERIFY2(!isLoopbackOrUnspecified(host), host);
     }
     void greetingsAndChoices() {
         for (const Bytes& methods : {Bytes{0}, Bytes{0, 2}, Bytes{1, 0x80, 0xFF}, Bytes(255, 2)}) {
@@ -274,6 +285,83 @@ private slots:
             QCOMPARE(out.isConnect, connect);
         }
         fragmented<HttpConnectRequest>(http("a:80", "Content-Length: 0\r\n"), parseHttpConnect);
+    }
+    void httpMethodPeek() {
+        QCOMPARE(httpMethod(Bytes{}), std::string());
+        QCOMPARE(httpMethod(bytes("GE")), std::string());
+        QCOMPARE(httpMethod(bytes("GET ")), std::string("GET"));
+        QCOMPARE(httpMethod(bytes("GET http://example.com/ HTTP/1.1\r\n")), std::string("GET"));
+        QCOMPARE(httpMethod(bytes("CONNECT example.com:443 HTTP/1.1\r\n")), std::string("CONNECT"));
+        QCOMPARE(httpMethod(bytes("POST /x HTTP/1.1\r\n")), std::string("POST"));
+    }
+    void httpForwardParsing() {
+        const auto frame = httpForward("GET", "http://example.com/a/b?c=d", "Host: example.com\r\n");
+        fragmented<HttpForwardRequest>(frame, parseHttpForward);
+        HttpForwardRequest parsed;
+        size_t consumed = 0;
+        QCOMPARE(parseHttpForward(frame, parsed, consumed), Stage::Done);
+        QCOMPARE(parsed.method, std::string("GET"));
+        QCOMPARE(parsed.target.host, std::string("example.com"));
+        QCOMPARE(parsed.target.port, uint16_t(80));
+        QCOMPARE(parsed.originForm, std::string("/a/b?c=d"));
+
+        HttpForwardRequest withPort;
+        QCOMPARE(parseHttpForward(httpForward("POST", "http://example.com:8080/x"), withPort, consumed),
+                 Stage::Done);
+        QCOMPARE(withPort.target.port, uint16_t(8080));
+        QCOMPARE(withPort.originForm, std::string("/x"));
+
+        HttpForwardRequest bare;
+        QCOMPARE(parseHttpForward(httpForward("GET", "http://example.com"), bare, consumed), Stage::Done);
+        QCOMPARE(bare.originForm, std::string("/"));
+
+        HttpForwardRequest v6;
+        QCOMPARE(parseHttpForward(httpForward("GET", "http://[2001:db8::1]:8000/x"), v6, consumed),
+                 Stage::Done);
+        QCOMPARE(v6.target.host, std::string("2001:db8::1"));
+        QCOMPARE(v6.target.port, uint16_t(8000));
+
+        HttpForwardRequest authed;
+        QCOMPARE(parseHttpForward(httpForward("GET", "http://example.com/x",
+                                              "Proxy-Authorization: Basic dXNlcjpwYXNz\r\n"),
+                                  authed, consumed), Stage::Done);
+        QVERIFY(authed.hasCredentials);
+        QCOMPARE(authed.username, std::string("user"));
+        QCOMPARE(authed.password, std::string("pass"));
+
+        for (const auto& bad : {httpForward("GET", "/origin/form"),
+                                httpForward("GET", "https://example.com/x"),
+                                httpForward("GET", "ftp://example.com/x"),
+                                httpForward("GET", "http://"),
+                                httpForward("GET", "http://exa mple.com/x"),
+                                httpForward("GET", "http://example.com/x", "Host: other.example\r\n")})
+            malformed<HttpForwardRequest>(bad, parseHttpForward);
+    }
+    void httpForwardBuild() {
+        HttpForwardRequest request;
+        request.method = "GET";
+        request.target = {"example.com", 80, false};
+        request.originForm = "/a?b";
+        request.headers = {{"host", "example.com"},
+                           {"proxy-authorization", "Basic c2VjcmV0"},
+                           {"connection", "keep-alive"},
+                           {"accept", "*/*"}};
+        const std::string built = string(makeHttpForwardRequest(request));
+        QCOMPARE(built, std::string("GET /a?b HTTP/1.1\r\naccept: */*\r\nHost: example.com\r\n"
+                                    "Connection: close\r\n\r\n"));
+        QVERIFY(built.find("c2VjcmV0") == std::string::npos);
+
+        HttpForwardRequest withPort = request;
+        withPort.target.port = 8080;
+        QVERIFY(string(makeHttpForwardRequest(withPort)).find("Host: example.com:8080\r\n") !=
+                std::string::npos);
+
+        HttpForwardRequest badTarget = request;
+        badTarget.originForm = "a?b";
+        QVERIFY_EXCEPTION_THROWN(makeHttpForwardRequest(badTarget), std::invalid_argument);
+        HttpForwardRequest badMethod = request;
+        badMethod.method.clear();
+        QVERIFY_EXCEPTION_THROWN(makeHttpForwardRequest(badMethod), std::invalid_argument);
     }
     void httpRejectsInvalidTargetsAndHeaders() {
         for (const std::string& target : {"a", "a:", "a:0", "a:65536", "a:100000", "a:-1", "a:+1", "a:8x",

@@ -1,0 +1,146 @@
+#!/usr/bin/env python3
+"""Review paired current/legacy-simulated fake-upstream benchmark CSV rows."""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import statistics
+import sys
+from pathlib import Path
+
+PAIR_KEYS = (
+    "git_revision",
+    "cache",
+    "iterations",
+    "upstreams",
+    "loss_a_percent",
+    "loss_aaaa_percent",
+    "delay_ms",
+    "seed",
+)
+INVARIANT_METRICS = (
+    "attempts_a",
+    "attempts_aaaa",
+    "drops_a",
+    "drops_aaaa",
+    "allowed_count",
+)
+LATENCY_METRICS = ("elapsed_p50_us", "elapsed_p95_us", "elapsed_p99_us")
+
+
+def load_rows(path: Path) -> list[dict[str, str]]:
+    with path.open(newline="", encoding="utf-8") as csv_file:
+        rows = list(csv.DictReader(csv_file))
+    if not rows:
+        raise ValueError("CSV contains no benchmark rows")
+    required = set(PAIR_KEYS) | set(INVARIANT_METRICS) | set(LATENCY_METRICS) | {
+        "policy", "partial_count", "failed_count"
+    }
+    missing = required - set(rows[0])
+    if missing:
+        raise ValueError("CSV is missing required columns: " + ", ".join(sorted(missing)))
+    return rows
+
+
+def pair_key(row: dict[str, str]) -> tuple[str, ...]:
+    return tuple(row[key] for key in PAIR_KEYS)
+
+
+def analyze(rows: list[dict[str, str]]) -> tuple[str, bool]:
+    groups: dict[tuple[str, ...], dict[str, dict[str, str]]] = {}
+    for row in rows:
+        policy = row["policy"]
+        if policy not in {"current", "legacy-simulated"}:
+            raise ValueError(f"unexpected policy value: {policy}")
+        group = groups.setdefault(pair_key(row), {})
+        if policy in group:
+            raise ValueError(f"duplicate {policy} row for scenario {pair_key(row)}")
+        group[policy] = row
+
+    errors: list[str] = []
+    p50_deltas: list[float] = []
+    p95_deltas: list[float] = []
+    p99_deltas: list[float] = []
+    all_rows = len(rows)
+    complete_pairs = 0
+    for key, pair in sorted(groups.items()):
+        if set(pair) != {"current", "legacy-simulated"}:
+            errors.append(f"incomplete policy pair for {key}: {sorted(pair)}")
+            continue
+        current = pair["current"]
+        legacy = pair["legacy-simulated"]
+        complete_pairs += 1
+
+        for metric in INVARIANT_METRICS:
+            if int(current[metric]) != int(legacy[metric]):
+                errors.append(
+                    f"DNS-work invariant differs for {key}: {metric} "
+                    f"current={current[metric]} legacy={legacy[metric]}"
+                )
+        if int(current["partial_count"]) != int(legacy["failed_count"]):
+            errors.append(
+                f"fallback disposition counts differ for {key}: "
+                f"current partial={current['partial_count']} "
+                f"legacy failed={legacy['failed_count']}"
+            )
+        if int(current["failed_count"]) != 0:
+            errors.append(f"current policy unexpectedly has failures with A loss disabled for {key}")
+
+        p50_deltas.append(float(current["elapsed_p50_us"]) - float(legacy["elapsed_p50_us"]))
+        p95_deltas.append(float(current["elapsed_p95_us"]) - float(legacy["elapsed_p95_us"]))
+        p99_deltas.append(float(current["elapsed_p99_us"]) - float(legacy["elapsed_p99_us"]))
+
+    if not complete_pairs:
+        errors.append("no complete current/legacy-simulated row pairs found")
+
+    def median(values: list[float]) -> str:
+        return f"{statistics.median(values):.3f}" if values else "n/a"
+
+    lines = [
+        "# Fake-Upstream Benchmark Pair Review",
+        "",
+        f"- CSV rows: {all_rows}",
+        f"- Complete current/legacy-simulated pairs: {complete_pairs}",
+        "- Comparison type: paired policy simulation; both rows use the current resolver DNS path.",
+        "- DNS-work invariants: " + ("PASS" if not errors else "FAIL"),
+        "- Median current-minus-legacy latency deltas (microseconds): "
+        f"p50={median(p50_deltas)}, p95={median(p95_deltas)}, p99={median(p99_deltas)}",
+        "- Latency deltas are descriptive only; separate process timing noise is not a regression threshold.",
+        "",
+        "## Interpretation",
+        "",
+        "The expected result is equal A/AAAA upstream attempt counts, packet-drop counts, and complete-answer counts. "
+        "When AAAA transiently fails after A succeeds, current-policy `partial_count` should equal the simulated "
+        "legacy-policy `failed_count`. This demonstrates that the disposition change itself adds no DNS exchange in "
+        "this harness. It does not compare two compiled revisions and does not model Winsock packet loss or the "
+        "production UDP timeout.",
+        "",
+    ]
+    if errors:
+        lines.append("## Invariant failures")
+        lines.append("")
+        lines.extend(f"- {message}" for message in errors)
+        lines.append("")
+    return "\n".join(lines), not errors
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("csv", type=Path, help="CSV generated by benchmark_resolver_packetloss.py")
+    parser.add_argument("--output", type=Path, help="optional Markdown summary output")
+    args = parser.parse_args()
+    try:
+        report, passed = analyze(load_rows(args.csv))
+        if args.output:
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(report, encoding="utf-8")
+        print(report, end="")
+        return 0 if passed else 1
+    except (OSError, ValueError, KeyError) as exc:
+        print(f"CSV analysis failed: {exc}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

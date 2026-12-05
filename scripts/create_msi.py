@@ -19,7 +19,7 @@ PACKAGE_DIR = os.path.join(DIST_DIR, "9ns-windows-x64")
 WXS = os.path.join(ROOT_DIR, "packaging", "9ns.wxs")
 HARVEST_WXS = os.path.join(DIST_DIR, "PackageFiles.wxs")
 # Keep in step with kAppVersion in src/installer/setup.cpp and packaging/9ns.wxs.
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 MSI_OUTPUT = os.path.join(DIST_DIR, f"9NS-Setup-{VERSION}.msi")
 
 

@@ -56,7 +56,7 @@ void Engine::start(const Config& config) {
 
     if (config.forwardProxy.enabled) {
         try {
-            auto forward = std::make_unique<ForwardProxy>(*resolver_, logger_, config.forwardProxy, config.listenPort);
+            auto forward = std::make_unique<ForwardProxy>(*resolver_, logger_, config.forwardProxy);
             forward->start();
             forwardProxy_ = std::move(forward);
             logger_.log(Logger::Level::Info, "Forward proxy listening on loopback port " + std::to_string(config.forwardProxy.port));

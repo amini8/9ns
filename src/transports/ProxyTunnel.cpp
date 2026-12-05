@@ -38,40 +38,84 @@ bool sendBytes(SOCKET socket, const proxyproto::Bytes& bytes) {
     return sendAll(socket, bytes.data(), bytes.size());
 }
 
-bool socks5Tunnel(SOCKET socket, const UpstreamProxyConfig& proxy, const proxyproto::Target& target) {
+
+bool resolveProxyAddress(const std::string& host, uint16_t port, sockaddr_storage& out, int& length) {
+    addrinfo hints{};
+    hints.ai_family = AF_UNSPEC;
+    hints.ai_socktype = SOCK_STREAM;
+    hints.ai_protocol = IPPROTO_TCP;
+    addrinfo* result = nullptr;
+    const std::string service = std::to_string(port);
+    if (getaddrinfo(host.c_str(), service.c_str(), &hints, &result) != 0 || result == nullptr) return false;
+    std::memcpy(&out, result->ai_addr, result->ai_addrlen);
+    length = static_cast<int>(result->ai_addrlen);
+    freeaddrinfo(result);
+    return true;
+}
+
+bool socks5Tunnel(SOCKET socket, const UpstreamProxyConfig& proxy, const proxyproto::Target& target,
+                  std::string& error) {
     const bool authenticating = !proxy.username.empty();
     proxyproto::Bytes buffer = proxyproto::makeSocks5Greeting(authenticating ? proxyproto::Bytes{0, 2}
                                                                            : proxyproto::Bytes{0});
-    if (!sendBytes(socket, buffer)) return false;
+    if (!sendBytes(socket, buffer)) {
+        error = "upstream SOCKS5 proxy did not accept the greeting";
+        return false;
+    }
 
     buffer.clear();
     uint8_t method = 0xFF;
-    if (negotiate(socket, buffer, method, proxyproto::parseSocks5MethodChoice) != proxyproto::Stage::Done)
+    if (negotiate(socket, buffer, method, proxyproto::parseSocks5MethodChoice) != proxyproto::Stage::Done) {
+        error = "upstream proxy closed the connection during the SOCKS5 handshake";
         return false;
+    }
     if (authenticating) {
-        if (method != 2) return false;
+        if (method != 2) {
+            error = "upstream SOCKS5 proxy rejected username/password authentication";
+            return false;
+        }
         const proxyproto::Socks5Auth credentials{proxy.username, proxy.password};
-        if (!sendBytes(socket, proxyproto::makeSocks5Auth(credentials))) return false;
+        if (!sendBytes(socket, proxyproto::makeSocks5Auth(credentials))) {
+            error = "upstream SOCKS5 proxy closed the connection during authentication";
+            return false;
+        }
         buffer.clear();
         uint8_t status = 0;
-        if (negotiate(socket, buffer, status, proxyproto::parseSocks5AuthReply) != proxyproto::Stage::Done ||
-            status != 0)
+        if (negotiate(socket, buffer, status, proxyproto::parseSocks5AuthReply) != proxyproto::Stage::Done) {
+            error = "upstream SOCKS5 proxy closed the connection during authentication";
             return false;
+        }
+        if (status != 0) {
+            error = "upstream SOCKS5 proxy refused authentication";
+            return false;
+        }
     } else if (method != 0) {
+        error = "upstream SOCKS5 proxy requires authentication; set upstream_proxy credentials";
         return false;
     }
 
     proxyproto::Socks5Request request;
     request.command = proxyproto::Socks5Command::Connect;
     request.target = target;
-    if (!sendBytes(socket, proxyproto::makeSocks5Request(request))) return false;
+    if (!sendBytes(socket, proxyproto::makeSocks5Request(request))) {
+        error = "upstream SOCKS5 proxy closed the connection during CONNECT";
+        return false;
+    }
     buffer.clear();
     proxyproto::Socks5Reply reply;
-    return negotiate(socket, buffer, reply, proxyproto::parseSocks5Reply) == proxyproto::Stage::Done &&
-           reply.code == 0;
+    if (negotiate(socket, buffer, reply, proxyproto::parseSocks5Reply) != proxyproto::Stage::Done) {
+        error = "upstream SOCKS5 proxy did not answer CONNECT";
+        return false;
+    }
+    if (reply.code != 0) {
+        error = "upstream SOCKS5 proxy refused CONNECT (code " + std::to_string(reply.code) + ")";
+        return false;
+    }
+    return true;
 }
 
-bool httpTunnel(SOCKET socket, const UpstreamProxyConfig& proxy, const proxyproto::Target& target) {
+bool httpTunnel(SOCKET socket, const UpstreamProxyConfig& proxy, const proxyproto::Target& target,
+                std::string& error) {
     proxyproto::HttpConnectRequest request;
     request.target = target;
     request.method = "CONNECT";
@@ -79,11 +123,25 @@ bool httpTunnel(SOCKET socket, const UpstreamProxyConfig& proxy, const proxyprot
     request.hasCredentials = !proxy.username.empty();
     request.username = proxy.username;
     request.password = proxy.password;
-    if (!sendBytes(socket, proxyproto::makeHttpConnectRequest(request))) return false;
+    if (!sendBytes(socket, proxyproto::makeHttpConnectRequest(request))) {
+        error = "upstream HTTP proxy closed the connection during CONNECT";
+        return false;
+    }
     proxyproto::Bytes buffer;
     proxyproto::HttpResponse response;
-    return negotiate(socket, buffer, response, proxyproto::parseHttpResponse) == proxyproto::Stage::Done &&
-           response.statusCode >= 200 && response.statusCode < 300;
+    if (negotiate(socket, buffer, response, proxyproto::parseHttpResponse) != proxyproto::Stage::Done) {
+        error = "upstream HTTP proxy did not return a CONNECT response";
+        return false;
+    }
+    if (response.statusCode == 407) {
+        error = "upstream HTTP proxy requires authentication (407); check upstream_proxy credentials";
+        return false;
+    }
+    if (response.statusCode < 200 || response.statusCode >= 300) {
+        error = "upstream HTTP proxy refused CONNECT with status " + std::to_string(response.statusCode);
+        return false;
+    }
+    return true;
 }
 
 }  // namespace
@@ -146,28 +204,31 @@ Socket openProxyTunnel(const UpstreamProxyConfig& proxy, const std::string& host
     const bool tunnelling = proxy.enabled;
     sockaddr_storage address{};
     int length = 0;
-    try {
-        if (tunnelling) {
-            std::string proxyHost = proxy.address;
-            if (proxyHost.size() > 2 && proxyHost.front() == '[' && proxyHost.back() == ']')
-                proxyHost = proxyHost.substr(1, proxyHost.size() - 2);
-            parseEndpoint(proxyHost, proxy.port, address, length);
-        } else {
-            parseEndpoint(target.host, target.port, address, length);
+    if (tunnelling) {
+        std::string proxyHost = proxy.address;
+        if (proxyHost.size() > 2 && proxyHost.front() == '[' && proxyHost.back() == ']')
+            proxyHost = proxyHost.substr(1, proxyHost.size() - 2);
+        if (!resolveProxyAddress(proxyHost, proxy.port, address, length)) {
+            error = "cannot resolve upstream proxy host '" + proxyHost + "'";
+            return Socket(INVALID_SOCKET);
         }
-    } catch (const std::exception& exception) {
-        error = exception.what();
-        return Socket(INVALID_SOCKET);
+    } else {
+        try {
+            parseEndpoint(target.host, target.port, address, length);
+        } catch (const std::exception& exception) {
+            error = exception.what();
+            return Socket(INVALID_SOCKET);
+        }
     }
 
     Socket socket = openConnected(address, length, SOCK_STREAM, IPPROTO_TCP, error);
     if (!socket.valid()) return socket;
     if (!tunnelling) return socket;
 
-    const bool ok = proxy.type == "socks5" ? socks5Tunnel(socket.get(), proxy, target)
-                                           : httpTunnel(socket.get(), proxy, target);
+    const bool ok = proxy.type == "socks5" ? socks5Tunnel(socket.get(), proxy, target, error)
+                                           : httpTunnel(socket.get(), proxy, target, error);
     if (!ok) {
-        error = "upstream proxy tunnel negotiation failed or timed out";
+        if (error.empty()) error = "upstream proxy tunnel negotiation failed";
         return Socket(INVALID_SOCKET);
     }
     // The tunnel is open; hand back a blocking socket with the usual network timeouts.
