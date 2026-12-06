@@ -302,6 +302,24 @@ private slots:
         QVERIFY(legend.contains(QStringLiteral("≥150 ms")));
     }
 
+    void pingUpdatesOnlyTheSelectedDuplicateRow() {
+        Config current = config();
+        std::atomic<int> probes{0};
+        QStringList warnings;
+        const auto entry = item(0x02);
+        PublicResolversDialog dialog(current, services({entry, entry}, probes, warnings));
+        auto* table = dialog.findChild<QTableWidget*>(QStringLiteral("resolversTable"));
+        QVERIFY(table);
+        QTRY_COMPARE(table->rowCount(), 2);
+        auto* unselectedLatency = table->item(0, 5);
+        auto* selectedLatency = table->item(1, 5);
+        selectRows(table, 1, 1);
+        QVERIFY(QMetaObject::invokeMethod(&dialog, "onPingSelected", Qt::DirectConnection));
+        QTRY_COMPARE(probes.load(), 1);
+        QTRY_COMPARE(selectedLatency->text(), QStringLiteral("7 ms"));
+        QCOMPARE(unselectedLatency->text(), QStringLiteral("-"));
+    }
+
     void duplicateMemberPoolIsRejected() {
         Config current = config();
         std::atomic<int> probes{0};

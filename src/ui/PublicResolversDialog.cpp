@@ -535,26 +535,13 @@ std::vector<int> PublicResolversDialog::selectedItemIndices() const {
     return result;
 }
 
-int PublicResolversDialog::rowForItem(const QString& stamp, const QString& name) const {
-    int nameMatch = -1;
+int PublicResolversDialog::rowForItem(int itemIndex) const {
+    if (itemIndex < 0 || itemIndex >= static_cast<int>(allItems_.size())) return -1;
     for (int row = 0; row < table_->rowCount(); ++row) {
         const auto* nameItem = table_->item(row, 0);
-        if (!nameItem) {
-            continue;
-        }
-        const int idx = nameItem->data(Qt::UserRole).toInt();
-        if (idx < 0 || idx >= static_cast<int>(allItems_.size())) {
-            continue;
-        }
-        const auto& item = allItems_[idx];
-        if (!stamp.isEmpty() && qstr(item.stamp) == stamp) {
-            return row;
-        }
-        if (nameMatch < 0 && qstr(item.name) == name) {
-            nameMatch = row;
-        }
+        if (nameItem && nameItem->data(Qt::UserRole).toInt() == itemIndex) return row;
     }
-    return nameMatch;
+    return -1;
 }
 
 void PublicResolversDialog::onSelectionChanged() {
@@ -606,7 +593,7 @@ void PublicResolversDialog::onPingSelected() {
         std::string error;
         if (!resolvers::resolverCandidate(item, cfg, error)) {
             // Relays are never queried directly; they get no latency number.
-            const int row = rowForItem(qstr(item.stamp), qstr(item.name));
+            const int row = rowForItem(idx);
             if (row >= 0) {
                 auto* latItem = table_->item(row, 5);
                 if (!latItem) {
@@ -619,7 +606,7 @@ void PublicResolversDialog::onPingSelected() {
             }
             ++progressDone_;
         } else {
-            jobs_->startPing(cfg, pingGeneration_);
+            jobs_->startPing(cfg, pingGeneration_, idx);
         }
     }
 
@@ -635,9 +622,9 @@ void PublicResolversDialog::onPingFinished(const PingResult& result) {
         return;  // refreshed, superseded or closed since the ping was issued
     }
 
-    // Resolve the row at delivery time by stable identity: rows move when the
-    // user filters or refreshes while results are still arriving.
-    const int row = rowForItem(result.stamp, result.name);
+    // Sorting and filtering move rows; the catalog index is stable until the
+    // generation changes, even when multiple entries share a name or stamp.
+    const int row = rowForItem(result.requestId);
     if (row >= 0) {
         auto* latItem = table_->item(row, 5);
         if (!latItem) {

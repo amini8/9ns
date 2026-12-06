@@ -64,9 +64,8 @@ private:
     void onLoadFinished(quint64 generation, std::vector<PublicDnsItem> items, const std::string& error);
     void populateTable();
     std::vector<int> selectedItemIndices() const;
-    // Resolves a ping result to a visible row by stable item identity. Returns
-    // -1 when the item was refreshed away or is not shown in the current filter.
-    int rowForItem(const QString& stamp, const QString& name) const;
+    // Resolves an index in allItems_ to a visible row, or -1 if filtered out.
+    int rowForItem(int itemIndex) const;
 
     Config& config_;
     Services services_;

@@ -34,6 +34,7 @@ struct PingResult {
     bool ok = false;
     uint32_t rttMs = 0;
     QString error;
+    int requestId = -1;
 };
 
 // GUI-thread request correlation, separate from widgets and network work.
@@ -80,7 +81,9 @@ public:
     // Queues a reachability test for a copied upstream config. The result is
     // delivered via pingFinished(). The caller supplies the generation the job
     // is issued under; stale results for older generations must be ignored.
-    void startPing(UpstreamConfig config, quint64 generation);
+    // The optional request ID is echoed back unchanged to distinguish jobs
+    // within the same generation.
+    void startPing(UpstreamConfig config, quint64 generation, int requestId = -1);
 
     // Cancels queued and not-yet-started work. In-flight blocking network calls
     // are not interrupted; their late results are dropped by the cancellation

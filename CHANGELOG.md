@@ -5,7 +5,7 @@ Notable changes to 9NS are recorded here.
 ## [1.2.3] - 2026-12-06
 
 - Import public resolver and relay lists from Markdown, CSV, or TXT files. Use Refresh from Web to restore the built-in catalog.
-- Sort latency results numerically in the Public Resolvers dialog.
+- Sort latency results numerically in the Public Resolvers dialog and keep each result on the correct row when entries share a DNS stamp.
 - Remove the duplicate Protection panel from Overview. Start/Stop, Save, and Flush Cache remain available in the main window header.
 - Add a shared helper for classifying native Windows, Winsock, and WinHTTP errors, with regression tests.
 - Keep the packet-loss benchmark available locally, but stop running it in GitHub Actions.

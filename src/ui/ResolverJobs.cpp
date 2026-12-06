@@ -21,6 +21,7 @@ struct PingTask {
     UpstreamConfig config;
     std::shared_ptr<CancelToken> token;
     quint64 generation = 0;
+    int requestId = -1;
     ResolverJobs::Probe probe;
 };
 
@@ -38,6 +39,7 @@ public:
         result.stamp = QString::fromStdString(task_->config.stamp);
         result.config = task_->config;
         result.generation = task_->generation;
+        result.requestId = task_->requestId;
 
         if (task_->token->isCancelled()) {
             return;
@@ -110,11 +112,12 @@ ResolverJobs::~ResolverJobs() {
     pool_.waitForDone();
 }
 
-void ResolverJobs::startPing(UpstreamConfig config, quint64 generation) {
+void ResolverJobs::startPing(UpstreamConfig config, quint64 generation, int requestId) {
     auto task = std::make_shared<PingTask>();
     task->config = std::move(config);
     task->token = std::make_shared<CancelToken>();
     task->generation = generation;
+    task->requestId = requestId;
     task->probe = probe_;
     tokens_.erase(std::remove_if(tokens_.begin(), tokens_.end(), [](const auto& token) {
         return token.expired();
