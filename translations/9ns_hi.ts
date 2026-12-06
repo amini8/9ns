@@ -39,7 +39,7 @@
     <message>
         <location line="+24"/>
         <source>Cannot inspect configuration &apos;%1&apos;: %2</source>
-        <translation>कॉन्फ़िगरेशन '%1' की जाँच नहीं की जा सकती: %2</translation>
+        <translation>कॉन्फ़िगरेशन &apos;%1&apos; की जाँच नहीं की जा सकती: %2</translation>
     </message>
     <message>
         <location line="+40"/>
@@ -49,7 +49,7 @@
     <message>
         <location line="+8"/>
         <source>Cannot inspect existing configuration &apos;%1&apos; (%2); the import was aborted.</source>
-        <translation>मौजूदा कॉन्फ़िगरेशन '%1' (%2) की जाँच नहीं की जा सकती; आयात रद्द कर दिया गया।</translation>
+        <translation>मौजूदा कॉन्फ़िगरेशन &apos;%1&apos; (%2) की जाँच नहीं की जा सकती; आयात रद्द कर दिया गया।</translation>
     </message>
     <message>
         <location line="+10"/>
@@ -170,12 +170,12 @@
     </message>
     <message>
         <location line="+3"/>
-        <location line="+1028"/>
+        <location line="+1005"/>
         <source>Saved</source>
         <translation>सहेजा गया</translation>
     </message>
     <message>
-        <location line="-1017"/>
+        <location line="-994"/>
         <source>&amp;File</source>
         <translation>&amp;फ़ाइल</translation>
     </message>
@@ -346,19 +346,18 @@
         <translation>मुख्य नेविगेशन</translation>
     </message>
     <message>
-        <location line="+27"/>
+        <location line="+30"/>
         <location line="+81"/>
         <source>Overview</source>
         <translation>अवलोकन</translation>
     </message>
     <message>
         <location line="-80"/>
-        <location line="+81"/>
         <source>Query Log</source>
         <translation>क्वेरी लॉग</translation>
     </message>
     <message>
-        <location line="-80"/>
+        <location line="+1"/>
         <source>Servers &amp; Pools</source>
         <translation>सर्वर &amp; पूल</translation>
     </message>
@@ -376,12 +375,11 @@
     </message>
     <message>
         <location line="-80"/>
-        <location line="+81"/>
         <source>System Log</source>
         <translation>सिस्टम लॉग</translation>
     </message>
     <message>
-        <location line="-25"/>
+        <location line="+56"/>
         <location line="+2"/>
         <source>%1 ms</source>
         <translation>%1 ms</translation>
@@ -402,13 +400,13 @@
         <translation>क्वेरी लॉग में खोजें</translation>
     </message>
     <message>
-        <location line="+72"/>
-        <location line="+418"/>
+        <location line="+69"/>
+        <location line="+395"/>
         <source>9NS - Stopped</source>
         <translation>9NS - बंद</translation>
     </message>
     <message>
-        <location line="-415"/>
+        <location line="-392"/>
         <source>Open Window</source>
         <translation>विंडो खोलें</translation>
     </message>
@@ -450,12 +448,12 @@ You have unsaved configuration changes. Save them before continuing?</source>
     </message>
     <message>
         <location line="+8"/>
-        <location line="+591"/>
+        <location line="+568"/>
         <source>Could not save the configuration: %1</source>
         <translation>कॉन्फ़िगरेशन सहेजा नहीं जा सका: %1</translation>
     </message>
     <message>
-        <location line="-579"/>
+        <location line="-556"/>
         <source>Replace Configuration</source>
         <translation>कॉन्फ़िगरेशन बदलें</translation>
     </message>
@@ -470,26 +468,26 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+6"/>
-        <location line="+376"/>
+        <location line="+353"/>
         <source>Every upstream needs a name.</source>
         <translation>हर अपस्ट्रीम का एक नाम होना चाहिए।</translation>
     </message>
     <message>
-        <location line="-368"/>
+        <location line="-345"/>
         <location line="+45"/>
-        <location line="+328"/>
+        <location line="+305"/>
         <source>An upstream named &apos;%1&apos; already exists.</source>
-        <translation>'%1' नाम का अपस्ट्रीम पहले से मौजूद है।</translation>
+        <translation>&apos;%1&apos; नाम का अपस्ट्रीम पहले से मौजूद है।</translation>
     </message>
     <message>
-        <location line="-367"/>
+        <location line="-344"/>
         <location line="+33"/>
-        <location line="+340"/>
+        <location line="+317"/>
         <source>A pool named &apos;%1&apos; already exists.</source>
-        <translation>'%1' नाम का पूल पहले से मौजूद है।</translation>
+        <translation>&apos;%1&apos; नाम का पूल पहले से मौजूद है।</translation>
     </message>
     <message>
-        <location line="-358"/>
+        <location line="-335"/>
         <source>The edited server is not usable: %1</source>
         <translation>संपादित सर्वर उपयोग करने योग्य नहीं है: %1</translation>
     </message>
@@ -597,27 +595,23 @@ Replace the current configuration?</source>
         <translation>● सक्रिय — पोर्ट %1</translation>
     </message>
     <message>
-        <location line="+7"/>
         <source>&lt;font color=&apos;green&apos;&gt;● Running&lt;/font&gt; on port %1</source>
-        <translation>पोर्ट %1 पर &lt;font color='green'&gt;● चल रहा है&lt;/font&gt;</translation>
+        <translation type="vanished">पोर्ट %1 पर &lt;font color=&apos;green&apos;&gt;● चल रहा है&lt;/font&gt;</translation>
     </message>
     <message>
-        <location line="+2"/>
         <source> | &lt;b&gt;System DNS Active&lt;/b&gt;</source>
-        <translation> | &lt;b&gt;सिस्टम DNS सक्रिय&lt;/b&gt;</translation>
+        <translation type="vanished"> | &lt;b&gt;सिस्टम DNS सक्रिय&lt;/b&gt;</translation>
     </message>
     <message>
-        <location line="+3"/>
         <source> | &lt;b&gt;Leak Protection On&lt;/b&gt;</source>
-        <translation> | &lt;b&gt;लीक सुरक्षा चालू&lt;/b&gt;</translation>
+        <translation type="vanished"> | &lt;b&gt;लीक सुरक्षा चालू&lt;/b&gt;</translation>
     </message>
     <message>
-        <location line="+2"/>
         <source> | &lt;font color=&apos;#e67e22&apos;&gt;&lt;b&gt;System DNS Inactive (Run as Administrator)&lt;/b&gt;&lt;/font&gt;</source>
-        <translation> | &lt;font color='#e67e22'&gt;&lt;b&gt;सिस्टम DNS निष्क्रिय (व्यवस्थापक के रूप में चलाएँ)&lt;/b&gt;&lt;/font&gt;</translation>
+        <translation type="vanished"> | &lt;font color=&apos;#e67e22&apos;&gt;&lt;b&gt;सिस्टम DNS निष्क्रिय (व्यवस्थापक के रूप में चलाएँ)&lt;/b&gt;&lt;/font&gt;</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+9"/>
         <source>Forward proxy: loopback port %1</source>
         <translation>फ़ॉरवर्ड प्रॉक्सी: लूपबैक पोर्ट %1</translation>
     </message>
@@ -627,33 +621,31 @@ Replace the current configuration?</source>
         <translation>फ़ॉरवर्ड प्रॉक्सी: विफल (सिस्टम लॉग देखें)</translation>
     </message>
     <message>
-        <location line="+5"/>
         <source>Upstream proxy: %1 %2:%3</source>
-        <translation>अपस्ट्रीम प्रॉक्सी: %1 %2:%3</translation>
+        <translation type="vanished">अपस्ट्रीम प्रॉक्सी: %1 %2:%3</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+5"/>
         <source>9NS - Running (Port %1)</source>
         <translation>9NS - चल रहा है (पोर्ट %1)</translation>
     </message>
     <message>
         <location line="+4"/>
-        <location line="+270"/>
+        <location line="+267"/>
         <source>Start Engine</source>
         <translation>इंजन शुरू करें</translation>
     </message>
     <message>
-        <location line="-252"/>
+        <location line="-249"/>
         <source>○ Protection Stopped</source>
         <translation>○ सुरक्षा रुकी हुई है</translation>
     </message>
     <message>
-        <location line="+7"/>
         <source>&lt;font color=&apos;gray&apos;&gt;○ Protection Stopped&lt;/font&gt;</source>
-        <translation>&lt;font color='gray'&gt;○ सुरक्षा रुकी हुई है&lt;/font&gt;</translation>
+        <translation type="vanished">&lt;font color=&apos;gray&apos;&gt;○ सुरक्षा रुकी हुई है&lt;/font&gt;</translation>
     </message>
     <message>
-        <location line="+62"/>
+        <location line="+66"/>
         <source>The new server is not usable: %1</source>
         <translation>नया सर्वर उपयोग योग्य नहीं है: %1</translation>
     </message>
@@ -671,18 +663,18 @@ Replace the current configuration?</source>
     <message>
         <location line="-57"/>
         <source>pool &apos;%1&apos;</source>
-        <translation>पूल '%1'</translation>
+        <translation>पूल &apos;%1&apos;</translation>
     </message>
     <message>
         <location line="+5"/>
         <location line="+55"/>
         <source>rule &apos;%1&apos;</source>
-        <translation>नियम '%1'</translation>
+        <translation>नियम &apos;%1&apos;</translation>
     </message>
     <message>
         <location line="-52"/>
         <source>Cannot delete upstream &apos;%1&apos; because it is used by %2.</source>
-        <translation>अपस्ट्रीम '%1' को हटाया नहीं जा सकता, क्योंकि इसका उपयोग %2 द्वारा किया जा रहा है।</translation>
+        <translation>अपस्ट्रीम &apos;%1&apos; को हटाया नहीं जा सकता, क्योंकि इसका उपयोग %2 द्वारा किया जा रहा है।</translation>
     </message>
     <message>
         <location line="+13"/>
@@ -692,7 +684,7 @@ Replace the current configuration?</source>
     <message>
         <location line="+42"/>
         <source>Cannot delete pool &apos;%1&apos; because it is used by %2.</source>
-        <translation>पूल '%1' को हटाया नहीं जा सकता, क्योंकि इसका उपयोग %2 द्वारा किया जा रहा है।</translation>
+        <translation>पूल &apos;%1&apos; को हटाया नहीं जा सकता, क्योंकि इसका उपयोग %2 द्वारा किया जा रहा है।</translation>
     </message>
     <message>
         <location line="+52"/>
@@ -879,12 +871,12 @@ Replace the current configuration?</source>
     <message>
         <location line="-12"/>
         <source>Rule created to block &apos;%1&apos; (mode: NXDOMAIN). It is part of your unsaved changes; use Save to persist it.</source>
-        <translation>' %1' को ब्लॉक करने के लिए नियम बनाया गया (मोड: NXDOMAIN)। यह आपके सहेजे नहीं गए बदलावों का हिस्सा है; इसे स्थायी रूप से सहेजने के लिए Save का उपयोग करें।</translation>
+        <translation>&apos; %1&apos; को ब्लॉक करने के लिए नियम बनाया गया (मोड: NXDOMAIN)। यह आपके सहेजे नहीं गए बदलावों का हिस्सा है; इसे स्थायी रूप से सहेजने के लिए Save का उपयोग करें।</translation>
     </message>
     <message>
         <location line="+13"/>
         <source>Rule created to bypass &apos;%1&apos; through system default adapter. It is part of your unsaved changes; use Save to persist it.</source>
-        <translation>सिस्टम के डिफ़ॉल्ट अडैप्टर के ज़रिए '%1' को बायपास करने के लिए नियम बनाया गया। यह आपके सहेजे नहीं गए बदलावों का हिस्सा है; इसे स्थायी रूप से सहेजने के लिए Save का उपयोग करें।</translation>
+        <translation>सिस्टम के डिफ़ॉल्ट अडैप्टर के ज़रिए &apos;%1&apos; को बायपास करने के लिए नियम बनाया गया। यह आपके सहेजे नहीं गए बदलावों का हिस्सा है; इसे स्थायी रूप से सहेजने के लिए Save का उपयोग करें।</translation>
     </message>
     <message>
         <location line="+20"/>
@@ -947,34 +939,30 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+2"/>
-        <source>&lt;h3&gt;9NS v1.2.2&lt;/h3&gt;&lt;p&gt;Modern Encrypted System DNS Client &amp; Proxy.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Protocols:&lt;/b&gt; Plain DNS, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, Anonymized Relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Routing:&lt;/b&gt; Flexible wildcard rules, hosts files, custom actions (Process, Block, Bypass, Local IP).&lt;/li&gt;&lt;li&gt;&lt;b&gt;Pools:&lt;/b&gt; Failover, Round Robin, Fastest (Lowest Latency), Random strategies.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Security:&lt;/b&gt; Full DNSSEC AD validation &amp; signature checks, DNS Leak Protection (multi-homed resolution suppression), System DNS dual-stack redirection.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Public Resolvers:&lt;/b&gt; Live repository browser supporting 1,000+ public resolvers and relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Service:&lt;/b&gt; Windows background service support.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Donate (BTC):&lt;/b&gt; &lt;a href=&quot;bitcoin:%1&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;</source>
-        <translation>&lt;h3&gt;9NS v1.2.2&lt;/h3&gt;&lt;p&gt;आधुनिक एन्क्रिप्टेड सिस्टम DNS क्लाइंट &amp; Proxy.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;प्रोटोकॉल:&lt;/b&gt; Plain DNS, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, Anonymized Relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;रूटिंग:&lt;/b&gt; लचीले वाइल्डकार्ड नियम, hosts फ़ाइलें, कस्टम कार्रवाइयाँ (Process, Block, Bypass, Local IP)।&lt;/li&gt;&lt;li&gt;&lt;b&gt;पूल:&lt;/b&gt; Failover, Round Robin, Fastest (Lowest Latency), Random रणनीतियाँ।&lt;/li&gt;&lt;li&gt;&lt;b&gt;सुरक्षा:&lt;/b&gt; पूर्ण DNSSEC AD सत्यापन &amp; हस्ताक्षर जाँच, DNS Leak Protection (मल्टी-होम्ड रिज़ॉल्यूशन दमन), System DNS डुअल-स्टैक रीडायरेक्शन।&lt;/li&gt;&lt;li&gt;&lt;b&gt;सार्वजनिक रिज़ॉल्वर:&lt;/b&gt; 1,000+ सार्वजनिक रिज़ॉल्वर और रिले समर्थित लाइव रिपॉज़िटरी ब्राउज़र।&lt;/li&gt;&lt;li&gt;&lt;b&gt;सेवा:&lt;/b&gt; Windows बैकग्राउंड सेवा समर्थन।&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;दान करें (BTC):&lt;/b&gt; &lt;a href="bitcoin:%1"&gt;%1&lt;/a&gt;&lt;/p&gt;</translation>
+        <source>&lt;h3&gt;9NS v1.2.3&lt;/h3&gt;&lt;p&gt;Modern Encrypted System DNS Client &amp; Proxy.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Protocols:&lt;/b&gt; Plain DNS, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, Anonymized Relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Routing:&lt;/b&gt; Flexible wildcard rules, hosts files, custom actions (Process, Block, Bypass, Local IP).&lt;/li&gt;&lt;li&gt;&lt;b&gt;Pools:&lt;/b&gt; Failover, Round Robin, Fastest (Lowest Latency), Random strategies.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Security:&lt;/b&gt; Full DNSSEC AD validation &amp; signature checks, DNS Leak Protection (multi-homed resolution suppression), System DNS dual-stack redirection.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Public Resolvers:&lt;/b&gt; Live repository browser supporting 1,000+ public resolvers and relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Service:&lt;/b&gt; Windows background service support.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Donate (BTC):&lt;/b&gt; &lt;a href=&quot;bitcoin:%1&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;</source>
+        <translation>&lt;h3&gt;9NS v1.2.3&lt;/h3&gt;&lt;p&gt;आधुनिक एन्क्रिप्टेड सिस्टम DNS क्लाइंट &amp; Proxy.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;प्रोटोकॉल:&lt;/b&gt; Plain DNS, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, Anonymized Relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;रूटिंग:&lt;/b&gt; लचीले वाइल्डकार्ड नियम, hosts फ़ाइलें, कस्टम कार्रवाइयाँ (Process, Block, Bypass, Local IP)।&lt;/li&gt;&lt;li&gt;&lt;b&gt;पूल:&lt;/b&gt; Failover, Round Robin, Fastest (Lowest Latency), Random रणनीतियाँ।&lt;/li&gt;&lt;li&gt;&lt;b&gt;सुरक्षा:&lt;/b&gt; पूर्ण DNSSEC AD सत्यापन &amp; हस्ताक्षर जाँच, DNS Leak Protection (मल्टी-होम्ड रिज़ॉल्यूशन दमन), System DNS डुअल-स्टैक रीडायरेक्शन।&lt;/li&gt;&lt;li&gt;&lt;b&gt;सार्वजनिक रिज़ॉल्वर:&lt;/b&gt; 1,000+ सार्वजनिक रिज़ॉल्वर और रिले समर्थित लाइव रिपॉज़िटरी ब्राउज़र।&lt;/li&gt;&lt;li&gt;&lt;b&gt;सेवा:&lt;/b&gt; Windows बैकग्राउंड सेवा समर्थन।&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;दान करें (BTC):&lt;/b&gt; &lt;a href=&quot;bitcoin:%1&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
 </context>
 <context>
     <name>OverviewPage</name>
     <message>
-        <location filename="../src/ui/pages/OverviewPage.cpp" line="+41"/>
         <source>Protection</source>
-        <translation>सुरक्षा</translation>
+        <translation type="vanished">सुरक्षा</translation>
     </message>
     <message>
-        <location line="+8"/>
         <source>Start / Stop</source>
-        <translation>शुरू / रोकें</translation>
+        <translation type="vanished">शुरू / रोकें</translation>
     </message>
     <message>
-        <location line="+2"/>
         <source>Save Changes</source>
-        <translation>बदलाव सहेजें</translation>
+        <translation type="vanished">बदलाव सहेजें</translation>
     </message>
     <message>
-        <location line="+2"/>
         <source>Flush Cache</source>
-        <translation>कैश साफ़ करें</translation>
+        <translation type="vanished">कैश साफ़ करें</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location filename="../src/ui/pages/OverviewPage.cpp" line="+39"/>
         <source>Current Metrics</source>
         <translation>मौजूदा मेट्रिक्स</translation>
     </message>
@@ -1029,8 +1017,9 @@ Replace the current configuration?</source>
         <translation>अपस्ट्रीम विलंबता तालिका</translation>
     </message>
     <message>
-        <location line="+28"/>
+        <location line="+24"/>
         <location line="+9"/>
+        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="+130"/>
         <source>Not tested</source>
         <translation>परीक्षण नहीं किया गया</translation>
     </message>
@@ -1073,27 +1062,31 @@ Replace the current configuration?</source>
         <translation>DNS सर्वर पूल संपादित करें</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="+16"/>
+        <location filename="../src/ui/PoolDialog.cpp" line="+13"/>
         <source>Failover (Priority order)</source>
         <translation>फ़ेलओवर (प्राथमिकता क्रम)</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
+        <location filename="../src/ui/PoolDialog.cpp" line="+1"/>
         <source>Round Robin (Balanced load)</source>
         <translation>राउंड रॉबिन (संतुलित लोड)</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
+        <location filename="../src/ui/PoolDialog.cpp" line="+1"/>
         <source>Fastest (Lowest latency)</source>
         <translation>सबसे तेज़ (सबसे कम विलंबता)</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
+        <location filename="../src/ui/PoolDialog.cpp" line="+1"/>
         <source>Random</source>
         <translation>यादृच्छिक</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location filename="../src/ui/PoolDialog.cpp" line="+7"/>
         <source>Pool Name:</source>
         <translation>पूल का नाम:</translation>
     </message>
@@ -1108,7 +1101,7 @@ Replace the current configuration?</source>
         <translation>इस पूल में सदस्य सर्वर चुनें (सबसे ऊपर = सर्वोच्च प्राथमिकता):</translation>
     </message>
     <message>
-        <location line="+21"/>
+        <location line="+22"/>
         <source> (missing)</source>
         <translation> (अनुपलब्ध)</translation>
     </message>
@@ -1118,7 +1111,7 @@ Replace the current configuration?</source>
         <translation>ऊपर ले जाएँ</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Raise the selected member&apos;s priority</source>
         <translation>चुने गए सदस्य की प्राथमिकता बढ़ाएँ</translation>
     </message>
@@ -1133,7 +1126,7 @@ Replace the current configuration?</source>
         <translation>नीचे ले जाएँ</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Lower the selected member&apos;s priority</source>
         <translation>चुने गए सदस्य की प्राथमिकता घटाएँ</translation>
     </message>
@@ -1143,7 +1136,7 @@ Replace the current configuration?</source>
         <translation>चुने गए पूल सदस्य को नीचे ले जाएँ</translation>
     </message>
     <message>
-        <location line="+36"/>
+        <location line="+48"/>
         <source>Invalid Name</source>
         <translation>अमान्य नाम</translation>
     </message>
@@ -1166,7 +1159,7 @@ Replace the current configuration?</source>
 <context>
     <name>PublicResolversDialog</name>
     <message>
-        <location filename="../src/ui/PublicResolversDialog.cpp" line="+79"/>
+        <location filename="../src/ui/PublicResolversDialog.cpp" line="+119"/>
         <source>Create DNS Server Pool</source>
         <translation>DNS सर्वर पूल बनाएँ</translation>
     </message>
@@ -1177,13 +1170,17 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+26"/>
+        <location line="+203"/>
+        <location line="+6"/>
+        <location line="+42"/>
+        <location line="+8"/>
         <source>Public Resolvers &amp; Relays Browser</source>
         <translation>सार्वजनिक रिज़ॉल्वर &amp; रिले ब्राउज़र</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="-243"/>
         <source>&lt;b&gt;Public DNS Resolvers &amp; Anonymized Relays&lt;/b&gt;&lt;br&gt;&lt;span style=&apos;color: #555;&apos;&gt;Loaded directly from official repositories: &lt;code&gt;public-resolvers.md&lt;/code&gt; &amp;amp; &lt;code&gt;relays.md&lt;/code&gt;. Select items to benchmark latency, import to your server list, or create multi-server pools.&lt;/span&gt;</source>
-        <translation>&lt;b&gt;सार्वजनिक DNS रिज़ॉल्वर &amp; गुमनाम रिले&lt;/b&gt;&lt;br&gt;&lt;span style='color: #555;'&gt;आधिकारिक रिपॉज़िटरी से सीधे लोड किया गया: &lt;code&gt;public-resolvers.md&lt;/code&gt; &amp;amp; &lt;code&gt;relays.md&lt;/code&gt;. विलंबता का परीक्षण करने, अपनी सर्वर सूची में आयात करने या बहु-सर्वर पूल बनाने के लिए आइटम चुनें।&lt;/span&gt;</translation>
+        <translation>&lt;b&gt;सार्वजनिक DNS रिज़ॉल्वर &amp; गुमनाम रिले&lt;/b&gt;&lt;br&gt;&lt;span style=&apos;color: #555;&apos;&gt;आधिकारिक रिपॉज़िटरी से सीधे लोड किया गया: &lt;code&gt;public-resolvers.md&lt;/code&gt; &amp;amp; &lt;code&gt;relays.md&lt;/code&gt;. विलंबता का परीक्षण करने, अपनी सर्वर सूची में आयात करने या बहु-सर्वर पूल बनाने के लिए आइटम चुनें।&lt;/span&gt;</translation>
     </message>
     <message>
         <location line="+13"/>
@@ -1207,29 +1204,29 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+10"/>
-        <location line="+23"/>
+        <location line="+28"/>
         <source>DNSSEC</source>
         <translation>DNSSEC</translation>
     </message>
     <message>
-        <location line="-19"/>
-        <location line="+19"/>
+        <location line="-24"/>
+        <location line="+24"/>
         <source>No Logs</source>
         <translation>कोई लॉग नहीं</translation>
     </message>
     <message>
-        <location line="-15"/>
-        <location line="+15"/>
+        <location line="-20"/>
+        <location line="+20"/>
         <source>No Filter</source>
         <translation>कोई फ़िल्टर नहीं</translation>
     </message>
     <message>
-        <location line="-11"/>
+        <location line="-16"/>
         <source>Refresh from Web</source>
         <translation>वेब से रीफ़्रेश करें</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+16"/>
         <source>Name</source>
         <translation>नाम</translation>
     </message>
@@ -1249,7 +1246,7 @@ Replace the current configuration?</source>
         <translation>विवरण</translation>
     </message>
     <message>
-        <location line="+29"/>
+        <location line="+40"/>
         <source>Test Latency (Ping)</source>
         <translation>लेटेंसी जाँचें (पिंग)</translation>
     </message>
@@ -1306,29 +1303,30 @@ Replace the current configuration?</source>
         <translation>सार्वजनिक रिज़ॉल्वर लोड करने में त्रुटि</translation>
     </message>
     <message>
-        <location line="+82"/>
+        <location line="+167"/>
         <location line="+1"/>
         <location line="+1"/>
         <source>Yes</source>
         <translation>हाँ</translation>
     </message>
     <message>
-        <location line="+12"/>
+        <location line="+24"/>
         <source>Showing %1 of %2 items (Total: %3 public resolvers, %4 relays)</source>
         <translation>%2 में से %1 आइटम दिखाए जा रहे हैं (कुल: %3 सार्वजनिक रिज़ॉल्वर, %4 रिले)</translation>
     </message>
     <message>
-        <location line="+93"/>
+        <location line="+100"/>
         <source>Not a resolver</source>
         <translation>रिज़ॉल्वर नहीं है</translation>
     </message>
     <message>
-        <location line="+39"/>
+        <location line="+38"/>
+        <location line="+3"/>
         <source>Timeout</source>
         <translation>समय समाप्त</translation>
     </message>
     <message>
-        <location line="+22"/>
+        <location line="+21"/>
         <source>Cannot Add Servers</source>
         <translation>सर्वर नहीं जोड़े जा सके</translation>
     </message>
@@ -1365,37 +1363,46 @@ Replace the current configuration?</source>
     <message>
         <location line="+0"/>
         <source>Pool &apos;%1&apos; created with %2 servers and &apos;fastest&apos; strategy.</source>
-        <translation>पूल '%1' को %2 सर्वर और 'fastest' रणनीति के साथ बनाया गया।</translation>
+        <translation>पूल &apos;%1&apos; को %2 सर्वर और &apos;fastest&apos; रणनीति के साथ बनाया गया।</translation>
     </message>
     <message>
+        <location line="-495"/>
         <source>Import from File…</source>
         <translation>फ़ाइल से आयात करें…</translation>
     </message>
     <message>
+        <location line="+139"/>
         <source>Resolver lists (*.md *.markdown *.csv *.txt);;All files (*)</source>
         <translation>रिज़ॉल्वर सूचियाँ (*.md *.markdown *.csv *.txt);;सभी फ़ाइलें (*)</translation>
     </message>
     <message>
+        <location line="+15"/>
         <source>The selected file exceeds the 8 MiB size limit.</source>
         <translation>चयनित फ़ाइल 8 MiB की आकार सीमा से बड़ी है।</translation>
     </message>
     <message>
+        <location line="+2"/>
         <source>The selected file is empty.</source>
         <translation>चयनित फ़ाइल खाली है।</translation>
     </message>
     <message>
+        <location line="+2"/>
+        <location line="+6"/>
         <source>The selected file could not be read.</source>
         <translation>चयनित फ़ाइल पढ़ी नहीं जा सकी।</translation>
     </message>
     <message>
+        <location line="+2"/>
         <source>The CSV file contains an unterminated quoted field.</source>
         <translation>CSV फ़ाइल में एक ऐसा उद्धृत फ़ील्ड है जिसका उद्धरण बंद नहीं हुआ।</translation>
     </message>
     <message>
+        <location line="+2"/>
         <source>No resolver or relay entries were found in the selected file.</source>
         <translation>चयनित फ़ाइल में कोई रिज़ॉल्वर या रिले प्रविष्टि नहीं मिली।</translation>
     </message>
     <message>
+        <location line="+2"/>
         <source>Choose a Markdown (.md or .markdown), CSV (.csv), or TXT (.txt) file.</source>
         <translation>Markdown (.md या .markdown), CSV (.csv), या TXT (.txt) फ़ाइल चुनें।</translation>
     </message>
@@ -1403,7 +1410,8 @@ Replace the current configuration?</source>
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../src/ui/Donate.cpp" line="+19"/>
+        <location filename="../src/ui/Donate.cpp" line="+42"/>
+        <location line="+28"/>
         <source>Donate to 9NS</source>
         <translation>9NS को दान करें</translation>
     </message>
@@ -1433,7 +1441,7 @@ Replace the current configuration?</source>
         <translation>बंद करें</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="-1358"/>
+        <location filename="../src/ui/MainWindow.cpp" line="-1335"/>
         <source>cannot open the Run registry key (error %1)</source>
         <translation>Run रजिस्ट्री कुंजी नहीं खोली जा सकती (त्रुटि %1)</translation>
     </message>
@@ -1443,7 +1451,7 @@ Replace the current configuration?</source>
         <translation>Run रजिस्ट्री कुंजी अपडेट नहीं की जा सकती (त्रुटि %1)</translation>
     </message>
     <message>
-        <location filename="../src/ui/QueryDetailsDialog.cpp" line="+31"/>
+        <location filename="../src/ui/QueryDetailsDialog.cpp" line="+32"/>
         <source>Field / Section</source>
         <translation>फ़ील्ड / अनुभाग</translation>
     </message>
@@ -1455,7 +1463,7 @@ Replace the current configuration?</source>
     <message>
         <location line="+80"/>
         <source>No hex dump lines match &apos;%1&apos;.</source>
-        <translation>'%1' से मेल खाने वाली कोई हेक्स डंप पंक्ति नहीं है।</translation>
+        <translation>&apos;%1&apos; से मेल खाने वाली कोई हेक्स डंप पंक्ति नहीं है।</translation>
     </message>
     <message>
         <location line="+85"/>
@@ -1595,7 +1603,7 @@ Replace the current configuration?</source>
         <translation>विवरण</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+14"/>
         <source>Find/filter hex, ASCII, or offset…</source>
         <translation>हेक्स, ASCII या ऑफ़सेट खोजें/फ़िल्टर करें…</translation>
     </message>
@@ -1605,23 +1613,27 @@ Replace the current configuration?</source>
         <translation>टाइपिंग रुकने के बाद मेल खाने वाली पंक्तियाँ फ़िल्टर की जाती हैं; फ़िल्टर साफ़ करने पर पूरा डंप तुरंत वापस दिखता है। हर दिखाई देने वाली पंक्ति में पहला मेल हाइलाइट किया जाता है।</translation>
     </message>
     <message>
-        <location line="+44"/>
+        <location line="+49"/>
         <source>(empty packet)</source>
         <translation>(खाली पैकेट)</translation>
     </message>
     <message>
+        <location filename="../src/ui/Donate.cpp" line="-61"/>
         <source>Enjoying 9NS?</source>
         <translation>क्या आपको 9NS पसंद आ रहा है?</translation>
     </message>
     <message>
+        <location line="+6"/>
         <source>9NS is free and open-source software. If it is useful to you, please consider supporting its maintenance with a donation.</source>
         <translation>9NS मुफ़्त और ओपन-सोर्स सॉफ़्टवेयर है। अगर यह आपके लिए उपयोगी है, तो कृपया दान देकर इसके रखरखाव में सहयोग करें।</translation>
     </message>
     <message>
+        <location line="+2"/>
         <source>View donation details</source>
         <translation>दान का विवरण देखें</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Maybe later</source>
         <translation>बाद में</translation>
     </message>
@@ -1629,7 +1641,7 @@ Replace the current configuration?</source>
 <context>
     <name>QueryDetailsDialog</name>
     <message>
-        <location line="-143"/>
+        <location filename="../src/ui/QueryDetailsDialog.cpp" line="-149"/>
         <source>DNS Query Inspector - </source>
         <translation>DNS क्वेरी निरीक्षक - </translation>
     </message>
@@ -1835,7 +1847,7 @@ Replace the current configuration?</source>
         <translation>त्रुटि</translation>
     </message>
     <message>
-        <location line="+87"/>
+        <location line="+90"/>
         <source>Time</source>
         <translation>समय</translation>
     </message>
@@ -1997,14 +2009,14 @@ Replace the current configuration?</source>
         <translation>रूटिंग नियम संपादित करें</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+16"/>
         <source>Enter domain names or wildcard masks, one per line or separated by semicolon.
 Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>डोमेन नाम या वाइल्डकार्ड मास्क, हर पंक्ति में एक या अर्धविराम से अलग करके दर्ज करें।
 उदाहरण: *.example.com, *.corp.lan, tracker.*, *</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+18"/>
         <source>Optional path to /etc/hosts format blocklist</source>
         <translation>/etc/hosts प्रारूप वाली ब्लॉकलिस्ट का वैकल्पिक पथ</translation>
     </message>
@@ -2014,27 +2026,31 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>ब्राउज़ करें...</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location filename="../src/ui/pages/RulesPage.cpp" line="+17"/>
+        <location filename="../src/ui/RuleDialog.cpp" line="+7"/>
         <source>Process (Forward to Server/Pool)</source>
         <translation>प्रोसेस (सर्वर/पूल पर फ़ॉरवर्ड करें)</translation>
     </message>
     <message>
         <location line="+1"/>
+        <location filename="../src/ui/RuleDialog.cpp" line="+1"/>
         <source>Block Query</source>
         <translation>क्वेरी अवरुद्ध करें</translation>
     </message>
     <message>
         <location line="+1"/>
+        <location filename="../src/ui/RuleDialog.cpp" line="+1"/>
         <source>Bypass Proxy (Direct to System DNS)</source>
         <translation>प्रॉक्सी बायपास करें (सीधे सिस्टम DNS पर)</translation>
     </message>
     <message>
         <location line="+1"/>
+        <location filename="../src/ui/RuleDialog.cpp" line="+1"/>
         <source>Local Static IP</source>
         <translation>स्थानीय स्थिर IP</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location filename="../src/ui/RuleDialog.cpp" line="+9"/>
         <source>[Pool] %1</source>
         <translation>[पूल] %1</translation>
     </message>
@@ -2044,27 +2060,31 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>[सर्वर] %1</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location filename="../src/ui/pages/RulesPage.cpp" line="+5"/>
+        <location filename="../src/ui/RuleDialog.cpp" line="+8"/>
         <source>NXDOMAIN (Domain not found)</source>
         <translation>NXDOMAIN (डोमेन नहीं मिला)</translation>
     </message>
     <message>
         <location line="+1"/>
+        <location filename="../src/ui/RuleDialog.cpp" line="+1"/>
         <source>Null IP (0.0.0.0 / ::)</source>
         <translation>Null IP (0.0.0.0 / ::)</translation>
     </message>
     <message>
         <location line="+1"/>
+        <location filename="../src/ui/RuleDialog.cpp" line="+1"/>
         <source>REFUSED (Refused error)</source>
         <translation>REFUSED (अस्वीकृत त्रुटि)</translation>
     </message>
     <message>
         <location line="+1"/>
+        <location filename="../src/ui/RuleDialog.cpp" line="+1"/>
         <source>DROP (Silent drop, no response)</source>
         <translation>DROP (बिना जवाब दिए चुपचाप छोड़ें)</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location filename="../src/ui/RuleDialog.cpp" line="+9"/>
         <source>e.g. 192.168.1.100 or ::1</source>
         <translation>उदा. 192.168.1.100 या ::1</translation>
     </message>
@@ -2084,7 +2104,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>%1 (अनुपलब्ध, मौजूदा)</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+19"/>
         <source>%1 (current)</source>
         <translation>%1 (मौजूदा)</translation>
     </message>
@@ -2177,7 +2197,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
 <context>
     <name>RulesPage</name>
     <message>
-        <location filename="../src/ui/pages/RulesPage.cpp" line="+18"/>
+        <location filename="../src/ui/pages/RulesPage.cpp" line="+12"/>
         <source>Rules are evaluated top to bottom; the first match wins. Use Move Up / Move Down (or Alt+Up / Alt+Down) to change the order.</source>
         <translation>नियमों का मूल्यांकन ऊपर से नीचे की ओर किया जाता है; पहला मेल खाने वाला नियम लागू होता है। क्रम बदलने के लिए Move Up / Move Down (या Alt+Up / Alt+Down) का उपयोग करें।</translation>
     </message>
@@ -2250,17 +2270,17 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>DNS सर्वर संपादित करें</translation>
     </message>
     <message>
-        <location line="+31"/>
+        <location line="+37"/>
         <source>Default</source>
         <translation>डिफ़ॉल्ट</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+11"/>
         <source>Comma-separated IP addresses</source>
         <translation>अल्पविराम से अलग किए गए IP पते</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+11"/>
         <source>https://relay-host/path (optional ODoH relay)</source>
         <translation>https://relay-host/path (वैकल्पिक ODoH रिले)</translation>
     </message>
@@ -2317,7 +2337,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
     <message>
         <location line="+1"/>
         <source>Click &apos;Test Server&apos; to check response time.</source>
-        <translation>प्रतिक्रिया समय जांचने के लिए 'सर्वर जांचें' पर क्लिक करें।</translation>
+        <translation>प्रतिक्रिया समय जांचने के लिए &apos;सर्वर जांचें&apos; पर क्लिक करें।</translation>
     </message>
     <message>
         <location line="+56"/>
@@ -2348,7 +2368,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
 <context>
     <name>ServersPoolsPage</name>
     <message>
-        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="+21"/>
+        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="-130"/>
         <source>Default &amp;target:</source>
         <translation>डिफ़ॉल्ट &amp;लक्ष्य:</translation>
     </message>
@@ -2802,7 +2822,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
 <context>
     <name>SystemLogPage</name>
     <message>
-        <location filename="../src/ui/pages/SystemLogPage.cpp" line="+18"/>
+        <location filename="../src/ui/pages/SystemLogPage.cpp" line="+19"/>
         <source>System diagnostics log</source>
         <translation>सिस्टम निदान लॉग</translation>
     </message>
@@ -2855,7 +2875,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>DNS सर्वर को मैन्युअल रूप से कॉन्फ़िगर करें</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+9"/>
         <source>e.g. https://1.1.1.1/dns-query or 8.8.8.8</source>
         <translation>उदा. https://1.1.1.1/dns-query या 8.8.8.8</translation>
     </message>

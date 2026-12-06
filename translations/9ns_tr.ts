@@ -39,7 +39,7 @@
     <message>
         <location line="+24"/>
         <source>Cannot inspect configuration &apos;%1&apos;: %2</source>
-        <translation>'%1' yapılandırması incelenemiyor: %2</translation>
+        <translation>&apos;%1&apos; yapılandırması incelenemiyor: %2</translation>
     </message>
     <message>
         <location line="+40"/>
@@ -49,7 +49,7 @@
     <message>
         <location line="+8"/>
         <source>Cannot inspect existing configuration &apos;%1&apos; (%2); the import was aborted.</source>
-        <translation>Mevcut '%1' yapılandırması incelenemiyor (%2); içe aktarma iptal edildi.</translation>
+        <translation>Mevcut &apos;%1&apos; yapılandırması incelenemiyor (%2); içe aktarma iptal edildi.</translation>
     </message>
     <message>
         <location line="+10"/>
@@ -156,7 +156,7 @@
         <location line="+5"/>
         <location line="+8"/>
         <source>Exiting 9NS discards your unsaved changes.</source>
-        <translation>9NS'ten çıkmak kaydedilmemiş değişikliklerinizi siler.</translation>
+        <translation>9NS&apos;ten çıkmak kaydedilmemiş değişikliklerinizi siler.</translation>
     </message>
     <message>
         <location line="+12"/>
@@ -170,12 +170,12 @@
     </message>
     <message>
         <location line="+3"/>
-        <location line="+1028"/>
+        <location line="+1005"/>
         <source>Saved</source>
         <translation>Kaydedildi</translation>
     </message>
     <message>
-        <location line="-1017"/>
+        <location line="-994"/>
         <source>&amp;File</source>
         <translation>&amp;Dosya</translation>
     </message>
@@ -222,7 +222,7 @@
     <message>
         <location line="+2"/>
         <source>&amp;Public Resolvers &amp; Relays (Web Import)...</source>
-        <translation>&amp;Genel Çözümleyiciler &amp; Aktarıcılar (Web'den İçe Aktar)...</translation>
+        <translation>&amp;Genel Çözümleyiciler &amp; Aktarıcılar (Web&apos;den İçe Aktar)...</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -346,19 +346,18 @@
         <translation>Birincil gezinme</translation>
     </message>
     <message>
-        <location line="+27"/>
+        <location line="+30"/>
         <location line="+81"/>
         <source>Overview</source>
         <translation>Genel Bakış</translation>
     </message>
     <message>
         <location line="-80"/>
-        <location line="+81"/>
         <source>Query Log</source>
         <translation>Sorgu Günlüğü</translation>
     </message>
     <message>
-        <location line="-80"/>
+        <location line="+1"/>
         <source>Servers &amp; Pools</source>
         <translation>Sunucular &amp; Havuzlar</translation>
     </message>
@@ -376,12 +375,11 @@
     </message>
     <message>
         <location line="-80"/>
-        <location line="+81"/>
         <source>System Log</source>
         <translation>Sistem Günlüğü</translation>
     </message>
     <message>
-        <location line="-25"/>
+        <location line="+56"/>
         <location line="+2"/>
         <source>%1 ms</source>
         <translation>%1 ms</translation>
@@ -402,13 +400,13 @@
         <translation>Sorgu Günlüğünde Bul</translation>
     </message>
     <message>
-        <location line="+72"/>
-        <location line="+418"/>
+        <location line="+69"/>
+        <location line="+395"/>
         <source>9NS - Stopped</source>
         <translation>9NS - Durduruldu</translation>
     </message>
     <message>
-        <location line="-415"/>
+        <location line="-392"/>
         <source>Open Window</source>
         <translation>Pencereyi Aç</translation>
     </message>
@@ -450,12 +448,12 @@ Kaydedilmemiş yapılandırma değişiklikleriniz var. Devam etmeden önce kayde
     </message>
     <message>
         <location line="+8"/>
-        <location line="+591"/>
+        <location line="+568"/>
         <source>Could not save the configuration: %1</source>
         <translation>Yapılandırma kaydedilemedi: %1</translation>
     </message>
     <message>
-        <location line="-579"/>
+        <location line="-556"/>
         <source>Replace Configuration</source>
         <translation>Yapılandırmayı Değiştir</translation>
     </message>
@@ -470,26 +468,26 @@ Geçerli yapılandırma değiştirilsin mi?</translation>
     </message>
     <message>
         <location line="+6"/>
-        <location line="+376"/>
+        <location line="+353"/>
         <source>Every upstream needs a name.</source>
         <translation>Her upstream için bir ad gerekir.</translation>
     </message>
     <message>
-        <location line="-368"/>
+        <location line="-345"/>
         <location line="+45"/>
-        <location line="+328"/>
+        <location line="+305"/>
         <source>An upstream named &apos;%1&apos; already exists.</source>
-        <translation>'%1' adlı bir upstream zaten var.</translation>
+        <translation>&apos;%1&apos; adlı bir upstream zaten var.</translation>
     </message>
     <message>
-        <location line="-367"/>
+        <location line="-344"/>
         <location line="+33"/>
-        <location line="+340"/>
+        <location line="+317"/>
         <source>A pool named &apos;%1&apos; already exists.</source>
-        <translation>'%1' adlı bir havuz zaten var.</translation>
+        <translation>&apos;%1&apos; adlı bir havuz zaten var.</translation>
     </message>
     <message>
-        <location line="-358"/>
+        <location line="-335"/>
         <source>The edited server is not usable: %1</source>
         <translation>Düzenlenen sunucu kullanılamıyor: %1</translation>
     </message>
@@ -584,7 +582,7 @@ Geçerli yapılandırma değiştirilsin mi?</translation>
     <message>
         <location line="+19"/>
         <source>● Active — Port %1 | System DNS</source>
-        <translation>● Etkin — Bağlantı noktası %1 | Sistem DNS'i</translation>
+        <translation>● Etkin — Bağlantı noktası %1 | Sistem DNS&apos;i</translation>
     </message>
     <message>
         <location line="+5"/>
@@ -597,63 +595,57 @@ Geçerli yapılandırma değiştirilsin mi?</translation>
         <translation>● Etkin — Bağlantı noktası %1</translation>
     </message>
     <message>
-        <location line="+7"/>
         <source>&lt;font color=&apos;green&apos;&gt;● Running&lt;/font&gt; on port %1</source>
-        <translation>&lt;font color='green'&gt;● Çalışıyor&lt;/font&gt; — bağlantı noktası %1</translation>
+        <translation type="vanished">&lt;font color=&apos;green&apos;&gt;● Çalışıyor&lt;/font&gt; — bağlantı noktası %1</translation>
     </message>
     <message>
-        <location line="+2"/>
         <source> | &lt;b&gt;System DNS Active&lt;/b&gt;</source>
-        <translation> | &lt;b&gt;Sistem DNS'i Etkin&lt;/b&gt;</translation>
+        <translation type="vanished"> | &lt;b&gt;Sistem DNS&apos;i Etkin&lt;/b&gt;</translation>
     </message>
     <message>
-        <location line="+3"/>
         <source> | &lt;b&gt;Leak Protection On&lt;/b&gt;</source>
-        <translation> | &lt;b&gt;Sızıntı Koruması Açık&lt;/b&gt;</translation>
+        <translation type="vanished"> | &lt;b&gt;Sızıntı Koruması Açık&lt;/b&gt;</translation>
     </message>
     <message>
-        <location line="+2"/>
         <source> | &lt;font color=&apos;#e67e22&apos;&gt;&lt;b&gt;System DNS Inactive (Run as Administrator)&lt;/b&gt;&lt;/font&gt;</source>
-        <translation> | &lt;font color='#e67e22'&gt;&lt;b&gt;Sistem DNS'i Etkin Değil (Yönetici Olarak Çalıştırın)&lt;/b&gt;&lt;/font&gt;</translation>
+        <translation type="vanished"> | &lt;font color=&apos;#e67e22&apos;&gt;&lt;b&gt;Sistem DNS&apos;i Etkin Değil (Yönetici Olarak Çalıştırın)&lt;/b&gt;&lt;/font&gt;</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+9"/>
         <source>Forward proxy: loopback port %1</source>
-        <translation>Yönlendirme proxy'si: loopback bağlantı noktası %1</translation>
+        <translation>Yönlendirme proxy&apos;si: loopback bağlantı noktası %1</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Forward proxy: failed (see System Log)</source>
-        <translation>Yönlendirme proxy'si: başarısız (Sistem Günlüğü'ne bakın)</translation>
+        <translation>Yönlendirme proxy&apos;si: başarısız (Sistem Günlüğü&apos;ne bakın)</translation>
+    </message>
+    <message>
+        <source>Upstream proxy: %1 %2:%3</source>
+        <translation type="vanished">Üst proxy: %1 %2:%3</translation>
     </message>
     <message>
         <location line="+5"/>
-        <source>Upstream proxy: %1 %2:%3</source>
-        <translation>Üst proxy: %1 %2:%3</translation>
-    </message>
-    <message>
-        <location line="+11"/>
         <source>9NS - Running (Port %1)</source>
         <translation>9NS - Çalışıyor (Bağlantı Noktası %1)</translation>
     </message>
     <message>
         <location line="+4"/>
-        <location line="+270"/>
+        <location line="+267"/>
         <source>Start Engine</source>
         <translation>Motoru Başlat</translation>
     </message>
     <message>
-        <location line="-252"/>
+        <location line="-249"/>
         <source>○ Protection Stopped</source>
         <translation>○ Koruma Durduruldu</translation>
     </message>
     <message>
-        <location line="+7"/>
         <source>&lt;font color=&apos;gray&apos;&gt;○ Protection Stopped&lt;/font&gt;</source>
-        <translation>&lt;font color='gray'&gt;○ Koruma Durduruldu&lt;/font&gt;</translation>
+        <translation type="vanished">&lt;font color=&apos;gray&apos;&gt;○ Koruma Durduruldu&lt;/font&gt;</translation>
     </message>
     <message>
-        <location line="+62"/>
+        <location line="+66"/>
         <source>The new server is not usable: %1</source>
         <translation>Yeni sunucu kullanılamıyor: %1</translation>
     </message>
@@ -671,18 +663,18 @@ Geçerli yapılandırma değiştirilsin mi?</translation>
     <message>
         <location line="-57"/>
         <source>pool &apos;%1&apos;</source>
-        <translation>havuz '%1'</translation>
+        <translation>havuz &apos;%1&apos;</translation>
     </message>
     <message>
         <location line="+5"/>
         <location line="+55"/>
         <source>rule &apos;%1&apos;</source>
-        <translation>kural '%1'</translation>
+        <translation>kural &apos;%1&apos;</translation>
     </message>
     <message>
         <location line="-52"/>
         <source>Cannot delete upstream &apos;%1&apos; because it is used by %2.</source>
-        <translation>'%1' üst sunucusu silinemiyor; %2 tarafından kullanılıyor.</translation>
+        <translation>&apos;%1&apos; üst sunucusu silinemiyor; %2 tarafından kullanılıyor.</translation>
     </message>
     <message>
         <location line="+13"/>
@@ -692,7 +684,7 @@ Geçerli yapılandırma değiştirilsin mi?</translation>
     <message>
         <location line="+42"/>
         <source>Cannot delete pool &apos;%1&apos; because it is used by %2.</source>
-        <translation>'%1' havuzu silinemiyor; %2 tarafından kullanılıyor.</translation>
+        <translation>&apos;%1&apos; havuzu silinemiyor; %2 tarafından kullanılıyor.</translation>
     </message>
     <message>
         <location line="+52"/>
@@ -879,12 +871,12 @@ Geçerli yapılandırma değiştirilsin mi?</translation>
     <message>
         <location line="-12"/>
         <source>Rule created to block &apos;%1&apos; (mode: NXDOMAIN). It is part of your unsaved changes; use Save to persist it.</source>
-        <translation>'%1' adresini engellemek için kural oluşturuldu (mod: NXDOMAIN). Kaydedilmemiş değişikliklerinizin bir parçasıdır; kalıcı hale getirmek için Kaydet'i kullanın.</translation>
+        <translation>&apos;%1&apos; adresini engellemek için kural oluşturuldu (mod: NXDOMAIN). Kaydedilmemiş değişikliklerinizin bir parçasıdır; kalıcı hale getirmek için Kaydet&apos;i kullanın.</translation>
     </message>
     <message>
         <location line="+13"/>
         <source>Rule created to bypass &apos;%1&apos; through system default adapter. It is part of your unsaved changes; use Save to persist it.</source>
-        <translation>'%1' adresini sistem varsayılan bağdaştırıcısı üzerinden atlamak için kural oluşturuldu. Kaydedilmemiş değişikliklerinizin bir parçasıdır; kalıcı hale getirmek için Kaydet'i kullanın.</translation>
+        <translation>&apos;%1&apos; adresini sistem varsayılan bağdaştırıcısı üzerinden atlamak için kural oluşturuldu. Kaydedilmemiş değişikliklerinizin bir parçasıdır; kalıcı hale getirmek için Kaydet&apos;i kullanın.</translation>
     </message>
     <message>
         <location line="+20"/>
@@ -947,34 +939,30 @@ Geçerli yapılandırma değiştirilsin mi?</translation>
     </message>
     <message>
         <location line="+2"/>
-        <source>&lt;h3&gt;9NS v1.2.2&lt;/h3&gt;&lt;p&gt;Modern Encrypted System DNS Client &amp; Proxy.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Protocols:&lt;/b&gt; Plain DNS, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, Anonymized Relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Routing:&lt;/b&gt; Flexible wildcard rules, hosts files, custom actions (Process, Block, Bypass, Local IP).&lt;/li&gt;&lt;li&gt;&lt;b&gt;Pools:&lt;/b&gt; Failover, Round Robin, Fastest (Lowest Latency), Random strategies.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Security:&lt;/b&gt; Full DNSSEC AD validation &amp; signature checks, DNS Leak Protection (multi-homed resolution suppression), System DNS dual-stack redirection.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Public Resolvers:&lt;/b&gt; Live repository browser supporting 1,000+ public resolvers and relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Service:&lt;/b&gt; Windows background service support.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Donate (BTC):&lt;/b&gt; &lt;a href=&quot;bitcoin:%1&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;</source>
-        <translation>&lt;h3&gt;9NS v1.2.2&lt;/h3&gt;&lt;p&gt;Modern Şifreli Sistem DNS İstemcisi &amp; Proxy.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Protokoller:&lt;/b&gt; Düz DNS, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, Anonimleştirilmiş Aktarıcılar.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Yönlendirme:&lt;/b&gt; Esnek joker karakter kuralları, hosts dosyaları, özel eylemler (İşlem, Engelle, Atla, Yerel IP).&lt;/li&gt;&lt;li&gt;&lt;b&gt;Havuzlar:&lt;/b&gt; Yedekleme, Round Robin, En Hızlı (En Düşük Gecikme), Rastgele stratejileri.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Güvenlik:&lt;/b&gt; Tam DNSSEC AD doğrulaması &amp; imza denetimleri, DNS Sızıntı Koruması (çoklu ağ arayüzlü çözümlemenin engellenmesi), Sistem DNS çift yığın yönlendirmesi.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Genel Çözümleyiciler:&lt;/b&gt; 1.000'den fazla genel çözümleyici ve aktarıcıyı destekleyen canlı depo tarayıcısı.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Hizmet:&lt;/b&gt; Windows arka plan hizmeti desteği.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Bağış yap (BTC):&lt;/b&gt; &lt;a href="bitcoin:%1"&gt;%1&lt;/a&gt;&lt;/p&gt;</translation>
+        <source>&lt;h3&gt;9NS v1.2.3&lt;/h3&gt;&lt;p&gt;Modern Encrypted System DNS Client &amp; Proxy.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Protocols:&lt;/b&gt; Plain DNS, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, Anonymized Relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Routing:&lt;/b&gt; Flexible wildcard rules, hosts files, custom actions (Process, Block, Bypass, Local IP).&lt;/li&gt;&lt;li&gt;&lt;b&gt;Pools:&lt;/b&gt; Failover, Round Robin, Fastest (Lowest Latency), Random strategies.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Security:&lt;/b&gt; Full DNSSEC AD validation &amp; signature checks, DNS Leak Protection (multi-homed resolution suppression), System DNS dual-stack redirection.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Public Resolvers:&lt;/b&gt; Live repository browser supporting 1,000+ public resolvers and relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Service:&lt;/b&gt; Windows background service support.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Donate (BTC):&lt;/b&gt; &lt;a href=&quot;bitcoin:%1&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;</source>
+        <translation>&lt;h3&gt;9NS v1.2.3&lt;/h3&gt;&lt;p&gt;Modern Şifreli Sistem DNS İstemcisi &amp; Proxy.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Protokoller:&lt;/b&gt; Düz DNS, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, Anonimleştirilmiş Aktarıcılar.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Yönlendirme:&lt;/b&gt; Esnek joker karakter kuralları, hosts dosyaları, özel eylemler (İşlem, Engelle, Atla, Yerel IP).&lt;/li&gt;&lt;li&gt;&lt;b&gt;Havuzlar:&lt;/b&gt; Yedekleme, Round Robin, En Hızlı (En Düşük Gecikme), Rastgele stratejileri.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Güvenlik:&lt;/b&gt; Tam DNSSEC AD doğrulaması &amp; imza denetimleri, DNS Sızıntı Koruması (çoklu ağ arayüzlü çözümlemenin engellenmesi), Sistem DNS çift yığın yönlendirmesi.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Genel Çözümleyiciler:&lt;/b&gt; 1.000&apos;den fazla genel çözümleyici ve aktarıcıyı destekleyen canlı depo tarayıcısı.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Hizmet:&lt;/b&gt; Windows arka plan hizmeti desteği.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Bağış yap (BTC):&lt;/b&gt; &lt;a href=&quot;bitcoin:%1&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
 </context>
 <context>
     <name>OverviewPage</name>
     <message>
-        <location filename="../src/ui/pages/OverviewPage.cpp" line="+41"/>
         <source>Protection</source>
-        <translation>Koruma</translation>
+        <translation type="vanished">Koruma</translation>
     </message>
     <message>
-        <location line="+8"/>
         <source>Start / Stop</source>
-        <translation>Başlat / Durdur</translation>
+        <translation type="vanished">Başlat / Durdur</translation>
     </message>
     <message>
-        <location line="+2"/>
         <source>Save Changes</source>
-        <translation>Değişiklikleri Kaydet</translation>
+        <translation type="vanished">Değişiklikleri Kaydet</translation>
     </message>
     <message>
-        <location line="+2"/>
         <source>Flush Cache</source>
-        <translation>Önbelleği Temizle</translation>
+        <translation type="vanished">Önbelleği Temizle</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location filename="../src/ui/pages/OverviewPage.cpp" line="+39"/>
         <source>Current Metrics</source>
         <translation>Geçerli Ölçümler</translation>
     </message>
@@ -1029,8 +1017,9 @@ Geçerli yapılandırma değiştirilsin mi?</translation>
         <translation>Üst sunucu gecikme tablosu</translation>
     </message>
     <message>
-        <location line="+28"/>
+        <location line="+24"/>
         <location line="+9"/>
+        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="+130"/>
         <source>Not tested</source>
         <translation>Test edilmedi</translation>
     </message>
@@ -1073,27 +1062,31 @@ Geçerli yapılandırma değiştirilsin mi?</translation>
         <translation>DNS Sunucu Havuzunu Düzenle</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="+16"/>
+        <location filename="../src/ui/PoolDialog.cpp" line="+13"/>
         <source>Failover (Priority order)</source>
         <translation>Devretme (Öncelik sırası)</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
+        <location filename="../src/ui/PoolDialog.cpp" line="+1"/>
         <source>Round Robin (Balanced load)</source>
         <translation>Sırayla (Dengeli yük)</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
+        <location filename="../src/ui/PoolDialog.cpp" line="+1"/>
         <source>Fastest (Lowest latency)</source>
         <translation>En hızlı (En düşük gecikme)</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
+        <location filename="../src/ui/PoolDialog.cpp" line="+1"/>
         <source>Random</source>
         <translation>Rastgele</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location filename="../src/ui/PoolDialog.cpp" line="+7"/>
         <source>Pool Name:</source>
         <translation>Havuz Adı:</translation>
     </message>
@@ -1108,7 +1101,7 @@ Geçerli yapılandırma değiştirilsin mi?</translation>
         <translation>Bu havuzdaki üye sunucuları seçin (en üstteki = en yüksek öncelik):</translation>
     </message>
     <message>
-        <location line="+21"/>
+        <location line="+22"/>
         <source> (missing)</source>
         <translation> (eksik)</translation>
     </message>
@@ -1118,7 +1111,7 @@ Geçerli yapılandırma değiştirilsin mi?</translation>
         <translation>Yukarı Taşı</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Raise the selected member&apos;s priority</source>
         <translation>Seçili üyenin önceliğini artır</translation>
     </message>
@@ -1133,7 +1126,7 @@ Geçerli yapılandırma değiştirilsin mi?</translation>
         <translation>Aşağı Taşı</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Lower the selected member&apos;s priority</source>
         <translation>Seçili üyenin önceliğini düşür</translation>
     </message>
@@ -1143,7 +1136,7 @@ Geçerli yapılandırma değiştirilsin mi?</translation>
         <translation>Seçili havuz üyesini aşağı taşı</translation>
     </message>
     <message>
-        <location line="+36"/>
+        <location line="+48"/>
         <source>Invalid Name</source>
         <translation>Geçersiz Ad</translation>
     </message>
@@ -1166,7 +1159,7 @@ Geçerli yapılandırma değiştirilsin mi?</translation>
 <context>
     <name>PublicResolversDialog</name>
     <message>
-        <location filename="../src/ui/PublicResolversDialog.cpp" line="+79"/>
+        <location filename="../src/ui/PublicResolversDialog.cpp" line="+119"/>
         <source>Create DNS Server Pool</source>
         <translation>DNS Sunucu Havuzu Oluştur</translation>
     </message>
@@ -1177,13 +1170,17 @@ Geçerli yapılandırma değiştirilsin mi?</translation>
     </message>
     <message>
         <location line="+26"/>
+        <location line="+203"/>
+        <location line="+6"/>
+        <location line="+42"/>
+        <location line="+8"/>
         <source>Public Resolvers &amp; Relays Browser</source>
         <translation>Genel Çözümleyiciler &amp; Aktarıcılar Tarayıcısı</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="-243"/>
         <source>&lt;b&gt;Public DNS Resolvers &amp; Anonymized Relays&lt;/b&gt;&lt;br&gt;&lt;span style=&apos;color: #555;&apos;&gt;Loaded directly from official repositories: &lt;code&gt;public-resolvers.md&lt;/code&gt; &amp;amp; &lt;code&gt;relays.md&lt;/code&gt;. Select items to benchmark latency, import to your server list, or create multi-server pools.&lt;/span&gt;</source>
-        <translation>&lt;b&gt;Herkese Açık DNS Çözücüleri &amp; Anonim Aktarıcılar&lt;/b&gt;&lt;br&gt;&lt;span style='color: #555;'&gt;Doğrudan resmi depolardan yüklendi: &lt;code&gt;public-resolvers.md&lt;/code&gt; &amp;amp; &lt;code&gt;relays.md&lt;/code&gt;. Gecikmeyi ölçmek, sunucu listenize aktarmak veya çok sunuculu havuzlar oluşturmak için öğeleri seçin.&lt;/span&gt;</translation>
+        <translation>&lt;b&gt;Herkese Açık DNS Çözücüleri &amp; Anonim Aktarıcılar&lt;/b&gt;&lt;br&gt;&lt;span style=&apos;color: #555;&apos;&gt;Doğrudan resmi depolardan yüklendi: &lt;code&gt;public-resolvers.md&lt;/code&gt; &amp;amp; &lt;code&gt;relays.md&lt;/code&gt;. Gecikmeyi ölçmek, sunucu listenize aktarmak veya çok sunuculu havuzlar oluşturmak için öğeleri seçin.&lt;/span&gt;</translation>
     </message>
     <message>
         <location line="+13"/>
@@ -1207,29 +1204,29 @@ Geçerli yapılandırma değiştirilsin mi?</translation>
     </message>
     <message>
         <location line="+10"/>
-        <location line="+23"/>
+        <location line="+28"/>
         <source>DNSSEC</source>
         <translation>DNSSEC</translation>
     </message>
     <message>
-        <location line="-19"/>
-        <location line="+19"/>
+        <location line="-24"/>
+        <location line="+24"/>
         <source>No Logs</source>
         <translation>Kayıt Tutmaz</translation>
     </message>
     <message>
-        <location line="-15"/>
-        <location line="+15"/>
+        <location line="-20"/>
+        <location line="+20"/>
         <source>No Filter</source>
         <translation>Filtre Yok</translation>
     </message>
     <message>
-        <location line="-11"/>
+        <location line="-16"/>
         <source>Refresh from Web</source>
-        <translation>Web'den Yenile</translation>
+        <translation>Web&apos;den Yenile</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+16"/>
         <source>Name</source>
         <translation>Ad</translation>
     </message>
@@ -1249,7 +1246,7 @@ Geçerli yapılandırma değiştirilsin mi?</translation>
         <translation>Açıklama</translation>
     </message>
     <message>
-        <location line="+29"/>
+        <location line="+40"/>
         <source>Test Latency (Ping)</source>
         <translation>Gecikmeyi Ölç (Ping)</translation>
     </message>
@@ -1286,7 +1283,7 @@ Geçerli yapılandırma değiştirilsin mi?</translation>
     <message>
         <location line="+8"/>
         <source>Downloading &amp; parsing resolvers from GitHub...</source>
-        <translation>GitHub'dan çözücüler indiriliyor &amp; ayrıştırılıyor...</translation>
+        <translation>GitHub&apos;dan çözücüler indiriliyor &amp; ayrıştırılıyor...</translation>
     </message>
     <message>
         <location line="+26"/>
@@ -1306,29 +1303,30 @@ Geçerli yapılandırma değiştirilsin mi?</translation>
         <translation>Herkese açık çözücüler yüklenirken hata oluştu</translation>
     </message>
     <message>
-        <location line="+82"/>
+        <location line="+167"/>
         <location line="+1"/>
         <location line="+1"/>
         <source>Yes</source>
         <translation>Evet</translation>
     </message>
     <message>
-        <location line="+12"/>
+        <location line="+24"/>
         <source>Showing %1 of %2 items (Total: %3 public resolvers, %4 relays)</source>
         <translation>%1 / %2 öğe gösteriliyor (Toplam: %3 herkese açık çözücü, %4 aktarıcı)</translation>
     </message>
     <message>
-        <location line="+93"/>
+        <location line="+100"/>
         <source>Not a resolver</source>
         <translation>Çözücü değil</translation>
     </message>
     <message>
-        <location line="+39"/>
+        <location line="+38"/>
+        <location line="+3"/>
         <source>Timeout</source>
         <translation>Zaman aşımı</translation>
     </message>
     <message>
-        <location line="+22"/>
+        <location line="+21"/>
         <source>Cannot Add Servers</source>
         <translation>Sunucular Eklenemiyor</translation>
     </message>
@@ -1365,37 +1363,46 @@ Geçerli yapılandırma değiştirilsin mi?</translation>
     <message>
         <location line="+0"/>
         <source>Pool &apos;%1&apos; created with %2 servers and &apos;fastest&apos; strategy.</source>
-        <translation>'%1' havuzu, %2 sunucu ve 'en hızlı' stratejisiyle oluşturuldu.</translation>
+        <translation>&apos;%1&apos; havuzu, %2 sunucu ve &apos;en hızlı&apos; stratejisiyle oluşturuldu.</translation>
     </message>
     <message>
+        <location line="-495"/>
         <source>Import from File…</source>
         <translation>Dosyadan içe aktar…</translation>
     </message>
     <message>
+        <location line="+139"/>
         <source>Resolver lists (*.md *.markdown *.csv *.txt);;All files (*)</source>
         <translation>Çözücü listeleri (*.md *.markdown *.csv *.txt);;Tüm dosyalar (*)</translation>
     </message>
     <message>
+        <location line="+15"/>
         <source>The selected file exceeds the 8 MiB size limit.</source>
         <translation>Seçilen dosya 8 MiB boyut sınırını aşıyor.</translation>
     </message>
     <message>
+        <location line="+2"/>
         <source>The selected file is empty.</source>
         <translation>Seçilen dosya boş.</translation>
     </message>
     <message>
+        <location line="+2"/>
+        <location line="+6"/>
         <source>The selected file could not be read.</source>
         <translation>Seçilen dosya okunamadı.</translation>
     </message>
     <message>
+        <location line="+2"/>
         <source>The CSV file contains an unterminated quoted field.</source>
         <translation>CSV dosyasında kapanmamış tırnaklı bir alan var.</translation>
     </message>
     <message>
+        <location line="+2"/>
         <source>No resolver or relay entries were found in the selected file.</source>
         <translation>Seçilen dosyada çözücü veya aktarıcı girdisi bulunamadı.</translation>
     </message>
     <message>
+        <location line="+2"/>
         <source>Choose a Markdown (.md or .markdown), CSV (.csv), or TXT (.txt) file.</source>
         <translation>Markdown (.md veya .markdown), CSV (.csv) ya da TXT (.txt) dosyası seçin.</translation>
     </message>
@@ -1403,14 +1410,15 @@ Geçerli yapılandırma değiştirilsin mi?</translation>
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../src/ui/Donate.cpp" line="+19"/>
+        <location filename="../src/ui/Donate.cpp" line="+42"/>
+        <location line="+28"/>
         <source>Donate to 9NS</source>
-        <translation>9NS'ye Bağış Yap</translation>
+        <translation>9NS&apos;ye Bağış Yap</translation>
     </message>
     <message>
         <location line="+4"/>
         <source>&lt;h3&gt;Support 9NS&lt;/h3&gt;</source>
-        <translation>&lt;h3&gt;9NS'yi Destekleyin&lt;/h3&gt;</translation>
+        <translation>&lt;h3&gt;9NS&apos;yi Destekleyin&lt;/h3&gt;</translation>
     </message>
     <message>
         <location line="+3"/>
@@ -1433,7 +1441,7 @@ Geçerli yapılandırma değiştirilsin mi?</translation>
         <translation>Kapat</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="-1358"/>
+        <location filename="../src/ui/MainWindow.cpp" line="-1335"/>
         <source>cannot open the Run registry key (error %1)</source>
         <translation>Run kayıt defteri anahtarı açılamıyor (hata %1)</translation>
     </message>
@@ -1443,7 +1451,7 @@ Geçerli yapılandırma değiştirilsin mi?</translation>
         <translation>Run kayıt defteri anahtarı güncellenemiyor (hata %1)</translation>
     </message>
     <message>
-        <location filename="../src/ui/QueryDetailsDialog.cpp" line="+31"/>
+        <location filename="../src/ui/QueryDetailsDialog.cpp" line="+32"/>
         <source>Field / Section</source>
         <translation>Alan / Bölüm</translation>
     </message>
@@ -1455,7 +1463,7 @@ Geçerli yapılandırma değiştirilsin mi?</translation>
     <message>
         <location line="+80"/>
         <source>No hex dump lines match &apos;%1&apos;.</source>
-        <translation>'%1' ile eşleşen onaltılık döküm satırı yok.</translation>
+        <translation>&apos;%1&apos; ile eşleşen onaltılık döküm satırı yok.</translation>
     </message>
     <message>
         <location line="+85"/>
@@ -1595,7 +1603,7 @@ Geçerli yapılandırma değiştirilsin mi?</translation>
         <translation>Ayrıntılar</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+14"/>
         <source>Find/filter hex, ASCII, or offset…</source>
         <translation>Hex, ASCII veya ofset bul/filtrele…</translation>
     </message>
@@ -1605,23 +1613,27 @@ Geçerli yapılandırma değiştirilsin mi?</translation>
         <translation>Eşleşen satırlar, yazmaya ara verildiğinde filtrelenir; temizlemek tüm dökümü hemen geri yükler. Görünen her satırdaki ilk eşleşme vurgulanır.</translation>
     </message>
     <message>
-        <location line="+44"/>
+        <location line="+49"/>
         <source>(empty packet)</source>
         <translation>(boş paket)</translation>
     </message>
     <message>
+        <location filename="../src/ui/Donate.cpp" line="-61"/>
         <source>Enjoying 9NS?</source>
-        <translation>9NS&#x27;i beğeniyor musunuz?</translation>
+        <translation>9NS&apos;i beğeniyor musunuz?</translation>
     </message>
     <message>
+        <location line="+6"/>
         <source>9NS is free and open-source software. If it is useful to you, please consider supporting its maintenance with a donation.</source>
         <translation>9NS ücretsiz ve açık kaynaklı bir yazılımdır. Size faydalı oluyorsa, bağış yaparak bakımına destek olabilirsiniz.</translation>
     </message>
     <message>
+        <location line="+2"/>
         <source>View donation details</source>
         <translation>Bağış ayrıntılarını görüntüle</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Maybe later</source>
         <translation>Daha sonra</translation>
     </message>
@@ -1629,7 +1641,7 @@ Geçerli yapılandırma değiştirilsin mi?</translation>
 <context>
     <name>QueryDetailsDialog</name>
     <message>
-        <location line="-143"/>
+        <location filename="../src/ui/QueryDetailsDialog.cpp" line="-149"/>
         <source>DNS Query Inspector - </source>
         <translation>DNS Sorgu İnceleyicisi - </translation>
     </message>
@@ -1702,7 +1714,7 @@ Geçerli yapılandırma değiştirilsin mi?</translation>
     <message>
         <location line="+1"/>
         <source>Client IP</source>
-        <translation>İstemci IP'si</translation>
+        <translation>İstemci IP&apos;si</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -1835,14 +1847,14 @@ Geçerli yapılandırma değiştirilsin mi?</translation>
         <translation>Hata</translation>
     </message>
     <message>
-        <location line="+87"/>
+        <location line="+90"/>
         <source>Time</source>
         <translation>Saat</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Client IP</source>
-        <translation>İstemci IP'si</translation>
+        <translation>İstemci IP&apos;si</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -1997,14 +2009,14 @@ Geçerli yapılandırma değiştirilsin mi?</translation>
         <translation>Yönlendirme Kuralını Düzenle</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+16"/>
         <source>Enter domain names or wildcard masks, one per line or separated by semicolon.
 Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>Etki alanı adlarını veya joker karakter maskelerini satır başına bir tane olacak şekilde ya da noktalı virgülle ayırarak girin.
 Örnekler: *.example.com, *.corp.lan, tracker.*, *</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+18"/>
         <source>Optional path to /etc/hosts format blocklist</source>
         <translation>/etc/hosts biçimindeki engelleme listesi bloğunun isteğe bağlı yolu</translation>
     </message>
@@ -2014,27 +2026,31 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>Gözat...</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location filename="../src/ui/pages/RulesPage.cpp" line="+17"/>
+        <location filename="../src/ui/RuleDialog.cpp" line="+7"/>
         <source>Process (Forward to Server/Pool)</source>
-        <translation>İşle (Sunucuya/Havuz'a Yönlendir)</translation>
+        <translation>İşle (Sunucuya/Havuz&apos;a Yönlendir)</translation>
     </message>
     <message>
         <location line="+1"/>
+        <location filename="../src/ui/RuleDialog.cpp" line="+1"/>
         <source>Block Query</source>
         <translation>Sorguyu Engelle</translation>
     </message>
     <message>
         <location line="+1"/>
+        <location filename="../src/ui/RuleDialog.cpp" line="+1"/>
         <source>Bypass Proxy (Direct to System DNS)</source>
-        <translation>Proxy'yi Atla (Doğrudan Sistem DNS'ine)</translation>
+        <translation>Proxy&apos;yi Atla (Doğrudan Sistem DNS&apos;ine)</translation>
     </message>
     <message>
         <location line="+1"/>
+        <location filename="../src/ui/RuleDialog.cpp" line="+1"/>
         <source>Local Static IP</source>
         <translation>Yerel Statik IP</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location filename="../src/ui/RuleDialog.cpp" line="+9"/>
         <source>[Pool] %1</source>
         <translation>[Havuz] %1</translation>
     </message>
@@ -2044,27 +2060,31 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>[Sunucu] %1</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location filename="../src/ui/pages/RulesPage.cpp" line="+5"/>
+        <location filename="../src/ui/RuleDialog.cpp" line="+8"/>
         <source>NXDOMAIN (Domain not found)</source>
         <translation>NXDOMAIN (Etki alanı bulunamadı)</translation>
     </message>
     <message>
         <location line="+1"/>
+        <location filename="../src/ui/RuleDialog.cpp" line="+1"/>
         <source>Null IP (0.0.0.0 / ::)</source>
         <translation>Boş IP (0.0.0.0 / ::)</translation>
     </message>
     <message>
         <location line="+1"/>
+        <location filename="../src/ui/RuleDialog.cpp" line="+1"/>
         <source>REFUSED (Refused error)</source>
         <translation>REFUSED (Reddedildi hatası)</translation>
     </message>
     <message>
         <location line="+1"/>
+        <location filename="../src/ui/RuleDialog.cpp" line="+1"/>
         <source>DROP (Silent drop, no response)</source>
         <translation>DROP (Sessizce bırak, yanıt verme)</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location filename="../src/ui/RuleDialog.cpp" line="+9"/>
         <source>e.g. 192.168.1.100 or ::1</source>
         <translation>örn. 192.168.1.100 veya ::1</translation>
     </message>
@@ -2084,7 +2104,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>%1 (kullanılamıyor, geçerli)</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+19"/>
         <source>%1 (current)</source>
         <translation>%1 (geçerli)</translation>
     </message>
@@ -2101,7 +2121,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
     <message>
         <location line="+1"/>
         <source>Ignore / Bypass DNSSEC</source>
-        <translation>DNSSEC'i Yoksay / Atla</translation>
+        <translation>DNSSEC&apos;i Yoksay / Atla</translation>
     </message>
     <message>
         <location line="+4"/>
@@ -2177,7 +2197,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
 <context>
     <name>RulesPage</name>
     <message>
-        <location filename="../src/ui/pages/RulesPage.cpp" line="+18"/>
+        <location filename="../src/ui/pages/RulesPage.cpp" line="+12"/>
         <source>Rules are evaluated top to bottom; the first match wins. Use Move Up / Move Down (or Alt+Up / Alt+Down) to change the order.</source>
         <translation>Kurallar yukarıdan aşağıya değerlendirilir; ilk eşleşme kazanır. Sıralamayı değiştirmek için Yukarı Taşı / Aşağı Taşı (veya Alt+Yukarı / Alt+Aşağı) seçeneklerini kullanın.</translation>
     </message>
@@ -2250,17 +2270,17 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>DNS Sunucusunu Düzenle</translation>
     </message>
     <message>
-        <location line="+31"/>
+        <location line="+37"/>
         <source>Default</source>
         <translation>Varsayılan</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+11"/>
         <source>Comma-separated IP addresses</source>
         <translation>Virgülle ayrılmış IP adresleri</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+11"/>
         <source>https://relay-host/path (optional ODoH relay)</source>
         <translation>https://relay-host/path (isteğe bağlı ODoH aktarıcısı)</translation>
     </message>
@@ -2292,7 +2312,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
     <message>
         <location line="+1"/>
         <source>Bootstrap IPs:</source>
-        <translation>Önyükleme IP'leri:</translation>
+        <translation>Önyükleme IP&apos;leri:</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -2302,7 +2322,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
     <message>
         <location line="+1"/>
         <source>ODoH Relay URL:</source>
-        <translation>ODoH aktarıcı URL'si:</translation>
+        <translation>ODoH aktarıcı URL&apos;si:</translation>
     </message>
     <message>
         <location line="+6"/>
@@ -2317,7 +2337,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
     <message>
         <location line="+1"/>
         <source>Click &apos;Test Server&apos; to check response time.</source>
-        <translation>Yanıt süresini kontrol etmek için 'Sunucuyu Test Et' seçeneğine tıklayın.</translation>
+        <translation>Yanıt süresini kontrol etmek için &apos;Sunucuyu Test Et&apos; seçeneğine tıklayın.</translation>
     </message>
     <message>
         <location line="+56"/>
@@ -2348,7 +2368,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
 <context>
     <name>ServersPoolsPage</name>
     <message>
-        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="+21"/>
+        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="-130"/>
         <source>Default &amp;target:</source>
         <translation>Varsayılan &amp;hedef:</translation>
     </message>
@@ -2471,7 +2491,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
     <message>
         <location line="+8"/>
         <source>Restart 9NS to apply the selected language.</source>
-        <translation>Seçili dili uygulamak için 9NS'yi yeniden başlatın.</translation>
+        <translation>Seçili dili uygulamak için 9NS&apos;yi yeniden başlatın.</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -2486,7 +2506,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
     <message>
         <location line="+4"/>
         <source>UDP/TCP port 9NS listens on (53 for system DNS)</source>
-        <translation>9NS'nin dinlediği UDP/TCP bağlantı noktası (sistem DNS'i için 53)</translation>
+        <translation>9NS&apos;nin dinlediği UDP/TCP bağlantı noktası (sistem DNS&apos;i için 53)</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -2506,7 +2526,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
     <message>
         <location line="+3"/>
         <source>Minimum TTL applied to upstream replies (0 keeps upstream TTL)</source>
-        <translation>Üst sunuculardan gelen yanıtlara uygulanan minimum TTL (0, üst sunucu TTL'sini korur)</translation>
+        <translation>Üst sunuculardan gelen yanıtlara uygulanan minimum TTL (0, üst sunucu TTL&apos;sini korur)</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -2546,7 +2566,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
     <message>
         <location line="+1"/>
         <source>Enable local SOCKS / HTTP proxy</source>
-        <translation>Yerel SOCKS / HTTP proxy'yi etkinleştir</translation>
+        <translation>Yerel SOCKS / HTTP proxy&apos;yi etkinleştir</translation>
     </message>
     <message>
         <location line="+6"/>
@@ -2616,12 +2636,12 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
     <message>
         <location line="+23"/>
         <source>Outbound DNS Proxy (9NS → DNS servers)</source>
-        <translation>Giden DNS Proxy'si (9NS → DNS sunucuları)</translation>
+        <translation>Giden DNS Proxy&apos;si (9NS → DNS sunucuları)</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Send supported DNS queries through a corporate SOCKS5 or HTTP proxy. Queries fail rather than falling back to direct connections; resolution of the proxy&apos;s own hostname occurs outside the tunnel. Save and restart the engine to apply changes.</source>
-        <translation>Desteklenen DNS sorgularını kurumsal bir SOCKS5 veya HTTP proxy üzerinden gönderin. Sorgular doğrudan bağlantıya geri dönmek yerine başarısız olur; proxy'nin kendi ana makine adının çözümlenmesi tünel dışında gerçekleşir. Değişiklikleri uygulamak için kaydedip motoru yeniden başlatın.</translation>
+        <translation>Desteklenen DNS sorgularını kurumsal bir SOCKS5 veya HTTP proxy üzerinden gönderin. Sorgular doğrudan bağlantıya geri dönmek yerine başarısız olur; proxy&apos;nin kendi ana makine adının çözümlenmesi tünel dışında gerçekleşir. Değişiklikleri uygulamak için kaydedip motoru yeniden başlatın.</translation>
     </message>
     <message>
         <location line="+5"/>
@@ -2686,7 +2706,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
     <message>
         <location line="+2"/>
         <source>Set 9NS as the Windows system DNS</source>
-        <translation>9NS'yi Windows sistem DNS'i olarak ayarla</translation>
+        <translation>9NS&apos;yi Windows sistem DNS&apos;i olarak ayarla</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -2696,12 +2716,12 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
     <message>
         <location line="+1"/>
         <source>Prevent DNS leaks (disable Smart Multi-Homed Resolution)</source>
-        <translation>DNS sızıntılarını önle (Smart Multi-Homed Resolution'ı devre dışı bırak)</translation>
+        <translation>DNS sızıntılarını önle (Smart Multi-Homed Resolution&apos;ı devre dışı bırak)</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>DNSSEC validation (trust AD from authenticated resolvers)</source>
-        <translation>DNSSEC doğrulaması (kimliği doğrulanmış çözümleyicilerden gelen AD'ye güven)</translation>
+        <translation>DNSSEC doğrulaması (kimliği doğrulanmış çözümleyicilerden gelen AD&apos;ye güven)</translation>
     </message>
     <message>
         <location line="+8"/>
@@ -2711,12 +2731,12 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
     <message>
         <location line="+2"/>
         <source>Start 9NS when I sign in</source>
-        <translation>Oturum açtığımda 9NS'yi başlat</translation>
+        <translation>Oturum açtığımda 9NS&apos;yi başlat</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Closing the window keeps 9NS in the tray</source>
-        <translation>Pencereyi kapatmak 9NS'yi sistem tepsisinde tutar</translation>
+        <translation>Pencereyi kapatmak 9NS&apos;yi sistem tepsisinde tutar</translation>
     </message>
     <message>
         <location line="+5"/>
@@ -2802,7 +2822,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
 <context>
     <name>SystemLogPage</name>
     <message>
-        <location filename="../src/ui/pages/SystemLogPage.cpp" line="+18"/>
+        <location filename="../src/ui/pages/SystemLogPage.cpp" line="+19"/>
         <source>System diagnostics log</source>
         <translation>Sistem tanılama günlüğü</translation>
     </message>
@@ -2827,7 +2847,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
     <message>
         <location line="+15"/>
         <source>&lt;h3&gt;Welcome to 9NS!&lt;/h3&gt;&lt;p&gt;Select how you would like to route and encrypt your Windows DNS queries.&lt;/p&gt;</source>
-        <translation>&lt;h3&gt;9NS'e Hoş Geldiniz!&lt;/h3&gt;&lt;p&gt;Windows DNS sorgularınızı nasıl yönlendirmek ve şifrelemek istediğinizi seçin.&lt;/p&gt;</translation>
+        <translation>&lt;h3&gt;9NS&apos;e Hoş Geldiniz!&lt;/h3&gt;&lt;p&gt;Windows DNS sorgularınızı nasıl yönlendirmek ve şifrelemek istediğinizi seçin.&lt;/p&gt;</translation>
     </message>
     <message>
         <location line="+10"/>
@@ -2855,7 +2875,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>Bir DNS sunucusunu elle yapılandırın</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+9"/>
         <source>e.g. https://1.1.1.1/dns-query or 8.8.8.8</source>
         <translation>örn. https://1.1.1.1/dns-query veya 8.8.8.8</translation>
     </message>
@@ -2877,27 +2897,27 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
     <message>
         <location line="+2"/>
         <source>Automatically set 9NS as Windows System DNS</source>
-        <translation>9NS'i otomatik olarak Windows Sistem DNS'i yap</translation>
+        <translation>9NS&apos;i otomatik olarak Windows Sistem DNS&apos;i yap</translation>
     </message>
     <message>
         <location line="+2"/>
         <source>Prevent DNS leaks (Disable Smart Multi-Homed Resolution)</source>
-        <translation>DNS sızıntılarını önle (Smart Multi-Homed Resolution'ı devre dışı bırak)</translation>
+        <translation>DNS sızıntılarını önle (Smart Multi-Homed Resolution&apos;ı devre dışı bırak)</translation>
     </message>
     <message>
         <location line="+2"/>
         <source>Enable DNSSEC validation (trust AD from authenticated resolvers)</source>
-        <translation>DNSSEC doğrulamasını etkinleştir (kimliği doğrulanmış çözümleyicilerden gelen AD'ye güven)</translation>
+        <translation>DNSSEC doğrulamasını etkinleştir (kimliği doğrulanmış çözümleyicilerden gelen AD&apos;ye güven)</translation>
     </message>
     <message>
         <location line="+5"/>
         <source>Enable local SOCKS / HTTP CONNECT proxy (port 1080)</source>
-        <translation>Yerel SOCKS / HTTP CONNECT proxy'sini etkinleştir (bağlantı noktası 1080)</translation>
+        <translation>Yerel SOCKS / HTTP CONNECT proxy&apos;sini etkinleştir (bağlantı noktası 1080)</translation>
     </message>
     <message>
         <location line="+3"/>
         <source>Optional loopback-only proxy. SOCKS5, SOCKS4a and HTTP CONNECT share one port. Configure authentication and the port in Settings.</source>
-        <translation>İsteğe bağlı, yalnızca loopback erişimli proxy. SOCKS5, SOCKS4a ve HTTP CONNECT aynı bağlantı noktasını paylaşır. Kimlik doğrulamayı ve bağlantı noktasını Ayarlar'dan yapılandırın.</translation>
+        <translation>İsteğe bağlı, yalnızca loopback erişimli proxy. SOCKS5, SOCKS4a ve HTTP CONNECT aynı bağlantı noktasını paylaşır. Kimlik doğrulamayı ve bağlantı noktasını Ayarlar&apos;dan yapılandırın.</translation>
     </message>
     <message>
         <location line="+10"/>

@@ -170,12 +170,12 @@
     </message>
     <message>
         <location line="+3"/>
-        <location line="+1028"/>
+        <location line="+1005"/>
         <source>Saved</source>
         <translation>Gespeichert</translation>
     </message>
     <message>
-        <location line="-1017"/>
+        <location line="-994"/>
         <source>&amp;File</source>
         <translation>&amp;Datei</translation>
     </message>
@@ -346,19 +346,18 @@
         <translation>Primäre Navigation</translation>
     </message>
     <message>
-        <location line="+27"/>
+        <location line="+30"/>
         <location line="+81"/>
         <source>Overview</source>
         <translation>Übersicht</translation>
     </message>
     <message>
         <location line="-80"/>
-        <location line="+81"/>
         <source>Query Log</source>
         <translation>Abfrageprotokoll</translation>
     </message>
     <message>
-        <location line="-80"/>
+        <location line="+1"/>
         <source>Servers &amp; Pools</source>
         <translation>Server &amp; Pools</translation>
     </message>
@@ -376,12 +375,11 @@
     </message>
     <message>
         <location line="-80"/>
-        <location line="+81"/>
         <source>System Log</source>
         <translation>Systemprotokoll</translation>
     </message>
     <message>
-        <location line="-25"/>
+        <location line="+56"/>
         <location line="+2"/>
         <source>%1 ms</source>
         <translation>%1 ms</translation>
@@ -402,13 +400,13 @@
         <translation>Im Abfrageprotokoll suchen</translation>
     </message>
     <message>
-        <location line="+72"/>
-        <location line="+418"/>
+        <location line="+69"/>
+        <location line="+395"/>
         <source>9NS - Stopped</source>
         <translation>9NS – Gestoppt</translation>
     </message>
     <message>
-        <location line="-415"/>
+        <location line="-392"/>
         <source>Open Window</source>
         <translation>Fenster öffnen</translation>
     </message>
@@ -450,12 +448,12 @@ Sie haben ungespeicherte Konfigurationsänderungen. Möchten Sie sie speichern, 
     </message>
     <message>
         <location line="+8"/>
-        <location line="+591"/>
+        <location line="+568"/>
         <source>Could not save the configuration: %1</source>
         <translation>Die Konfiguration konnte nicht gespeichert werden: %1</translation>
     </message>
     <message>
-        <location line="-579"/>
+        <location line="-556"/>
         <source>Replace Configuration</source>
         <translation>Konfiguration ersetzen</translation>
     </message>
@@ -470,26 +468,26 @@ Möchten Sie die aktuelle Konfiguration ersetzen?</translation>
     </message>
     <message>
         <location line="+6"/>
-        <location line="+376"/>
+        <location line="+353"/>
         <source>Every upstream needs a name.</source>
         <translation>Jeder Upstream benötigt einen Namen.</translation>
     </message>
     <message>
-        <location line="-368"/>
+        <location line="-345"/>
         <location line="+45"/>
-        <location line="+328"/>
+        <location line="+305"/>
         <source>An upstream named &apos;%1&apos; already exists.</source>
-        <translation>Ein Upstream mit dem Namen '%1' ist bereits vorhanden.</translation>
+        <translation>Ein Upstream mit dem Namen &apos;%1&apos; ist bereits vorhanden.</translation>
     </message>
     <message>
-        <location line="-367"/>
+        <location line="-344"/>
         <location line="+33"/>
-        <location line="+340"/>
+        <location line="+317"/>
         <source>A pool named &apos;%1&apos; already exists.</source>
-        <translation>Ein Pool mit dem Namen '%1' ist bereits vorhanden.</translation>
+        <translation>Ein Pool mit dem Namen &apos;%1&apos; ist bereits vorhanden.</translation>
     </message>
     <message>
-        <location line="-358"/>
+        <location line="-335"/>
         <source>The edited server is not usable: %1</source>
         <translation>Der bearbeitete Server ist nicht verwendbar: %1</translation>
     </message>
@@ -597,27 +595,23 @@ Möchten Sie die aktuelle Konfiguration ersetzen?</translation>
         <translation>● Aktiv — Port %1</translation>
     </message>
     <message>
-        <location line="+7"/>
         <source>&lt;font color=&apos;green&apos;&gt;● Running&lt;/font&gt; on port %1</source>
-        <translation>&lt;font color='green'&gt;● Läuft&lt;/font&gt; auf Port %1</translation>
+        <translation type="vanished">&lt;font color=&apos;green&apos;&gt;● Läuft&lt;/font&gt; auf Port %1</translation>
     </message>
     <message>
-        <location line="+2"/>
         <source> | &lt;b&gt;System DNS Active&lt;/b&gt;</source>
-        <translation> | &lt;b&gt;System-DNS aktiv&lt;/b&gt;</translation>
+        <translation type="vanished"> | &lt;b&gt;System-DNS aktiv&lt;/b&gt;</translation>
     </message>
     <message>
-        <location line="+3"/>
         <source> | &lt;b&gt;Leak Protection On&lt;/b&gt;</source>
-        <translation> | &lt;b&gt;Leckschutz aktiviert&lt;/b&gt;</translation>
+        <translation type="vanished"> | &lt;b&gt;Leckschutz aktiviert&lt;/b&gt;</translation>
     </message>
     <message>
-        <location line="+2"/>
         <source> | &lt;font color=&apos;#e67e22&apos;&gt;&lt;b&gt;System DNS Inactive (Run as Administrator)&lt;/b&gt;&lt;/font&gt;</source>
-        <translation> | &lt;font color='#e67e22'&gt;&lt;b&gt;System-DNS inaktiv (als Administrator ausführen)&lt;/b&gt;&lt;/font&gt;</translation>
+        <translation type="vanished"> | &lt;font color=&apos;#e67e22&apos;&gt;&lt;b&gt;System-DNS inaktiv (als Administrator ausführen)&lt;/b&gt;&lt;/font&gt;</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+9"/>
         <source>Forward proxy: loopback port %1</source>
         <translation>Weiterleitungsproxy: Loopback-Port %1</translation>
     </message>
@@ -627,33 +621,31 @@ Möchten Sie die aktuelle Konfiguration ersetzen?</translation>
         <translation>Weiterleitungsproxy: fehlgeschlagen (siehe Systemprotokoll)</translation>
     </message>
     <message>
-        <location line="+5"/>
         <source>Upstream proxy: %1 %2:%3</source>
-        <translation>Upstream-Proxy: %1 %2:%3</translation>
+        <translation type="vanished">Upstream-Proxy: %1 %2:%3</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+5"/>
         <source>9NS - Running (Port %1)</source>
         <translation>9NS – Wird ausgeführt (Port %1)</translation>
     </message>
     <message>
         <location line="+4"/>
-        <location line="+270"/>
+        <location line="+267"/>
         <source>Start Engine</source>
         <translation>Engine starten</translation>
     </message>
     <message>
-        <location line="-252"/>
+        <location line="-249"/>
         <source>○ Protection Stopped</source>
         <translation>○ Schutz gestoppt</translation>
     </message>
     <message>
-        <location line="+7"/>
         <source>&lt;font color=&apos;gray&apos;&gt;○ Protection Stopped&lt;/font&gt;</source>
-        <translation>&lt;font color='gray'&gt;○ Schutz gestoppt&lt;/font&gt;</translation>
+        <translation type="vanished">&lt;font color=&apos;gray&apos;&gt;○ Schutz gestoppt&lt;/font&gt;</translation>
     </message>
     <message>
-        <location line="+62"/>
+        <location line="+66"/>
         <source>The new server is not usable: %1</source>
         <translation>Der neue Server ist nicht verwendbar: %1</translation>
     </message>
@@ -671,18 +663,18 @@ Möchten Sie die aktuelle Konfiguration ersetzen?</translation>
     <message>
         <location line="-57"/>
         <source>pool &apos;%1&apos;</source>
-        <translation>Pool '%1'</translation>
+        <translation>Pool &apos;%1&apos;</translation>
     </message>
     <message>
         <location line="+5"/>
         <location line="+55"/>
         <source>rule &apos;%1&apos;</source>
-        <translation>Regel '%1'</translation>
+        <translation>Regel &apos;%1&apos;</translation>
     </message>
     <message>
         <location line="-52"/>
         <source>Cannot delete upstream &apos;%1&apos; because it is used by %2.</source>
-        <translation>Upstream '%1' kann nicht gelöscht werden, da er von %2 verwendet wird.</translation>
+        <translation>Upstream &apos;%1&apos; kann nicht gelöscht werden, da er von %2 verwendet wird.</translation>
     </message>
     <message>
         <location line="+13"/>
@@ -947,34 +939,30 @@ Möchten Sie die aktuelle Konfiguration ersetzen?</translation>
     </message>
     <message>
         <location line="+2"/>
-        <source>&lt;h3&gt;9NS v1.2.2&lt;/h3&gt;&lt;p&gt;Modern Encrypted System DNS Client &amp; Proxy.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Protocols:&lt;/b&gt; Plain DNS, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, Anonymized Relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Routing:&lt;/b&gt; Flexible wildcard rules, hosts files, custom actions (Process, Block, Bypass, Local IP).&lt;/li&gt;&lt;li&gt;&lt;b&gt;Pools:&lt;/b&gt; Failover, Round Robin, Fastest (Lowest Latency), Random strategies.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Security:&lt;/b&gt; Full DNSSEC AD validation &amp; signature checks, DNS Leak Protection (multi-homed resolution suppression), System DNS dual-stack redirection.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Public Resolvers:&lt;/b&gt; Live repository browser supporting 1,000+ public resolvers and relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Service:&lt;/b&gt; Windows background service support.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Donate (BTC):&lt;/b&gt; &lt;a href=&quot;bitcoin:%1&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;</source>
-        <translation>&lt;h3&gt;9NS v1.2.2&lt;/h3&gt;&lt;p&gt;Moderner verschlüsselter System-DNS-Client &amp; Proxy.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Protokolle:&lt;/b&gt; Plain DNS, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, Anonymized Relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Weiterleitung:&lt;/b&gt; Flexible Platzhalterregeln, Hosts-Dateien, benutzerdefinierte Aktionen (Prozess, Blockieren, Umgehen, lokale IP).&lt;/li&gt;&lt;li&gt;&lt;b&gt;Pools:&lt;/b&gt; Failover-, Round-Robin-, Schnellster (niedrigste Latenz)- &amp; Zufallsstrategien.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Sicherheit:&lt;/b&gt; Vollständige DNSSEC-AD-Validierung und Signaturprüfungen, DNS-Leak-Schutz (Unterdrückung der Auflösung über mehrere Netzwerkkarten), Dual-Stack-Umleitung des System-DNS.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Öffentliche Resolver:&lt;/b&gt; Live-Repository-Browser mit Unterstützung für mehr als 1.000 öffentliche Resolver und Relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Dienst:&lt;/b&gt; Unterstützung für Windows-Hintergrunddienste.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Spenden (BTC):&lt;/b&gt; &lt;a href="bitcoin:%1"&gt;%1&lt;/a&gt;&lt;/p&gt;</translation>
+        <source>&lt;h3&gt;9NS v1.2.3&lt;/h3&gt;&lt;p&gt;Modern Encrypted System DNS Client &amp; Proxy.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Protocols:&lt;/b&gt; Plain DNS, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, Anonymized Relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Routing:&lt;/b&gt; Flexible wildcard rules, hosts files, custom actions (Process, Block, Bypass, Local IP).&lt;/li&gt;&lt;li&gt;&lt;b&gt;Pools:&lt;/b&gt; Failover, Round Robin, Fastest (Lowest Latency), Random strategies.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Security:&lt;/b&gt; Full DNSSEC AD validation &amp; signature checks, DNS Leak Protection (multi-homed resolution suppression), System DNS dual-stack redirection.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Public Resolvers:&lt;/b&gt; Live repository browser supporting 1,000+ public resolvers and relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Service:&lt;/b&gt; Windows background service support.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Donate (BTC):&lt;/b&gt; &lt;a href=&quot;bitcoin:%1&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;</source>
+        <translation>&lt;h3&gt;9NS v1.2.3&lt;/h3&gt;&lt;p&gt;Moderner verschlüsselter System-DNS-Client &amp; Proxy.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Protokolle:&lt;/b&gt; Plain DNS, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, Anonymized Relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Weiterleitung:&lt;/b&gt; Flexible Platzhalterregeln, Hosts-Dateien, benutzerdefinierte Aktionen (Prozess, Blockieren, Umgehen, lokale IP).&lt;/li&gt;&lt;li&gt;&lt;b&gt;Pools:&lt;/b&gt; Failover-, Round-Robin-, Schnellster (niedrigste Latenz)- &amp; Zufallsstrategien.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Sicherheit:&lt;/b&gt; Vollständige DNSSEC-AD-Validierung und Signaturprüfungen, DNS-Leak-Schutz (Unterdrückung der Auflösung über mehrere Netzwerkkarten), Dual-Stack-Umleitung des System-DNS.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Öffentliche Resolver:&lt;/b&gt; Live-Repository-Browser mit Unterstützung für mehr als 1.000 öffentliche Resolver und Relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Dienst:&lt;/b&gt; Unterstützung für Windows-Hintergrunddienste.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Spenden (BTC):&lt;/b&gt; &lt;a href=&quot;bitcoin:%1&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
 </context>
 <context>
     <name>OverviewPage</name>
     <message>
-        <location filename="../src/ui/pages/OverviewPage.cpp" line="+41"/>
         <source>Protection</source>
-        <translation>Schutz</translation>
+        <translation type="vanished">Schutz</translation>
     </message>
     <message>
-        <location line="+8"/>
         <source>Start / Stop</source>
-        <translation>Starten / Stoppen</translation>
+        <translation type="vanished">Starten / Stoppen</translation>
     </message>
     <message>
-        <location line="+2"/>
         <source>Save Changes</source>
-        <translation>Änderungen speichern</translation>
+        <translation type="vanished">Änderungen speichern</translation>
     </message>
     <message>
-        <location line="+2"/>
         <source>Flush Cache</source>
-        <translation>Cache leeren</translation>
+        <translation type="vanished">Cache leeren</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location filename="../src/ui/pages/OverviewPage.cpp" line="+39"/>
         <source>Current Metrics</source>
         <translation>Aktuelle Metriken</translation>
     </message>
@@ -1029,8 +1017,9 @@ Möchten Sie die aktuelle Konfiguration ersetzen?</translation>
         <translation>Tabelle der Upstream-Latenz</translation>
     </message>
     <message>
-        <location line="+28"/>
+        <location line="+24"/>
         <location line="+9"/>
+        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="+130"/>
         <source>Not tested</source>
         <translation>Nicht getestet</translation>
     </message>
@@ -1073,27 +1062,31 @@ Möchten Sie die aktuelle Konfiguration ersetzen?</translation>
         <translation>DNS-Serverpool bearbeiten</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="+16"/>
+        <location filename="../src/ui/PoolDialog.cpp" line="+13"/>
         <source>Failover (Priority order)</source>
         <translation>Failover (Prioritätsreihenfolge)</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
+        <location filename="../src/ui/PoolDialog.cpp" line="+1"/>
         <source>Round Robin (Balanced load)</source>
         <translation>Round Robin (ausgewogene Lastverteilung)</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
+        <location filename="../src/ui/PoolDialog.cpp" line="+1"/>
         <source>Fastest (Lowest latency)</source>
         <translation>Schnellster (geringste Latenz)</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
+        <location filename="../src/ui/PoolDialog.cpp" line="+1"/>
         <source>Random</source>
         <translation>Zufällig</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location filename="../src/ui/PoolDialog.cpp" line="+7"/>
         <source>Pool Name:</source>
         <translation>Poolname:</translation>
     </message>
@@ -1108,7 +1101,7 @@ Möchten Sie die aktuelle Konfiguration ersetzen?</translation>
         <translation>Mitgliedsserver in diesem Pool auswählen (oben = höchste Priorität):</translation>
     </message>
     <message>
-        <location line="+21"/>
+        <location line="+22"/>
         <source> (missing)</source>
         <translation> (fehlt)</translation>
     </message>
@@ -1118,7 +1111,7 @@ Möchten Sie die aktuelle Konfiguration ersetzen?</translation>
         <translation>Nach oben verschieben</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Raise the selected member&apos;s priority</source>
         <translation>Priorität des ausgewählten Mitglieds erhöhen</translation>
     </message>
@@ -1133,7 +1126,7 @@ Möchten Sie die aktuelle Konfiguration ersetzen?</translation>
         <translation>Nach unten verschieben</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Lower the selected member&apos;s priority</source>
         <translation>Priorität des ausgewählten Mitglieds verringern</translation>
     </message>
@@ -1143,7 +1136,7 @@ Möchten Sie die aktuelle Konfiguration ersetzen?</translation>
         <translation>Ausgewähltes Poolmitglied nach unten verschieben</translation>
     </message>
     <message>
-        <location line="+36"/>
+        <location line="+48"/>
         <source>Invalid Name</source>
         <translation>Ungültiger Name</translation>
     </message>
@@ -1166,7 +1159,7 @@ Möchten Sie die aktuelle Konfiguration ersetzen?</translation>
 <context>
     <name>PublicResolversDialog</name>
     <message>
-        <location filename="../src/ui/PublicResolversDialog.cpp" line="+79"/>
+        <location filename="../src/ui/PublicResolversDialog.cpp" line="+119"/>
         <source>Create DNS Server Pool</source>
         <translation>DNS-Serverpool erstellen</translation>
     </message>
@@ -1177,13 +1170,17 @@ Möchten Sie die aktuelle Konfiguration ersetzen?</translation>
     </message>
     <message>
         <location line="+26"/>
+        <location line="+203"/>
+        <location line="+6"/>
+        <location line="+42"/>
+        <location line="+8"/>
         <source>Public Resolvers &amp; Relays Browser</source>
         <translation>Browser für öffentliche Resolver &amp; Relays</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="-243"/>
         <source>&lt;b&gt;Public DNS Resolvers &amp; Anonymized Relays&lt;/b&gt;&lt;br&gt;&lt;span style=&apos;color: #555;&apos;&gt;Loaded directly from official repositories: &lt;code&gt;public-resolvers.md&lt;/code&gt; &amp;amp; &lt;code&gt;relays.md&lt;/code&gt;. Select items to benchmark latency, import to your server list, or create multi-server pools.&lt;/span&gt;</source>
-        <translation>&lt;b&gt;Öffentliche DNS-Resolver &amp; anonymisierte Relays&lt;/b&gt;&lt;br&gt;&lt;span style='color: #555;'&gt;Direkt aus offiziellen Repositories geladen: &lt;code&gt;public-resolvers.md&lt;/code&gt; &amp;amp; &lt;code&gt;relays.md&lt;/code&gt;. Wählen Sie Elemente aus, um die Latenz zu messen, sie in Ihre Serverliste zu importieren oder Pools mit mehreren Servern zu erstellen.&lt;/span&gt;</translation>
+        <translation>&lt;b&gt;Öffentliche DNS-Resolver &amp; anonymisierte Relays&lt;/b&gt;&lt;br&gt;&lt;span style=&apos;color: #555;&apos;&gt;Direkt aus offiziellen Repositories geladen: &lt;code&gt;public-resolvers.md&lt;/code&gt; &amp;amp; &lt;code&gt;relays.md&lt;/code&gt;. Wählen Sie Elemente aus, um die Latenz zu messen, sie in Ihre Serverliste zu importieren oder Pools mit mehreren Servern zu erstellen.&lt;/span&gt;</translation>
     </message>
     <message>
         <location line="+13"/>
@@ -1207,29 +1204,29 @@ Möchten Sie die aktuelle Konfiguration ersetzen?</translation>
     </message>
     <message>
         <location line="+10"/>
-        <location line="+23"/>
+        <location line="+28"/>
         <source>DNSSEC</source>
         <translation>DNSSEC</translation>
     </message>
     <message>
-        <location line="-19"/>
-        <location line="+19"/>
+        <location line="-24"/>
+        <location line="+24"/>
         <source>No Logs</source>
         <translation>Keine Protokolle</translation>
     </message>
     <message>
-        <location line="-15"/>
-        <location line="+15"/>
+        <location line="-20"/>
+        <location line="+20"/>
         <source>No Filter</source>
         <translation>Kein Filter</translation>
     </message>
     <message>
-        <location line="-11"/>
+        <location line="-16"/>
         <source>Refresh from Web</source>
         <translation>Aus dem Web aktualisieren</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+16"/>
         <source>Name</source>
         <translation>Name</translation>
     </message>
@@ -1249,7 +1246,7 @@ Möchten Sie die aktuelle Konfiguration ersetzen?</translation>
         <translation>Beschreibung</translation>
     </message>
     <message>
-        <location line="+29"/>
+        <location line="+40"/>
         <source>Test Latency (Ping)</source>
         <translation>Latenz testen (Ping)</translation>
     </message>
@@ -1306,29 +1303,30 @@ Möchten Sie die aktuelle Konfiguration ersetzen?</translation>
         <translation>Fehler beim Laden öffentlicher Resolver</translation>
     </message>
     <message>
-        <location line="+82"/>
+        <location line="+167"/>
         <location line="+1"/>
         <location line="+1"/>
         <source>Yes</source>
         <translation>Ja</translation>
     </message>
     <message>
-        <location line="+12"/>
+        <location line="+24"/>
         <source>Showing %1 of %2 items (Total: %3 public resolvers, %4 relays)</source>
         <translation>%1 von %2 Einträgen werden angezeigt (Gesamt: %3 öffentliche Resolver, %4 Relays)</translation>
     </message>
     <message>
-        <location line="+93"/>
+        <location line="+100"/>
         <source>Not a resolver</source>
         <translation>Kein Resolver</translation>
     </message>
     <message>
-        <location line="+39"/>
+        <location line="+38"/>
+        <location line="+3"/>
         <source>Timeout</source>
         <translation>Zeitüberschreitung</translation>
     </message>
     <message>
-        <location line="+22"/>
+        <location line="+21"/>
         <source>Cannot Add Servers</source>
         <translation>Server können nicht hinzugefügt werden</translation>
     </message>
@@ -1365,37 +1363,46 @@ Möchten Sie die aktuelle Konfiguration ersetzen?</translation>
     <message>
         <location line="+0"/>
         <source>Pool &apos;%1&apos; created with %2 servers and &apos;fastest&apos; strategy.</source>
-        <translation>Pool '%1' mit %2 Servern und der Strategie 'fastest' erstellt.</translation>
+        <translation>Pool &apos;%1&apos; mit %2 Servern und der Strategie &apos;fastest&apos; erstellt.</translation>
     </message>
     <message>
+        <location line="-495"/>
         <source>Import from File…</source>
         <translation>Aus Datei importieren…</translation>
     </message>
     <message>
+        <location line="+139"/>
         <source>Resolver lists (*.md *.markdown *.csv *.txt);;All files (*)</source>
         <translation>Resolverlisten (*.md *.markdown *.csv *.txt);;Alle Dateien (*)</translation>
     </message>
     <message>
+        <location line="+15"/>
         <source>The selected file exceeds the 8 MiB size limit.</source>
         <translation>Die ausgewählte Datei überschreitet die Größenbegrenzung von 8 MiB.</translation>
     </message>
     <message>
+        <location line="+2"/>
         <source>The selected file is empty.</source>
         <translation>Die ausgewählte Datei ist leer.</translation>
     </message>
     <message>
+        <location line="+2"/>
+        <location line="+6"/>
         <source>The selected file could not be read.</source>
         <translation>Die ausgewählte Datei konnte nicht gelesen werden.</translation>
     </message>
     <message>
+        <location line="+2"/>
         <source>The CSV file contains an unterminated quoted field.</source>
         <translation>Die CSV-Datei enthält ein nicht abgeschlossenes Feld in Anführungszeichen.</translation>
     </message>
     <message>
+        <location line="+2"/>
         <source>No resolver or relay entries were found in the selected file.</source>
         <translation>In der ausgewählten Datei wurden keine Resolver- oder Relay-Einträge gefunden.</translation>
     </message>
     <message>
+        <location line="+2"/>
         <source>Choose a Markdown (.md or .markdown), CSV (.csv), or TXT (.txt) file.</source>
         <translation>Wählen Sie eine Markdown-Datei (.md oder .markdown), CSV-Datei (.csv) oder TXT-Datei (.txt).</translation>
     </message>
@@ -1403,7 +1410,8 @@ Möchten Sie die aktuelle Konfiguration ersetzen?</translation>
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../src/ui/Donate.cpp" line="+19"/>
+        <location filename="../src/ui/Donate.cpp" line="+42"/>
+        <location line="+28"/>
         <source>Donate to 9NS</source>
         <translation>An 9NS spenden</translation>
     </message>
@@ -1433,7 +1441,7 @@ Möchten Sie die aktuelle Konfiguration ersetzen?</translation>
         <translation>Schließen</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="-1358"/>
+        <location filename="../src/ui/MainWindow.cpp" line="-1335"/>
         <source>cannot open the Run registry key (error %1)</source>
         <translation>Der Registrierungsschlüssel „Run“ kann nicht geöffnet werden (Fehler %1)</translation>
     </message>
@@ -1443,7 +1451,7 @@ Möchten Sie die aktuelle Konfiguration ersetzen?</translation>
         <translation>Der Registrierungsschlüssel „Run“ kann nicht aktualisiert werden (Fehler %1)</translation>
     </message>
     <message>
-        <location filename="../src/ui/QueryDetailsDialog.cpp" line="+31"/>
+        <location filename="../src/ui/QueryDetailsDialog.cpp" line="+32"/>
         <source>Field / Section</source>
         <translation>Feld / Abschnitt</translation>
     </message>
@@ -1595,7 +1603,7 @@ Möchten Sie die aktuelle Konfiguration ersetzen?</translation>
         <translation>Details</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+14"/>
         <source>Find/filter hex, ASCII, or offset…</source>
         <translation>Hexadezimal, ASCII oder Offset suchen/filtern…</translation>
     </message>
@@ -1605,23 +1613,27 @@ Möchten Sie die aktuelle Konfiguration ersetzen?</translation>
         <translation>Passende Zeilen werden nach einer kurzen Eingabepause gefiltert; beim Löschen wird sofort der vollständige Dump wiederhergestellt. Der erste Treffer in jeder sichtbaren Zeile wird hervorgehoben.</translation>
     </message>
     <message>
-        <location line="+44"/>
+        <location line="+49"/>
         <source>(empty packet)</source>
         <translation>(leeres Paket)</translation>
     </message>
     <message>
+        <location filename="../src/ui/Donate.cpp" line="-61"/>
         <source>Enjoying 9NS?</source>
         <translation>Gefällt Ihnen 9NS?</translation>
     </message>
     <message>
+        <location line="+6"/>
         <source>9NS is free and open-source software. If it is useful to you, please consider supporting its maintenance with a donation.</source>
         <translation>9NS ist kostenlose Open-Source-Software. Wenn sie für Sie nützlich ist, unterstützen Sie bitte mit einer Spende die Wartung.</translation>
     </message>
     <message>
+        <location line="+2"/>
         <source>View donation details</source>
         <translation>Spendendetails anzeigen</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Maybe later</source>
         <translation>Vielleicht später</translation>
     </message>
@@ -1629,7 +1641,7 @@ Möchten Sie die aktuelle Konfiguration ersetzen?</translation>
 <context>
     <name>QueryDetailsDialog</name>
     <message>
-        <location line="-143"/>
+        <location filename="../src/ui/QueryDetailsDialog.cpp" line="-149"/>
         <source>DNS Query Inspector - </source>
         <translation>DNS-Abfrageinspektor - </translation>
     </message>
@@ -1835,7 +1847,7 @@ Möchten Sie die aktuelle Konfiguration ersetzen?</translation>
         <translation>Fehler</translation>
     </message>
     <message>
-        <location line="+87"/>
+        <location line="+90"/>
         <source>Time</source>
         <translation>Zeit</translation>
     </message>
@@ -1997,14 +2009,14 @@ Möchten Sie die aktuelle Konfiguration ersetzen?</translation>
         <translation>Routing-Regel bearbeiten</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+16"/>
         <source>Enter domain names or wildcard masks, one per line or separated by semicolon.
 Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>Geben Sie Domänennamen oder Wildcard-Muster ein, jeweils eines pro Zeile oder durch Semikolons getrennt.
 Beispiele: *.example.com, *.corp.lan, tracker.*, *</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+18"/>
         <source>Optional path to /etc/hosts format blocklist</source>
         <translation>Optionaler Pfad zu einer Blockliste im /etc/hosts-Format</translation>
     </message>
@@ -2014,27 +2026,31 @@ Beispiele: *.example.com, *.corp.lan, tracker.*, *</translation>
         <translation>Durchsuchen...</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location filename="../src/ui/pages/RulesPage.cpp" line="+17"/>
+        <location filename="../src/ui/RuleDialog.cpp" line="+7"/>
         <source>Process (Forward to Server/Pool)</source>
         <translation>Verarbeiten (an Server/Pool weiterleiten)</translation>
     </message>
     <message>
         <location line="+1"/>
+        <location filename="../src/ui/RuleDialog.cpp" line="+1"/>
         <source>Block Query</source>
         <translation>Abfrage blockieren</translation>
     </message>
     <message>
         <location line="+1"/>
+        <location filename="../src/ui/RuleDialog.cpp" line="+1"/>
         <source>Bypass Proxy (Direct to System DNS)</source>
         <translation>Proxy umgehen (direkt zum System-DNS)</translation>
     </message>
     <message>
         <location line="+1"/>
+        <location filename="../src/ui/RuleDialog.cpp" line="+1"/>
         <source>Local Static IP</source>
         <translation>Lokale statische IP</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location filename="../src/ui/RuleDialog.cpp" line="+9"/>
         <source>[Pool] %1</source>
         <translation>[Pool] %1</translation>
     </message>
@@ -2044,27 +2060,31 @@ Beispiele: *.example.com, *.corp.lan, tracker.*, *</translation>
         <translation>[Server] %1</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location filename="../src/ui/pages/RulesPage.cpp" line="+5"/>
+        <location filename="../src/ui/RuleDialog.cpp" line="+8"/>
         <source>NXDOMAIN (Domain not found)</source>
         <translation>NXDOMAIN (Domäne nicht gefunden)</translation>
     </message>
     <message>
         <location line="+1"/>
+        <location filename="../src/ui/RuleDialog.cpp" line="+1"/>
         <source>Null IP (0.0.0.0 / ::)</source>
         <translation>Null-IP (0.0.0.0 / ::)</translation>
     </message>
     <message>
         <location line="+1"/>
+        <location filename="../src/ui/RuleDialog.cpp" line="+1"/>
         <source>REFUSED (Refused error)</source>
         <translation>REFUSED (Fehler: abgelehnt)</translation>
     </message>
     <message>
         <location line="+1"/>
+        <location filename="../src/ui/RuleDialog.cpp" line="+1"/>
         <source>DROP (Silent drop, no response)</source>
         <translation>DROP (stilles Verwerfen, keine Antwort)</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location filename="../src/ui/RuleDialog.cpp" line="+9"/>
         <source>e.g. 192.168.1.100 or ::1</source>
         <translation>z. B. 192.168.1.100 oder ::1</translation>
     </message>
@@ -2084,7 +2104,7 @@ Beispiele: *.example.com, *.corp.lan, tracker.*, *</translation>
         <translation>%1 (nicht verfügbar, aktuell)</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+19"/>
         <source>%1 (current)</source>
         <translation>%1 (aktuell)</translation>
     </message>
@@ -2177,7 +2197,7 @@ Beispiele: *.example.com, *.corp.lan, tracker.*, *</translation>
 <context>
     <name>RulesPage</name>
     <message>
-        <location filename="../src/ui/pages/RulesPage.cpp" line="+18"/>
+        <location filename="../src/ui/pages/RulesPage.cpp" line="+12"/>
         <source>Rules are evaluated top to bottom; the first match wins. Use Move Up / Move Down (or Alt+Up / Alt+Down) to change the order.</source>
         <translation>Regeln werden von oben nach unten ausgewertet; der erste Treffer zählt. Verwenden Sie „Nach oben“ / „Nach unten“ (oder Alt+Nach oben / Alt+Nach unten), um die Reihenfolge zu ändern.</translation>
     </message>
@@ -2250,17 +2270,17 @@ Beispiele: *.example.com, *.corp.lan, tracker.*, *</translation>
         <translation>DNS-Server bearbeiten</translation>
     </message>
     <message>
-        <location line="+31"/>
+        <location line="+37"/>
         <source>Default</source>
         <translation>Standard</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+11"/>
         <source>Comma-separated IP addresses</source>
         <translation>Kommagetrennte IP-Adressen</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+11"/>
         <source>https://relay-host/path (optional ODoH relay)</source>
         <translation>https://relay-host/path (optionaler ODoH-Relay)</translation>
     </message>
@@ -2348,7 +2368,7 @@ Beispiele: *.example.com, *.corp.lan, tracker.*, *</translation>
 <context>
     <name>ServersPoolsPage</name>
     <message>
-        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="+21"/>
+        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="-130"/>
         <source>Default &amp;target:</source>
         <translation>Standard&amp;ziel:</translation>
     </message>
@@ -2802,7 +2822,7 @@ Beispiele: *.example.com, *.corp.lan, tracker.*, *</translation>
 <context>
     <name>SystemLogPage</name>
     <message>
-        <location filename="../src/ui/pages/SystemLogPage.cpp" line="+18"/>
+        <location filename="../src/ui/pages/SystemLogPage.cpp" line="+19"/>
         <source>System diagnostics log</source>
         <translation>Systemdiagnoseprotokoll</translation>
     </message>
@@ -2855,7 +2875,7 @@ Beispiele: *.example.com, *.corp.lan, tracker.*, *</translation>
         <translation>Einen DNS-Server manuell konfigurieren</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+9"/>
         <source>e.g. https://1.1.1.1/dns-query or 8.8.8.8</source>
         <translation>z. B. https://1.1.1.1/dns-query oder 8.8.8.8</translation>
     </message>

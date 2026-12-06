@@ -47,7 +47,7 @@ constexpr UINT kStatusMessage = WM_APP + 1;
 constexpr UINT kCompleteMessage = WM_APP + 2;
 // Single source of the version this installer reports. Keep in step with
 // packaging/9ns.wxs, packaging/9ns-setup.iss and the scripts that name the output.
-constexpr wchar_t kAppVersion[] = L"1.2.2";
+constexpr wchar_t kAppVersion[] = L"1.2.3";
 constexpr wchar_t kUninstallKey[] = L"Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\9NS";
 enum class Page { Welcome, License, Mode, Destination, Components, Review, Remove, Progress, Finish };
 constexpr int kPageCount = 9;

@@ -39,7 +39,7 @@
     <message>
         <location line="+24"/>
         <source>Cannot inspect configuration &apos;%1&apos;: %2</source>
-        <translation>تعذّر فحص الإعدادات '%1': %2</translation>
+        <translation>تعذّر فحص الإعدادات &apos;%1&apos;: %2</translation>
     </message>
     <message>
         <location line="+40"/>
@@ -49,7 +49,7 @@
     <message>
         <location line="+8"/>
         <source>Cannot inspect existing configuration &apos;%1&apos; (%2); the import was aborted.</source>
-        <translation>تعذّر فحص الإعدادات الحالية '%1' (%2)؛ أُلغِي الاستيراد.</translation>
+        <translation>تعذّر فحص الإعدادات الحالية &apos;%1&apos; (%2)؛ أُلغِي الاستيراد.</translation>
     </message>
     <message>
         <location line="+10"/>
@@ -170,12 +170,12 @@
     </message>
     <message>
         <location line="+3"/>
-        <location line="+1028"/>
+        <location line="+1005"/>
         <source>Saved</source>
         <translation>تم الحفظ</translation>
     </message>
     <message>
-        <location line="-1017"/>
+        <location line="-994"/>
         <source>&amp;File</source>
         <translation>&amp;ملف</translation>
     </message>
@@ -346,19 +346,18 @@
         <translation>التنقل الرئيسي</translation>
     </message>
     <message>
-        <location line="+27"/>
+        <location line="+30"/>
         <location line="+81"/>
         <source>Overview</source>
         <translation>نظرة عامة</translation>
     </message>
     <message>
         <location line="-80"/>
-        <location line="+81"/>
         <source>Query Log</source>
         <translation>سجل الاستعلامات</translation>
     </message>
     <message>
-        <location line="-80"/>
+        <location line="+1"/>
         <source>Servers &amp; Pools</source>
         <translation>الخوادم &amp; مجموعات الخوادم</translation>
     </message>
@@ -376,12 +375,11 @@
     </message>
     <message>
         <location line="-80"/>
-        <location line="+81"/>
         <source>System Log</source>
         <translation>سجل النظام</translation>
     </message>
     <message>
-        <location line="-25"/>
+        <location line="+56"/>
         <location line="+2"/>
         <source>%1 ms</source>
         <translation>%1 ms</translation>
@@ -402,13 +400,13 @@
         <translation>البحث في سجل الاستعلامات</translation>
     </message>
     <message>
-        <location line="+72"/>
-        <location line="+418"/>
+        <location line="+69"/>
+        <location line="+395"/>
         <source>9NS - Stopped</source>
         <translation>9NS - متوقف</translation>
     </message>
     <message>
-        <location line="-415"/>
+        <location line="-392"/>
         <source>Open Window</source>
         <translation>فتح النافذة</translation>
     </message>
@@ -450,12 +448,12 @@ You have unsaved configuration changes. Save them before continuing?</source>
     </message>
     <message>
         <location line="+8"/>
-        <location line="+591"/>
+        <location line="+568"/>
         <source>Could not save the configuration: %1</source>
         <translation>تعذّر حفظ الإعدادات: %1</translation>
     </message>
     <message>
-        <location line="-579"/>
+        <location line="-556"/>
         <source>Replace Configuration</source>
         <translation>استبدال الإعدادات</translation>
     </message>
@@ -470,26 +468,26 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+6"/>
-        <location line="+376"/>
+        <location line="+353"/>
         <source>Every upstream needs a name.</source>
         <translation>يجب تسمية كل خادم upstream.</translation>
     </message>
     <message>
-        <location line="-368"/>
+        <location line="-345"/>
         <location line="+45"/>
-        <location line="+328"/>
+        <location line="+305"/>
         <source>An upstream named &apos;%1&apos; already exists.</source>
-        <translation>يوجد خادم upstream بالاسم '%1' بالفعل.</translation>
+        <translation>يوجد خادم upstream بالاسم &apos;%1&apos; بالفعل.</translation>
     </message>
     <message>
-        <location line="-367"/>
+        <location line="-344"/>
         <location line="+33"/>
-        <location line="+340"/>
+        <location line="+317"/>
         <source>A pool named &apos;%1&apos; already exists.</source>
-        <translation>توجد مجموعة بالاسم '%1' بالفعل.</translation>
+        <translation>توجد مجموعة بالاسم &apos;%1&apos; بالفعل.</translation>
     </message>
     <message>
-        <location line="-358"/>
+        <location line="-335"/>
         <source>The edited server is not usable: %1</source>
         <translation>الخادم الذي تم تحريره غير صالح للاستخدام: %1</translation>
     </message>
@@ -597,27 +595,23 @@ Replace the current configuration?</source>
         <translation>● نشط — المنفذ %1</translation>
     </message>
     <message>
-        <location line="+7"/>
         <source>&lt;font color=&apos;green&apos;&gt;● Running&lt;/font&gt; on port %1</source>
-        <translation>&lt;font color='green'&gt;● قيد التشغيل&lt;/font&gt; على المنفذ %1</translation>
+        <translation type="vanished">&lt;font color=&apos;green&apos;&gt;● قيد التشغيل&lt;/font&gt; على المنفذ %1</translation>
     </message>
     <message>
-        <location line="+2"/>
         <source> | &lt;b&gt;System DNS Active&lt;/b&gt;</source>
-        <translation> | &lt;b&gt;DNS النظام نشط&lt;/b&gt;</translation>
+        <translation type="vanished"> | &lt;b&gt;DNS النظام نشط&lt;/b&gt;</translation>
     </message>
     <message>
-        <location line="+3"/>
         <source> | &lt;b&gt;Leak Protection On&lt;/b&gt;</source>
-        <translation> | &lt;b&gt;الحماية من التسرب مفعّلة&lt;/b&gt;</translation>
+        <translation type="vanished"> | &lt;b&gt;الحماية من التسرب مفعّلة&lt;/b&gt;</translation>
     </message>
     <message>
-        <location line="+2"/>
         <source> | &lt;font color=&apos;#e67e22&apos;&gt;&lt;b&gt;System DNS Inactive (Run as Administrator)&lt;/b&gt;&lt;/font&gt;</source>
-        <translation> | &lt;font color='#e67e22'&gt;&lt;b&gt;DNS النظام غير نشط (شغّل كمسؤول)&lt;/b&gt;&lt;/font&gt;</translation>
+        <translation type="vanished"> | &lt;font color=&apos;#e67e22&apos;&gt;&lt;b&gt;DNS النظام غير نشط (شغّل كمسؤول)&lt;/b&gt;&lt;/font&gt;</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+9"/>
         <source>Forward proxy: loopback port %1</source>
         <translation>الوكيل الأمامي: loopback على المنفذ %1</translation>
     </message>
@@ -627,33 +621,31 @@ Replace the current configuration?</source>
         <translation>الوكيل الأمامي: فشل (راجع سجل النظام)</translation>
     </message>
     <message>
-        <location line="+5"/>
         <source>Upstream proxy: %1 %2:%3</source>
-        <translation>الوكيل العلوي: %1 %2:%3</translation>
+        <translation type="vanished">الوكيل العلوي: %1 %2:%3</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+5"/>
         <source>9NS - Running (Port %1)</source>
         <translation>9NS - قيد التشغيل (المنفذ %1)</translation>
     </message>
     <message>
         <location line="+4"/>
-        <location line="+270"/>
+        <location line="+267"/>
         <source>Start Engine</source>
         <translation>بدء المحرك</translation>
     </message>
     <message>
-        <location line="-252"/>
+        <location line="-249"/>
         <source>○ Protection Stopped</source>
         <translation>○ الحماية متوقفة</translation>
     </message>
     <message>
-        <location line="+7"/>
         <source>&lt;font color=&apos;gray&apos;&gt;○ Protection Stopped&lt;/font&gt;</source>
-        <translation>&lt;font color='gray'&gt;○ الحماية متوقفة&lt;/font&gt;</translation>
+        <translation type="vanished">&lt;font color=&apos;gray&apos;&gt;○ الحماية متوقفة&lt;/font&gt;</translation>
     </message>
     <message>
-        <location line="+62"/>
+        <location line="+66"/>
         <source>The new server is not usable: %1</source>
         <translation>الخادم الجديد غير صالح للاستخدام: %1</translation>
     </message>
@@ -671,18 +663,18 @@ Replace the current configuration?</source>
     <message>
         <location line="-57"/>
         <source>pool &apos;%1&apos;</source>
-        <translation>المجموعة '%1'</translation>
+        <translation>المجموعة &apos;%1&apos;</translation>
     </message>
     <message>
         <location line="+5"/>
         <location line="+55"/>
         <source>rule &apos;%1&apos;</source>
-        <translation>القاعدة '%1'</translation>
+        <translation>القاعدة &apos;%1&apos;</translation>
     </message>
     <message>
         <location line="-52"/>
         <source>Cannot delete upstream &apos;%1&apos; because it is used by %2.</source>
-        <translation>تعذّر حذف خادم المنبع '%1' لأنه مستخدم من قِبل %2.</translation>
+        <translation>تعذّر حذف خادم المنبع &apos;%1&apos; لأنه مستخدم من قِبل %2.</translation>
     </message>
     <message>
         <location line="+13"/>
@@ -692,7 +684,7 @@ Replace the current configuration?</source>
     <message>
         <location line="+42"/>
         <source>Cannot delete pool &apos;%1&apos; because it is used by %2.</source>
-        <translation>تعذّر حذف المجموعة '%1' لأنها مستخدمة من قِبل %2.</translation>
+        <translation>تعذّر حذف المجموعة &apos;%1&apos; لأنها مستخدمة من قِبل %2.</translation>
     </message>
     <message>
         <location line="+52"/>
@@ -879,12 +871,12 @@ Replace the current configuration?</source>
     <message>
         <location line="-12"/>
         <source>Rule created to block &apos;%1&apos; (mode: NXDOMAIN). It is part of your unsaved changes; use Save to persist it.</source>
-        <translation>أُنشئت قاعدة لحظر '%1' (الوضع: NXDOMAIN). وهي جزء من تغييراتك غير المحفوظة؛ استخدم «حفظ» لتثبيتها.</translation>
+        <translation>أُنشئت قاعدة لحظر &apos;%1&apos; (الوضع: NXDOMAIN). وهي جزء من تغييراتك غير المحفوظة؛ استخدم «حفظ» لتثبيتها.</translation>
     </message>
     <message>
         <location line="+13"/>
         <source>Rule created to bypass &apos;%1&apos; through system default adapter. It is part of your unsaved changes; use Save to persist it.</source>
-        <translation>أُنشئت قاعدة لتجاوز '%1' عبر محول النظام الافتراضي. وهي جزء من تغييراتك غير المحفوظة؛ استخدم «حفظ» لتثبيتها.</translation>
+        <translation>أُنشئت قاعدة لتجاوز &apos;%1&apos; عبر محول النظام الافتراضي. وهي جزء من تغييراتك غير المحفوظة؛ استخدم «حفظ» لتثبيتها.</translation>
     </message>
     <message>
         <location line="+20"/>
@@ -947,34 +939,30 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+2"/>
-        <source>&lt;h3&gt;9NS v1.2.2&lt;/h3&gt;&lt;p&gt;Modern Encrypted System DNS Client &amp; Proxy.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Protocols:&lt;/b&gt; Plain DNS, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, Anonymized Relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Routing:&lt;/b&gt; Flexible wildcard rules, hosts files, custom actions (Process, Block, Bypass, Local IP).&lt;/li&gt;&lt;li&gt;&lt;b&gt;Pools:&lt;/b&gt; Failover, Round Robin, Fastest (Lowest Latency), Random strategies.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Security:&lt;/b&gt; Full DNSSEC AD validation &amp; signature checks, DNS Leak Protection (multi-homed resolution suppression), System DNS dual-stack redirection.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Public Resolvers:&lt;/b&gt; Live repository browser supporting 1,000+ public resolvers and relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Service:&lt;/b&gt; Windows background service support.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Donate (BTC):&lt;/b&gt; &lt;a href=&quot;bitcoin:%1&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;</source>
-        <translation>&lt;h3&gt;9NS v1.2.2&lt;/h3&gt;&lt;p&gt;عميل DNS مشفّر حديث للنظام  &amp; وكيل.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;البروتوكولات:&lt;/b&gt; Plain DNS، DNS over HTTPS (DoH / HTTP/2)، DNS over TLS (DoT)، DNS over QUIC (DoQ)، Oblivious DoH (ODoH)، DNSCrypt v2، Anonymized Relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;التوجيه:&lt;/b&gt; قواعد مرنة تدعم أحرف البدل، وملفات hosts، وإجراءات مخصصة (Process، Block، Bypass، Local IP).&lt;/li&gt;&lt;li&gt;&lt;b&gt;المجموعات:&lt;/b&gt; استراتيجيات التحويل عند التعطل، والتناوب، والأسرع (أقل زمن استجابة)، والعشوائية.&lt;/li&gt;&lt;li&gt;&lt;b&gt;الأمان:&lt;/b&gt; التحقق الكامل من DNSSEC AD &amp; فحص التوقيعات، والحماية من تسرب DNS (منع الحل عبر واجهات متعددة)، وإعادة توجيه DNS النظام مزدوج المكدس.&lt;/li&gt;&lt;li&gt;&lt;b&gt;محللات DNS العامة:&lt;/b&gt; متصفح مستودع مباشر يدعم أكثر من 1,000 محلل DNS عام ومرحّل.&lt;/li&gt;&lt;li&gt;&lt;b&gt;الخدمة:&lt;/b&gt; دعم خدمة Windows في الخلفية.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;تبرع (BTC):&lt;/b&gt; &lt;a href="bitcoin:%1"&gt;%1&lt;/a&gt;&lt;/p&gt;</translation>
+        <source>&lt;h3&gt;9NS v1.2.3&lt;/h3&gt;&lt;p&gt;Modern Encrypted System DNS Client &amp; Proxy.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Protocols:&lt;/b&gt; Plain DNS, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, Anonymized Relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Routing:&lt;/b&gt; Flexible wildcard rules, hosts files, custom actions (Process, Block, Bypass, Local IP).&lt;/li&gt;&lt;li&gt;&lt;b&gt;Pools:&lt;/b&gt; Failover, Round Robin, Fastest (Lowest Latency), Random strategies.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Security:&lt;/b&gt; Full DNSSEC AD validation &amp; signature checks, DNS Leak Protection (multi-homed resolution suppression), System DNS dual-stack redirection.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Public Resolvers:&lt;/b&gt; Live repository browser supporting 1,000+ public resolvers and relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Service:&lt;/b&gt; Windows background service support.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Donate (BTC):&lt;/b&gt; &lt;a href=&quot;bitcoin:%1&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;</source>
+        <translation>&lt;h3&gt;9NS v1.2.3&lt;/h3&gt;&lt;p&gt;عميل DNS مشفّر حديث للنظام  &amp; وكيل.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;البروتوكولات:&lt;/b&gt; Plain DNS، DNS over HTTPS (DoH / HTTP/2)، DNS over TLS (DoT)، DNS over QUIC (DoQ)، Oblivious DoH (ODoH)، DNSCrypt v2، Anonymized Relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;التوجيه:&lt;/b&gt; قواعد مرنة تدعم أحرف البدل، وملفات hosts، وإجراءات مخصصة (Process، Block، Bypass، Local IP).&lt;/li&gt;&lt;li&gt;&lt;b&gt;المجموعات:&lt;/b&gt; استراتيجيات التحويل عند التعطل، والتناوب، والأسرع (أقل زمن استجابة)، والعشوائية.&lt;/li&gt;&lt;li&gt;&lt;b&gt;الأمان:&lt;/b&gt; التحقق الكامل من DNSSEC AD &amp; فحص التوقيعات، والحماية من تسرب DNS (منع الحل عبر واجهات متعددة)، وإعادة توجيه DNS النظام مزدوج المكدس.&lt;/li&gt;&lt;li&gt;&lt;b&gt;محللات DNS العامة:&lt;/b&gt; متصفح مستودع مباشر يدعم أكثر من 1,000 محلل DNS عام ومرحّل.&lt;/li&gt;&lt;li&gt;&lt;b&gt;الخدمة:&lt;/b&gt; دعم خدمة Windows في الخلفية.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;تبرع (BTC):&lt;/b&gt; &lt;a href=&quot;bitcoin:%1&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
 </context>
 <context>
     <name>OverviewPage</name>
     <message>
-        <location filename="../src/ui/pages/OverviewPage.cpp" line="+41"/>
         <source>Protection</source>
-        <translation>الحماية</translation>
+        <translation type="vanished">الحماية</translation>
     </message>
     <message>
-        <location line="+8"/>
         <source>Start / Stop</source>
-        <translation>بدء / إيقاف</translation>
+        <translation type="vanished">بدء / إيقاف</translation>
     </message>
     <message>
-        <location line="+2"/>
         <source>Save Changes</source>
-        <translation>حفظ التغييرات</translation>
+        <translation type="vanished">حفظ التغييرات</translation>
     </message>
     <message>
-        <location line="+2"/>
         <source>Flush Cache</source>
-        <translation>مسح ذاكرة التخزين المؤقت</translation>
+        <translation type="vanished">مسح ذاكرة التخزين المؤقت</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location filename="../src/ui/pages/OverviewPage.cpp" line="+39"/>
         <source>Current Metrics</source>
         <translation>المقاييس الحالية</translation>
     </message>
@@ -1029,8 +1017,9 @@ Replace the current configuration?</source>
         <translation>جدول زمن استجابة الخوادم اللاحقة</translation>
     </message>
     <message>
-        <location line="+28"/>
+        <location line="+24"/>
         <location line="+9"/>
+        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="+130"/>
         <source>Not tested</source>
         <translation>لم يُختبر</translation>
     </message>
@@ -1073,27 +1062,31 @@ Replace the current configuration?</source>
         <translation>تحرير مجموعة خوادم DNS</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="+16"/>
+        <location filename="../src/ui/PoolDialog.cpp" line="+13"/>
         <source>Failover (Priority order)</source>
         <translation>تجاوز الفشل (ترتيب الأولوية)</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
+        <location filename="../src/ui/PoolDialog.cpp" line="+1"/>
         <source>Round Robin (Balanced load)</source>
         <translation>التناوب الدوري (توزيع متوازن للحمل)</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
+        <location filename="../src/ui/PoolDialog.cpp" line="+1"/>
         <source>Fastest (Lowest latency)</source>
         <translation>الأسرع (أقل زمن استجابة)</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
+        <location filename="../src/ui/PoolDialog.cpp" line="+1"/>
         <source>Random</source>
         <translation>عشوائي</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location filename="../src/ui/PoolDialog.cpp" line="+7"/>
         <source>Pool Name:</source>
         <translation>اسم المجموعة:</translation>
     </message>
@@ -1108,7 +1101,7 @@ Replace the current configuration?</source>
         <translation>حدد الخوادم الأعضاء في هذه المجموعة (الأعلى = أعلى أولوية):</translation>
     </message>
     <message>
-        <location line="+21"/>
+        <location line="+22"/>
         <source> (missing)</source>
         <translation> (مفقود)</translation>
     </message>
@@ -1118,7 +1111,7 @@ Replace the current configuration?</source>
         <translation>نقل لأعلى</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Raise the selected member&apos;s priority</source>
         <translation>رفع أولوية العضو المحدد</translation>
     </message>
@@ -1133,7 +1126,7 @@ Replace the current configuration?</source>
         <translation>نقل لأسفل</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Lower the selected member&apos;s priority</source>
         <translation>خفض أولوية العضو المحدد</translation>
     </message>
@@ -1143,7 +1136,7 @@ Replace the current configuration?</source>
         <translation>نقل عضو المجموعة المحدد لأسفل</translation>
     </message>
     <message>
-        <location line="+36"/>
+        <location line="+48"/>
         <source>Invalid Name</source>
         <translation>اسم غير صالح</translation>
     </message>
@@ -1166,7 +1159,7 @@ Replace the current configuration?</source>
 <context>
     <name>PublicResolversDialog</name>
     <message>
-        <location filename="../src/ui/PublicResolversDialog.cpp" line="+79"/>
+        <location filename="../src/ui/PublicResolversDialog.cpp" line="+119"/>
         <source>Create DNS Server Pool</source>
         <translation>إنشاء مجمّع خوادم DNS</translation>
     </message>
@@ -1177,13 +1170,17 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+26"/>
+        <location line="+203"/>
+        <location line="+6"/>
+        <location line="+42"/>
+        <location line="+8"/>
         <source>Public Resolvers &amp; Relays Browser</source>
         <translation>متصفح محلّلات DNS العامة &amp; المرحّلات</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="-243"/>
         <source>&lt;b&gt;Public DNS Resolvers &amp; Anonymized Relays&lt;/b&gt;&lt;br&gt;&lt;span style=&apos;color: #555;&apos;&gt;Loaded directly from official repositories: &lt;code&gt;public-resolvers.md&lt;/code&gt; &amp;amp; &lt;code&gt;relays.md&lt;/code&gt;. Select items to benchmark latency, import to your server list, or create multi-server pools.&lt;/span&gt;</source>
-        <translation>&lt;b&gt;محلّلات DNS العامة &amp; المرحّلات مجهولة الهوية&lt;/b&gt;&lt;br&gt;&lt;span style='color: #555;'&gt;تم التحميل مباشرةً من المستودعات الرسمية: &lt;code&gt;public-resolvers.md&lt;/code&gt; &amp;amp; &lt;code&gt;relays.md&lt;/code&gt;. حدّد العناصر لقياس زمن الاستجابة، أو استيرادها إلى قائمة خوادمك، أو إنشاء مجمّعات متعددة الخوادم.&lt;/span&gt;</translation>
+        <translation>&lt;b&gt;محلّلات DNS العامة &amp; المرحّلات مجهولة الهوية&lt;/b&gt;&lt;br&gt;&lt;span style=&apos;color: #555;&apos;&gt;تم التحميل مباشرةً من المستودعات الرسمية: &lt;code&gt;public-resolvers.md&lt;/code&gt; &amp;amp; &lt;code&gt;relays.md&lt;/code&gt;. حدّد العناصر لقياس زمن الاستجابة، أو استيرادها إلى قائمة خوادمك، أو إنشاء مجمّعات متعددة الخوادم.&lt;/span&gt;</translation>
     </message>
     <message>
         <location line="+13"/>
@@ -1207,29 +1204,29 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+10"/>
-        <location line="+23"/>
+        <location line="+28"/>
         <source>DNSSEC</source>
         <translation>DNSSEC</translation>
     </message>
     <message>
-        <location line="-19"/>
-        <location line="+19"/>
+        <location line="-24"/>
+        <location line="+24"/>
         <source>No Logs</source>
         <translation>بلا سجلات</translation>
     </message>
     <message>
-        <location line="-15"/>
-        <location line="+15"/>
+        <location line="-20"/>
+        <location line="+20"/>
         <source>No Filter</source>
         <translation>بلا تصفية</translation>
     </message>
     <message>
-        <location line="-11"/>
+        <location line="-16"/>
         <source>Refresh from Web</source>
         <translation>تحديث من الويب</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+16"/>
         <source>Name</source>
         <translation>الاسم</translation>
     </message>
@@ -1249,7 +1246,7 @@ Replace the current configuration?</source>
         <translation>الوصف</translation>
     </message>
     <message>
-        <location line="+29"/>
+        <location line="+40"/>
         <source>Test Latency (Ping)</source>
         <translation>اختبار زمن الاستجابة (Ping)</translation>
     </message>
@@ -1306,29 +1303,30 @@ Replace the current configuration?</source>
         <translation>خطأ في تحميل المُحلِّلات العامة</translation>
     </message>
     <message>
-        <location line="+82"/>
+        <location line="+167"/>
         <location line="+1"/>
         <location line="+1"/>
         <source>Yes</source>
         <translation>نعم</translation>
     </message>
     <message>
-        <location line="+12"/>
+        <location line="+24"/>
         <source>Showing %1 of %2 items (Total: %3 public resolvers, %4 relays)</source>
         <translation>عرض %1 من %2 عنصرًا (الإجمالي: %3 مُحلِّل عام، %4 مرحّل)</translation>
     </message>
     <message>
-        <location line="+93"/>
+        <location line="+100"/>
         <source>Not a resolver</source>
         <translation>ليس مُحلِّلًا</translation>
     </message>
     <message>
-        <location line="+39"/>
+        <location line="+38"/>
+        <location line="+3"/>
         <source>Timeout</source>
         <translation>انتهت المهلة</translation>
     </message>
     <message>
-        <location line="+22"/>
+        <location line="+21"/>
         <source>Cannot Add Servers</source>
         <translation>تعذّرت إضافة الخوادم</translation>
     </message>
@@ -1365,37 +1363,46 @@ Replace the current configuration?</source>
     <message>
         <location line="+0"/>
         <source>Pool &apos;%1&apos; created with %2 servers and &apos;fastest&apos; strategy.</source>
-        <translation>تم إنشاء المجموعة '%1' باستخدام %2 خادمًا واستراتيجية 'الأسرع'.</translation>
+        <translation>تم إنشاء المجموعة &apos;%1&apos; باستخدام %2 خادمًا واستراتيجية &apos;الأسرع&apos;.</translation>
     </message>
     <message>
+        <location line="-495"/>
         <source>Import from File…</source>
         <translation>استيراد من ملف…</translation>
     </message>
     <message>
+        <location line="+139"/>
         <source>Resolver lists (*.md *.markdown *.csv *.txt);;All files (*)</source>
         <translation>قوائم المحللات (*.md *.markdown *.csv *.txt);;كل الملفات (*)</translation>
     </message>
     <message>
+        <location line="+15"/>
         <source>The selected file exceeds the 8 MiB size limit.</source>
         <translation>يتجاوز حجم الملف المحدد الحد الأقصى البالغ 8 MiB.</translation>
     </message>
     <message>
+        <location line="+2"/>
         <source>The selected file is empty.</source>
         <translation>الملف المحدد فارغ.</translation>
     </message>
     <message>
+        <location line="+2"/>
+        <location line="+6"/>
         <source>The selected file could not be read.</source>
         <translation>تعذرت قراءة الملف المحدد.</translation>
     </message>
     <message>
+        <location line="+2"/>
         <source>The CSV file contains an unterminated quoted field.</source>
         <translation>يحتوي ملف CSV على حقل مقتبس غير مُغلق.</translation>
     </message>
     <message>
+        <location line="+2"/>
         <source>No resolver or relay entries were found in the selected file.</source>
         <translation>لم يتم العثور على أي إدخالات لمحللات أو مرحّلات في الملف المحدد.</translation>
     </message>
     <message>
+        <location line="+2"/>
         <source>Choose a Markdown (.md or .markdown), CSV (.csv), or TXT (.txt) file.</source>
         <translation>اختر ملف Markdown ‏(.md أو .markdown) أو CSV ‏(.csv) أو TXT ‏(.txt).</translation>
     </message>
@@ -1403,7 +1410,8 @@ Replace the current configuration?</source>
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../src/ui/Donate.cpp" line="+19"/>
+        <location filename="../src/ui/Donate.cpp" line="+42"/>
+        <location line="+28"/>
         <source>Donate to 9NS</source>
         <translation>تبرّع لـ 9NS</translation>
     </message>
@@ -1433,7 +1441,7 @@ Replace the current configuration?</source>
         <translation>إغلاق</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="-1358"/>
+        <location filename="../src/ui/MainWindow.cpp" line="-1335"/>
         <source>cannot open the Run registry key (error %1)</source>
         <translation>تعذّر فتح مفتاح Run في السجل (الخطأ %1)</translation>
     </message>
@@ -1443,7 +1451,7 @@ Replace the current configuration?</source>
         <translation>تعذّر تحديث مفتاح Run في السجل (الخطأ %1)</translation>
     </message>
     <message>
-        <location filename="../src/ui/QueryDetailsDialog.cpp" line="+31"/>
+        <location filename="../src/ui/QueryDetailsDialog.cpp" line="+32"/>
         <source>Field / Section</source>
         <translation>الحقل / القسم</translation>
     </message>
@@ -1455,7 +1463,7 @@ Replace the current configuration?</source>
     <message>
         <location line="+80"/>
         <source>No hex dump lines match &apos;%1&apos;.</source>
-        <translation>لا توجد أسطر في التفريغ السداسي تطابق '%1'.</translation>
+        <translation>لا توجد أسطر في التفريغ السداسي تطابق &apos;%1&apos;.</translation>
     </message>
     <message>
         <location line="+85"/>
@@ -1595,7 +1603,7 @@ Replace the current configuration?</source>
         <translation>التفاصيل</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+14"/>
         <source>Find/filter hex, ASCII, or offset…</source>
         <translation>بحث/تصفية بالنظام الست عشري أو ASCII أو الإزاحة…</translation>
     </message>
@@ -1605,23 +1613,27 @@ Replace the current configuration?</source>
         <translation>تُصفّى الأسطر المطابقة بعد التوقف عن الكتابة؛ ويؤدي المسح إلى استعادة التفريغ الكامل فورًا. يُبرز أول تطابق في كل سطر ظاهر.</translation>
     </message>
     <message>
-        <location line="+44"/>
+        <location line="+49"/>
         <source>(empty packet)</source>
         <translation>(حزمة فارغة)</translation>
     </message>
     <message>
+        <location filename="../src/ui/Donate.cpp" line="-61"/>
         <source>Enjoying 9NS?</source>
         <translation>هل تستمتع باستخدام 9NS؟</translation>
     </message>
     <message>
+        <location line="+6"/>
         <source>9NS is free and open-source software. If it is useful to you, please consider supporting its maintenance with a donation.</source>
         <translation>9NS برنامج مجاني ومفتوح المصدر. إذا كان مفيدًا لك، يُرجى التفكير في دعم صيانته بتبرع.</translation>
     </message>
     <message>
+        <location line="+2"/>
         <source>View donation details</source>
         <translation>عرض تفاصيل التبرع</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Maybe later</source>
         <translation>ربما لاحقًا</translation>
     </message>
@@ -1629,7 +1641,7 @@ Replace the current configuration?</source>
 <context>
     <name>QueryDetailsDialog</name>
     <message>
-        <location line="-143"/>
+        <location filename="../src/ui/QueryDetailsDialog.cpp" line="-149"/>
         <source>DNS Query Inspector - </source>
         <translation>فاحص استعلام DNS - </translation>
     </message>
@@ -1835,7 +1847,7 @@ Replace the current configuration?</source>
         <translation>خطأ</translation>
     </message>
     <message>
-        <location line="+87"/>
+        <location line="+90"/>
         <source>Time</source>
         <translation>الوقت</translation>
     </message>
@@ -1997,14 +2009,14 @@ Replace the current configuration?</source>
         <translation>تحرير قاعدة توجيه</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+16"/>
         <source>Enter domain names or wildcard masks, one per line or separated by semicolon.
 Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>أدخل أسماء النطاقات أو أقنعة أحرف البدل، اسمًا في كل سطر أو افصل بينها بفاصلة منقوطة.
 أمثلة: *.example.com, *.corp.lan, tracker.*, *</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+18"/>
         <source>Optional path to /etc/hosts format blocklist</source>
         <translation>مسار اختياري إلى قائمة حظر بتنسيق /etc/hosts</translation>
     </message>
@@ -2014,27 +2026,31 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>استعراض...</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location filename="../src/ui/pages/RulesPage.cpp" line="+17"/>
+        <location filename="../src/ui/RuleDialog.cpp" line="+7"/>
         <source>Process (Forward to Server/Pool)</source>
         <translation>معالجة (إعادة التوجيه إلى خادم/مجموعة)</translation>
     </message>
     <message>
         <location line="+1"/>
+        <location filename="../src/ui/RuleDialog.cpp" line="+1"/>
         <source>Block Query</source>
         <translation>حظر الاستعلام</translation>
     </message>
     <message>
         <location line="+1"/>
+        <location filename="../src/ui/RuleDialog.cpp" line="+1"/>
         <source>Bypass Proxy (Direct to System DNS)</source>
         <translation>تجاوز الوكيل (الاتصال مباشرةً بـ DNS النظام)</translation>
     </message>
     <message>
         <location line="+1"/>
+        <location filename="../src/ui/RuleDialog.cpp" line="+1"/>
         <source>Local Static IP</source>
         <translation>عنوان IP محلي ثابت</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location filename="../src/ui/RuleDialog.cpp" line="+9"/>
         <source>[Pool] %1</source>
         <translation>[المجمّع] %1</translation>
     </message>
@@ -2044,27 +2060,31 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>[الخادم] %1</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location filename="../src/ui/pages/RulesPage.cpp" line="+5"/>
+        <location filename="../src/ui/RuleDialog.cpp" line="+8"/>
         <source>NXDOMAIN (Domain not found)</source>
         <translation>NXDOMAIN (النطاق غير موجود)</translation>
     </message>
     <message>
         <location line="+1"/>
+        <location filename="../src/ui/RuleDialog.cpp" line="+1"/>
         <source>Null IP (0.0.0.0 / ::)</source>
         <translation>عنوان IP فارغ (0.0.0.0 / ::)</translation>
     </message>
     <message>
         <location line="+1"/>
+        <location filename="../src/ui/RuleDialog.cpp" line="+1"/>
         <source>REFUSED (Refused error)</source>
         <translation>REFUSED (خطأ رفض)</translation>
     </message>
     <message>
         <location line="+1"/>
+        <location filename="../src/ui/RuleDialog.cpp" line="+1"/>
         <source>DROP (Silent drop, no response)</source>
         <translation>DROP (إسقاط صامت، بلا استجابة)</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location filename="../src/ui/RuleDialog.cpp" line="+9"/>
         <source>e.g. 192.168.1.100 or ::1</source>
         <translation>مثال: 192.168.1.100 أو ::1</translation>
     </message>
@@ -2084,7 +2104,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>%1 (غير متاح، حالي)</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+19"/>
         <source>%1 (current)</source>
         <translation>%1 (حالي)</translation>
     </message>
@@ -2177,7 +2197,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
 <context>
     <name>RulesPage</name>
     <message>
-        <location filename="../src/ui/pages/RulesPage.cpp" line="+18"/>
+        <location filename="../src/ui/pages/RulesPage.cpp" line="+12"/>
         <source>Rules are evaluated top to bottom; the first match wins. Use Move Up / Move Down (or Alt+Up / Alt+Down) to change the order.</source>
         <translation>تُقيَّم القواعد من الأعلى إلى الأسفل؛ وتُطبَّق أول قاعدة مطابقة. استخدم «تحريك لأعلى» / «تحريك لأسفل» (أو Alt+Up / Alt+Down) لتغيير الترتيب.</translation>
     </message>
@@ -2250,17 +2270,17 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>تعديل خادم DNS</translation>
     </message>
     <message>
-        <location line="+31"/>
+        <location line="+37"/>
         <source>Default</source>
         <translation>افتراضي</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+11"/>
         <source>Comma-separated IP addresses</source>
         <translation>عناوين IP مفصولة بفواصل</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+11"/>
         <source>https://relay-host/path (optional ODoH relay)</source>
         <translation>https://relay-host/path (مرحّل ODoH اختياري)</translation>
     </message>
@@ -2317,7 +2337,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
     <message>
         <location line="+1"/>
         <source>Click &apos;Test Server&apos; to check response time.</source>
-        <translation>انقر على 'اختبار الخادم' للتحقق من زمن الاستجابة.</translation>
+        <translation>انقر على &apos;اختبار الخادم&apos; للتحقق من زمن الاستجابة.</translation>
     </message>
     <message>
         <location line="+56"/>
@@ -2348,7 +2368,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
 <context>
     <name>ServersPoolsPage</name>
     <message>
-        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="+21"/>
+        <location filename="../src/ui/pages/ServersPoolsPage.cpp" line="-130"/>
         <source>Default &amp;target:</source>
         <translation>ال&amp;هدف الافتراضي:</translation>
     </message>
@@ -2802,7 +2822,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
 <context>
     <name>SystemLogPage</name>
     <message>
-        <location filename="../src/ui/pages/SystemLogPage.cpp" line="+18"/>
+        <location filename="../src/ui/pages/SystemLogPage.cpp" line="+19"/>
         <source>System diagnostics log</source>
         <translation>سجل تشخيصات النظام</translation>
     </message>
@@ -2855,7 +2875,7 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <translation>إعداد خادم DNS يدويًا</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+9"/>
         <source>e.g. https://1.1.1.1/dns-query or 8.8.8.8</source>
         <translation>مثال: https://1.1.1.1/dns-query أو 8.8.8.8</translation>
     </message>

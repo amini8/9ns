@@ -17,7 +17,7 @@ DIST_DIR = os.path.join(ROOT_DIR, "dist")
 ZIP_PKG = os.path.join(DIST_DIR, "9ns-windows-x64.zip")
 INSTALLER_DIR = os.path.join(ROOT_DIR, "src", "installer")
 # Keep in step with kAppVersion in src/installer/setup.cpp and packaging/9ns.wxs.
-VERSION = "1.2.2"
+VERSION = "1.2.3"
 SETUP_EXE = os.path.join(DIST_DIR, f"9NS-Setup-{VERSION}.exe")
 
 WINDRES = shutil.which("windres")
