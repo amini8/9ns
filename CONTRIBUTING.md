@@ -3,6 +3,10 @@
 Thanks for your interest in contributing. By participating, you agree to
 abide by the [Code of Conduct](CODE_OF_CONDUCT.md).
 
+For the product overview, see [README.md](README.md); [features.md](features.md)
+describes application capabilities, and [install.md](install.md) covers the
+native Windows setup, repair, and uninstall workflows.
+
 ## Getting the code
 
 ```bash
@@ -68,7 +72,12 @@ cmake --build build-win
 ctest --test-dir build-win --output-on-failure
 ```
 
-Add a regression test alongside any behavior fix.
+Add a regression test alongside any behavior fix. Resolver import changes belong
+with the `PublicResolversLoader`/`PublicResolverImport` tests. Preserve coverage
+for Markdown, CSV, and TXT parsing, including BOM and extension normalization,
+CSV header aliases, quoted and multiline fields, comments and named TXT entries,
+malformed stamps, size limits, and stable `ListErrorCode` results. Keep test
+fixtures deterministic and offline; do not use public resolvers in parser tests.
 Installer regressions include command-line/license handling, recovery-manifest
 merging, allow-ACE screening, and interrupted file placement under `QTemporaryDir`.
 They never run setup or access real services, adapters or the registry. Native
