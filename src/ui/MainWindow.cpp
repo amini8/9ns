@@ -37,8 +37,8 @@
 #include "ui/ResolverJobs.h"
 #include "ui/RuleDialog.h"
 #include "ui/ServerDialog.h"
+#include "ui/StatusMetricsWidget.h"
 #include "ui/Theme.h"
-#include "ui/pages/OverviewPage.h"
 #include "ui/pages/QueryLogPage.h"
 #include "ui/pages/RulesPage.h"
 #include "ui/pages/ServersPoolsPage.h"
@@ -138,7 +138,7 @@ MainWindow::MainWindow(Logger& logger, Engine& engine, std::filesystem::path con
 
     // Stats timer
     metricsTimer_ = new QTimer(this);
-    connect(metricsTimer_, &QTimer::timeout, this, &MainWindow::updateDashboardMetrics);
+    connect(metricsTimer_, &QTimer::timeout, this, &MainWindow::updateFooterMetrics);
     metricsTimer_->start(1000);
 
     updateState();
@@ -227,11 +227,11 @@ void MainWindow::buildMenuBar() {
 
     // Logs submenu under Configuration
     auto* logsMenu = cfgMenu->addMenu(QIcon(QStringLiteral(":/icons/system-log.svg")), tr("&Logs"));
-    queryLogPageAction_ = logsMenu->addAction(QIcon(QStringLiteral(":/icons/query-log.svg")), tr("View &Live Query Log"), QKeySequence(Qt::CTRL | Qt::Key_2), this, [this] {
-        sidebar_->setCurrentRow(1);
+    queryLogPageAction_ = logsMenu->addAction(QIcon(QStringLiteral(":/icons/query-log.svg")), tr("View &Live Query Log"), QKeySequence(Qt::CTRL | Qt::Key_1), this, [this] {
+        sidebar_->setCurrentRow(0);
     });
-    systemLogPageAction_ = logsMenu->addAction(QIcon(QStringLiteral(":/icons/system-log.svg")), tr("View &System Diagnostics Log"), QKeySequence(Qt::CTRL | Qt::Key_6), this, [this] {
-        sidebar_->setCurrentRow(5);
+    systemLogPageAction_ = logsMenu->addAction(QIcon(QStringLiteral(":/icons/system-log.svg")), tr("View &System Diagnostics Log"), QKeySequence(Qt::CTRL | Qt::Key_5), this, [this] {
+        sidebar_->setCurrentRow(4);
     });
     logsMenu->addSeparator();
     logsMenu->addAction(QIcon(QStringLiteral(":/icons/clear.svg")), tr("&Clear Live Query Log"), this, &MainWindow::onClearLog);
@@ -270,7 +270,7 @@ void MainWindow::buildHeaderCard(QVBoxLayout* mainLayout) {
 
     auto* titleCol = new QVBoxLayout();
     titleCol->setSpacing(0);
-    auto* titleLabel = new QLabel(QStringLiteral("<b style='font-size: 15px; color: #0F172A;'>9NS</b> <span style='font-size: 11px; color: #64748B;'>v1.2.3</span>"), headerCard);
+    auto* titleLabel = new QLabel(QStringLiteral("<b style='font-size: 15px; color: #0F172A;'>9NS</b> <span style='font-size: 11px; color: #64748B;'>v1.2.4</span>"), headerCard);
     auto* subLabel = new QLabel(tr("Encrypted DNS Client & System Protection"), headerCard);
     subLabel->setStyleSheet(QStringLiteral("color: #64748B; font-size: 11px;"));
     titleCol->addWidget(titleLabel);
@@ -397,7 +397,6 @@ void MainWindow::buildUi() {
         item->setData(Qt::UserRole, key);
         item->setToolTip(label);
     };
-    addSidebarEntry(tr("Overview"), QIcon(QStringLiteral(":/icons/dashboard.svg")), QStringLiteral("overview"));
     addSidebarEntry(tr("Query Log"), QIcon(QStringLiteral(":/icons/query-log.svg")), QStringLiteral("query-log"));
     addSidebarEntry(tr("Servers & Pools"), QIcon(QStringLiteral(":/icons/servers.svg")), QStringLiteral("servers-pools"));
     addSidebarEntry(tr("Rules"), QIcon(QStringLiteral(":/icons/rules.svg")), QStringLiteral("rules"));
@@ -405,7 +404,6 @@ void MainWindow::buildUi() {
     addSidebarEntry(tr("System Log"), QIcon(QStringLiteral(":/icons/system-log.svg")), QStringLiteral("system-log"));
 
     stack_ = new QStackedWidget(central);
-    overviewPage_ = new OverviewPage(stack_);
     queryLogPage_ = new QueryLogPage(stack_);
     serversPoolsPage_ = new ServersPoolsPage(stack_);
     rulesPage_ = new RulesPage(stack_);
@@ -413,7 +411,6 @@ void MainWindow::buildUi() {
     systemLogPage_ = new SystemLogPage(stack_);
 
     // Stack index == sidebar row, so navigation is a single mapping.
-    stack_->addWidget(overviewPage_);
     stack_->addWidget(queryLogPage_);
     stack_->addWidget(serversPoolsPage_);
     stack_->addWidget(rulesPage_);
@@ -427,6 +424,9 @@ void MainWindow::buildUi() {
     mainLayout->addLayout(body, 1);
 
     setCentralWidget(central);
+    footerMetricsWidget_ = new StatusMetricsWidget(this);
+    statusBar()->addPermanentWidget(footerMetricsWidget_);
+    updateFooterMetrics();
 
     // Model ownership stays here so the Engine sink outlives the pages.
     queryLogModel_ = new QueryLogModel(this);
@@ -459,17 +459,14 @@ void MainWindow::buildUi() {
         }
         if (result.ok) {
             serversPoolsPage_->setUpstreamStatus(row, tr("%1 ms").arg(result.rttMs), false);
-            overviewPage_->setLatency(row, OverviewPage::LatencyState::Success,
-                                      tr("%1 ms").arg(result.rttMs));
         } else {
             serversPoolsPage_->setUpstreamStatus(row, tr("Failed"), true);
-            overviewPage_->setLatency(row, OverviewPage::LatencyState::Failure, result.error);
         }
     });
 
     wirePages();
 
-    // Named page routing for the menu and keyboard shortcuts (Ctrl+1..6).
+    // Named page routing for the menu and keyboard shortcuts (Ctrl+1..5).
     auto addPageAction = [this](const QString& title, const QKeySequence& shortcut, int row) {
         QAction* action = new QAction(title, this);
         action->setShortcut(shortcut);
@@ -478,17 +475,16 @@ void MainWindow::buildUi() {
         });
         addAction(action);
     };
-    addPageAction(tr("Overview"), QKeySequence(Qt::CTRL | Qt::Key_1), 0);
     addAction(queryLogPageAction_);
-    addPageAction(tr("Servers && Pools"), QKeySequence(Qt::CTRL | Qt::Key_3), 2);
-    addPageAction(tr("Rules"), QKeySequence(Qt::CTRL | Qt::Key_4), 3);
-    addPageAction(tr("Settings"), QKeySequence(Qt::CTRL | Qt::Key_5), 4);
+    addPageAction(tr("Servers && Pools"), QKeySequence(Qt::CTRL | Qt::Key_2), 1);
+    addPageAction(tr("Rules"), QKeySequence(Qt::CTRL | Qt::Key_3), 2);
+    addPageAction(tr("Settings"), QKeySequence(Qt::CTRL | Qt::Key_4), 3);
     addAction(systemLogPageAction_);
 
     QAction* findAction = new QAction(tr("Find in Query Log"), this);
     findAction->setShortcut(QKeySequence::Find);
     connect(findAction, &QAction::triggered, this, [this] {
-        sidebar_->setCurrentRow(1);
+        sidebar_->setCurrentRow(0);
         queryLogPage_->focusSearch();
     });
     addAction(findAction);
@@ -497,13 +493,6 @@ void MainWindow::buildUi() {
 }
 
 void MainWindow::wirePages() {
-    // Overview
-    connect(overviewPage_, &OverviewPage::testUpstreamRequested, this, [this](int row) {
-        sidebar_->setCurrentRow(2);
-        serversPoolsPage_->selectUpstreamRow(row);
-        testSelectedUpstream();
-    });
-
     // Query Log
     connect(queryLogPage_, &QueryLogPage::searchChanged, queryFilterProxy_, &QueryLogFilterProxyModel::setDomainFilter);
     connect(queryLogPage_, &QueryLogPage::statusFilterChanged, queryFilterProxy_, &QueryLogFilterProxyModel::setStatusFilter);
@@ -740,14 +729,6 @@ void MainWindow::refreshUpstreams() {
         resolverJobs_->cancelAll();
     }
     serversPoolsPage_->setUpstreams(draft().upstreams);
-    overviewPage_->setUpstreamCount(static_cast<int>(draft().upstreams.size()));
-    for (int i = 0; i < static_cast<int>(draft().upstreams.size()); ++i) {
-        const auto& up = draft().upstreams[static_cast<size_t>(i)];
-        overviewPage_->setUpstreamRow(i, QString::fromStdString(up.name),
-                                      QString::fromStdString(up.type),
-                                      QString::fromStdString(up.address));
-    }
-    overviewPage_->clearLatency();
 }
 
 void MainWindow::refreshPools() {
@@ -955,7 +936,7 @@ void MainWindow::updateState() {
         totalQueries_ = 0;
         blockedQueries_ = 0;
         lastSecondQueries_ = 0;
-        overviewPage_->setMetrics(0, 0, 0, 0);
+        updateFooterMetrics();
     }
 }
 
@@ -967,7 +948,7 @@ void MainWindow::onEventHandled(const ResolveEvent& ev) {
     }
 }
 
-void MainWindow::updateDashboardMetrics() {
+void MainWindow::updateFooterMetrics() {
     double hitRate = -1.0;
     if (engine_.resolver()) {
         const uint64_t hits = engine_.resolver()->cache().hits();
@@ -977,8 +958,8 @@ void MainWindow::updateDashboardMetrics() {
     }
     const uint64_t qps = totalQueries_ >= lastSecondQueries_ ? (totalQueries_ - lastSecondQueries_) : 0;
     lastSecondQueries_ = totalQueries_;
-    overviewPage_->setMetrics(totalQueries_, blockedQueries_, static_cast<double>(qps),
-                              hitRate < 0 ? 0.0 : hitRate);
+    footerMetricsWidget_->setMetrics(totalQueries_, blockedQueries_, qps,
+                                     hitRate < 0 ? 0.0 : hitRate);
 }
 
 void MainWindow::addUpstream() {
@@ -1067,7 +1048,6 @@ void MainWindow::testSelectedUpstream() {
     if (row < 0 || row >= static_cast<int>(draft().upstreams.size())) return;
     const UpstreamConfig up = draft().upstreams[static_cast<size_t>(row)];
     serversPoolsPage_->setUpstreamStatus(row, tr("Testing…"), false);
-    overviewPage_->setLatency(row, OverviewPage::LatencyState::Testing, QString());
     resolverJobs_->startPing(up, pingRequests_.begin(up));
 }
 
@@ -1426,7 +1406,7 @@ void MainWindow::onAbout() {
     QMessageBox msg(this);
     msg.setWindowTitle(tr("About 9NS"));
     msg.setIconPixmap(QIcon(QStringLiteral(":/icons/9ns-mark.svg")).pixmap(64, 64));
-    msg.setText(tr("<h3>9NS v1.2.3</h3>"
+    msg.setText(tr("<h3>9NS v1.2.4</h3>"
                    "<p>Modern Encrypted System DNS Client & Proxy.</p>"
                    "<ul>"
                    "<li><b>Protocols:</b> Plain DNS, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, Anonymized Relays.</li>"

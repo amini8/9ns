@@ -83,9 +83,9 @@ qt_add_executable(9ns WIN32
     src/ui/ResolverJobs.cpp
     src/ui/RuleDialog.cpp
     src/ui/ServerDialog.cpp
+    src/ui/StatusMetricsWidget.cpp
     src/ui/Theme.cpp
     src/ui/WizardDialog.cpp
-    src/ui/pages/OverviewPage.cpp
     src/ui/pages/QueryLogPage.cpp
     src/ui/pages/RulesPage.cpp
     src/ui/pages/ServersPoolsPage.cpp

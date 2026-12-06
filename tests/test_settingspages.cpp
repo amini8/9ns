@@ -3,6 +3,7 @@
 #include <QCheckBox>
 #include <QComboBox>
 #include <QCoreApplication>
+#include <QDialogButtonBox>
 #include <QGroupBox>
 #include <QLineEdit>
 #include <QSpinBox>
@@ -13,7 +14,9 @@
 #include <QPushButton>
 #include <QScrollArea>
 #include <QScrollBar>
+#include <QSizePolicy>
 #include <QSignalSpy>
+#include <QStatusBar>
 #include <QTableWidget>
 #include <QSettings>
 #include <QStringList>
@@ -33,6 +36,7 @@
 #include "ui/Theme.h"
 #include "ui/Localization.h"
 #include "ui/PoolDialog.h"
+#include "ui/StatusMetricsWidget.h"
 #include "ui/pages/OverviewPage.h"
 #include "ui/pages/RulesPage.h"
 #include "ui/pages/ServersPoolsPage.h"
@@ -306,6 +310,8 @@ private slots:
     void settingsActionsAreIndependentSignals();
     void rulesSelectionAndMoveSignals();
     void poolMoveButtonsTrackSelectionBoundaries();
+    void poolMemberPickerSupportsSearchAndBulkSelection();
+    void footerMetricsAdaptToNarrowWidths();
     void defaultTargetPopulationIsSilent();
     void serverAndPoolSelectionActions();
     void overviewLatencyTransitions();
@@ -787,6 +793,81 @@ void TestSettingsPages::poolMoveButtonsTrackSelectionBoundaries() {
     moveUp->click();
     QCOMPARE(list->currentRow(), 1);
     QVERIFY(moveUp->isEnabled() && moveDown->isEnabled());
+}
+
+void TestSettingsPages::poolMemberPickerSupportsSearchAndBulkSelection() {
+    PoolConfig pool;
+    pool.name = "searchable";
+    std::vector<UpstreamConfig> upstreams(3);
+    upstreams[0].name = "alpha";
+    upstreams[0].type = "doh";
+    upstreams[1].name = "beta";
+    upstreams[1].type = "dot";
+    upstreams[2].name = "gamma";
+    upstreams[2].type = "dnscrypt";
+
+    PoolDialog dialog(pool, upstreams);
+    auto* list = dialog.findChild<QListWidget*>(QStringLiteral("poolServerList"));
+    auto* search = dialog.findChild<QLineEdit*>(QStringLiteral("poolServerSearch"));
+    auto* selectAll = dialog.findChild<QPushButton*>(QStringLiteral("poolSelectAllServers"));
+    auto* clearSelection = dialog.findChild<QPushButton*>(QStringLiteral("poolClearServerSelection"));
+    auto* summary = dialog.findChild<QLabel*>(QStringLiteral("poolSelectionSummary"));
+    QVERIFY(list && search && selectAll && clearSelection && summary);
+    QCOMPARE(summary->text(), QStringLiteral("0 of 3 servers selected"));
+
+    selectAll->click();
+    QCOMPARE(list->item(0)->checkState(), Qt::Checked);
+    QCOMPARE(list->item(1)->checkState(), Qt::Checked);
+    QCOMPARE(list->item(2)->checkState(), Qt::Checked);
+    QCOMPARE(summary->text(), QStringLiteral("3 of 3 servers selected"));
+
+    search->setText(QStringLiteral("DNSCRYPT"));
+    QVERIFY(list->item(0)->isHidden());
+    QVERIFY(list->item(1)->isHidden());
+    QVERIFY(!list->item(2)->isHidden());
+    search->setText(QStringLiteral("beta"));
+    QVERIFY(list->item(0)->isHidden());
+    QVERIFY(!list->item(1)->isHidden());
+    QVERIFY(list->item(2)->isHidden());
+
+    clearSelection->click();
+    QCOMPARE(list->item(1)->checkState(), Qt::Unchecked);
+    QCOMPARE(summary->text(), QStringLiteral("0 of 3 servers selected"));
+    list->item(1)->setCheckState(Qt::Checked);
+    QCOMPARE(summary->text(), QStringLiteral("1 of 3 servers selected"));
+
+    auto* buttons = dialog.findChild<QDialogButtonBox*>();
+    QVERIFY(buttons && buttons->button(QDialogButtonBox::Save));
+    buttons->button(QDialogButtonBox::Save)->click();
+    QCOMPARE(dialog.result(), static_cast<int>(QDialog::Accepted));
+    QCOMPARE(pool.servers, (std::vector<std::string>{"beta"}));
+}
+
+void TestSettingsPages::footerMetricsAdaptToNarrowWidths() {
+    QStatusBar statusBar;
+    StatusMetricsWidget metrics(&statusBar);
+    metrics.setMetrics(1234, 17, 5, 82.5);
+    QCOMPARE(metrics.sizePolicy().horizontalPolicy(), QSizePolicy::Preferred);
+    statusBar.addPermanentWidget(&metrics);
+    statusBar.resize(900, 28);
+    statusBar.show();
+
+    QTRY_VERIFY(!metrics.isCompact());
+    QVERIFY(metrics.width() > 0);
+    QCOMPARE(metrics.displayText(),
+             QStringLiteral("Queries: 1234   Blocked: 17   QPS: 5   Cache hit: 82.5%"));
+    QCOMPARE(metrics.toolTip(), metrics.displayText());
+
+    statusBar.resize(320, 28);
+    QTRY_VERIFY(metrics.isCompact());
+    QVERIFY(metrics.width() > 0);
+    QCOMPARE(metrics.displayText(), QStringLiteral("Q 1234   B 17   5/s   C 82.5%"));
+    QCOMPARE(metrics.accessibleDescription(),
+             QStringLiteral("Queries: 1234   Blocked: 17   QPS: 5   Cache hit: 82.5%"));
+
+    metrics.setMetrics(1235, 18, 6, 83.5);
+    QCOMPARE(metrics.displayText(), QStringLiteral("Q 1235   B 18   6/s   C 83.5%"));
+    QCOMPARE(metrics.toolTip(), QStringLiteral("Queries: 1235   Blocked: 18   QPS: 6   Cache hit: 83.5%"));
 }
 
 void TestSettingsPages::defaultTargetPopulationIsSilent() {

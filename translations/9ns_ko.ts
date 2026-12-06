@@ -170,12 +170,12 @@
     </message>
     <message>
         <location line="+3"/>
-        <location line="+1005"/>
+        <location line="+985"/>
         <source>Saved</source>
         <translation>저장됨</translation>
     </message>
     <message>
-        <location line="-994"/>
+        <location line="-974"/>
         <source>&amp;File</source>
         <translation>&amp;파일</translation>
     </message>
@@ -301,12 +301,12 @@
     </message>
     <message>
         <location line="+9"/>
-        <location line="+259"/>
+        <location line="+248"/>
         <source>Flush Cache</source>
         <translation>캐시 비우기</translation>
     </message>
     <message>
-        <location line="-258"/>
+        <location line="-247"/>
         <source>Flush DNS Reply Cache</source>
         <translation>DNS 응답 캐시 비우기</translation>
     </message>
@@ -346,13 +346,11 @@
         <translation>기본 탐색</translation>
     </message>
     <message>
-        <location line="+30"/>
-        <location line="+81"/>
         <source>Overview</source>
-        <translation>개요</translation>
+        <translation type="vanished">개요</translation>
     </message>
     <message>
-        <location line="-80"/>
+        <location line="+30"/>
         <source>Query Log</source>
         <translation>쿼리 로그</translation>
     </message>
@@ -363,24 +361,23 @@
     </message>
     <message>
         <location line="+1"/>
-        <location line="+81"/>
+        <location line="+78"/>
         <source>Rules</source>
         <translation>규칙</translation>
     </message>
     <message>
-        <location line="-80"/>
-        <location line="+81"/>
+        <location line="-77"/>
+        <location line="+78"/>
         <source>Settings</source>
         <translation>설정</translation>
     </message>
     <message>
-        <location line="-80"/>
+        <location line="-77"/>
         <source>System Log</source>
         <translation>시스템 로그</translation>
     </message>
     <message>
-        <location line="+56"/>
-        <location line="+2"/>
+        <location line="+57"/>
         <source>%1 ms</source>
         <translation>%1밀리초</translation>
     </message>
@@ -390,7 +387,7 @@
         <translation>실패</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+16"/>
         <source>Servers &amp;&amp; Pools</source>
         <translation>서버 &amp;&amp; 풀</translation>
     </message>
@@ -400,13 +397,13 @@
         <translation>쿼리 로그에서 찾기</translation>
     </message>
     <message>
-        <location line="+69"/>
-        <location line="+395"/>
+        <location line="+62"/>
+        <location line="+387"/>
         <source>9NS - Stopped</source>
         <translation>9NS - 중지됨</translation>
     </message>
     <message>
-        <location line="-392"/>
+        <location line="-384"/>
         <source>Open Window</source>
         <translation>창 열기</translation>
     </message>
@@ -448,12 +445,12 @@ You have unsaved configuration changes. Save them before continuing?</source>
     </message>
     <message>
         <location line="+8"/>
-        <location line="+568"/>
+        <location line="+559"/>
         <source>Could not save the configuration: %1</source>
         <translation>구성을 저장하지 못했습니다: %1</translation>
     </message>
     <message>
-        <location line="-556"/>
+        <location line="-547"/>
         <source>Replace Configuration</source>
         <translation>구성 바꾸기</translation>
     </message>
@@ -468,26 +465,26 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+6"/>
-        <location line="+353"/>
+        <location line="+345"/>
         <source>Every upstream needs a name.</source>
         <translation>모든 업스트림에 이름이 필요합니다.</translation>
     </message>
     <message>
-        <location line="-345"/>
+        <location line="-337"/>
         <location line="+45"/>
-        <location line="+305"/>
+        <location line="+297"/>
         <source>An upstream named &apos;%1&apos; already exists.</source>
         <translation>&apos;%1&apos; 이름의 업스트림이 이미 있습니다.</translation>
     </message>
     <message>
-        <location line="-344"/>
+        <location line="-336"/>
         <location line="+33"/>
-        <location line="+317"/>
+        <location line="+309"/>
         <source>A pool named &apos;%1&apos; already exists.</source>
         <translation>&apos;%1&apos; 이름의 풀이 이미 있습니다.</translation>
     </message>
     <message>
-        <location line="-335"/>
+        <location line="-327"/>
         <source>The edited server is not usable: %1</source>
         <translation>편집한 서버를 사용할 수 없습니다: %1</translation>
     </message>
@@ -507,7 +504,7 @@ Replace the current configuration?</source>
         <translation>&lt;b&gt;구성을 불러오지 못했습니다:&lt;/b&gt; %1&lt;br&gt;문제가 해결될 때까지 변경, 저장 및 설정 마법사를 사용할 수 없습니다.</translation>
     </message>
     <message>
-        <location line="+38"/>
+        <location line="+30"/>
         <source>[Pool] %1</source>
         <translation>[풀] %1</translation>
     </message>
@@ -631,12 +628,12 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+4"/>
-        <location line="+267"/>
+        <location line="+266"/>
         <source>Start Engine</source>
         <translation>엔진 시작</translation>
     </message>
     <message>
-        <location line="-249"/>
+        <location line="-248"/>
         <source>○ Protection Stopped</source>
         <translation>○ 보호 중지됨</translation>
     </message>
@@ -656,23 +653,23 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+6"/>
-        <location line="+60"/>
+        <location line="+59"/>
         <source>the default target</source>
         <translation>기본 대상</translation>
     </message>
     <message>
-        <location line="-57"/>
+        <location line="-56"/>
         <source>pool &apos;%1&apos;</source>
         <translation>풀 &apos;%1&apos;</translation>
     </message>
     <message>
         <location line="+5"/>
-        <location line="+55"/>
+        <location line="+54"/>
         <source>rule &apos;%1&apos;</source>
         <translation>규칙 &apos;%1&apos;</translation>
     </message>
     <message>
-        <location line="-52"/>
+        <location line="-51"/>
         <source>Cannot delete upstream &apos;%1&apos; because it is used by %2.</source>
         <translation>%2에서 사용 중이므로 업스트림 &apos;%1&apos;을(를) 삭제할 수 없습니다.</translation>
     </message>
@@ -682,7 +679,7 @@ Replace the current configuration?</source>
         <translation>테스트 중…</translation>
     </message>
     <message>
-        <location line="+42"/>
+        <location line="+41"/>
         <source>Cannot delete pool &apos;%1&apos; because it is used by %2.</source>
         <translation>%2에서 사용 중이므로 풀 &apos;%1&apos;을(를) 삭제할 수 없습니다.</translation>
     </message>
@@ -939,8 +936,12 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+2"/>
+        <source>&lt;h3&gt;9NS v1.2.4&lt;/h3&gt;&lt;p&gt;Modern Encrypted System DNS Client &amp; Proxy.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Protocols:&lt;/b&gt; Plain DNS, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, Anonymized Relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Routing:&lt;/b&gt; Flexible wildcard rules, hosts files, custom actions (Process, Block, Bypass, Local IP).&lt;/li&gt;&lt;li&gt;&lt;b&gt;Pools:&lt;/b&gt; Failover, Round Robin, Fastest (Lowest Latency), Random strategies.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Security:&lt;/b&gt; Full DNSSEC AD validation &amp; signature checks, DNS Leak Protection (multi-homed resolution suppression), System DNS dual-stack redirection.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Public Resolvers:&lt;/b&gt; Live repository browser supporting 1,000+ public resolvers and relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Service:&lt;/b&gt; Windows background service support.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Donate (BTC):&lt;/b&gt; &lt;a href=&quot;bitcoin:%1&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;</source>
+        <translation>&lt;h3&gt;9NS v1.2.4&lt;/h3&gt;&lt;p&gt;최신 암호화 시스템 DNS 클라이언트 &amp; 프록시.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;프로토콜:&lt;/b&gt; 일반 DNS, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, 익명 릴레이.&lt;/li&gt;&lt;li&gt;&lt;b&gt;라우팅:&lt;/b&gt; 유연한 와일드카드 규칙, hosts 파일, 사용자 지정 작업 (프로세스, 차단, 우회, 로컬 IP).&lt;/li&gt;&lt;li&gt;&lt;b&gt;풀:&lt;/b&gt; 장애 조치, 라운드 로빈, 가장 빠른 서버 (최저 지연 시간), 무작위 전략.&lt;/li&gt;&lt;li&gt;&lt;b&gt;보안:&lt;/b&gt; 전체 DNSSEC AD 검증 &amp; 서명 검사, DNS 유출 방지 (다중 네트워크 연결 해석 억제), 시스템 DNS 듀얼 스택 리디렉션.&lt;/li&gt;&lt;li&gt;&lt;b&gt;공개 리졸버:&lt;/b&gt; 1,000개 이상의 공개 리졸버와 릴레이를 지원하는 실시간 저장소 탐색기.&lt;/li&gt;&lt;li&gt;&lt;b&gt;서비스:&lt;/b&gt; Windows 백그라운드 서비스 지원.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;기부 (BTC):&lt;/b&gt; &lt;a href=&quot;bitcoin:%1&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;</translation>
+    </message>
+    <message>
         <source>&lt;h3&gt;9NS v1.2.3&lt;/h3&gt;&lt;p&gt;Modern Encrypted System DNS Client &amp; Proxy.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Protocols:&lt;/b&gt; Plain DNS, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, Anonymized Relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Routing:&lt;/b&gt; Flexible wildcard rules, hosts files, custom actions (Process, Block, Bypass, Local IP).&lt;/li&gt;&lt;li&gt;&lt;b&gt;Pools:&lt;/b&gt; Failover, Round Robin, Fastest (Lowest Latency), Random strategies.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Security:&lt;/b&gt; Full DNSSEC AD validation &amp; signature checks, DNS Leak Protection (multi-homed resolution suppression), System DNS dual-stack redirection.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Public Resolvers:&lt;/b&gt; Live repository browser supporting 1,000+ public resolvers and relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Service:&lt;/b&gt; Windows background service support.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Donate (BTC):&lt;/b&gt; &lt;a href=&quot;bitcoin:%1&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;</source>
-        <translation>&lt;h3&gt;9NS v1.2.3&lt;/h3&gt;&lt;p&gt;최신 암호화 시스템 DNS 클라이언트 &amp; 프록시.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;프로토콜:&lt;/b&gt; 일반 DNS, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, 익명 릴레이.&lt;/li&gt;&lt;li&gt;&lt;b&gt;라우팅:&lt;/b&gt; 유연한 와일드카드 규칙, hosts 파일, 사용자 지정 작업 (프로세스, 차단, 우회, 로컬 IP).&lt;/li&gt;&lt;li&gt;&lt;b&gt;풀:&lt;/b&gt; 장애 조치, 라운드 로빈, 가장 빠른 서버 (최저 지연 시간), 무작위 전략.&lt;/li&gt;&lt;li&gt;&lt;b&gt;보안:&lt;/b&gt; 전체 DNSSEC AD 검증 &amp; 서명 검사, DNS 유출 방지 (다중 네트워크 연결 해석 억제), 시스템 DNS 듀얼 스택 리디렉션.&lt;/li&gt;&lt;li&gt;&lt;b&gt;공개 리졸버:&lt;/b&gt; 1,000개 이상의 공개 리졸버와 릴레이를 지원하는 실시간 저장소 탐색기.&lt;/li&gt;&lt;li&gt;&lt;b&gt;서비스:&lt;/b&gt; Windows 백그라운드 서비스 지원.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;기부 (BTC):&lt;/b&gt; &lt;a href=&quot;bitcoin:%1&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;</translation>
+        <translation type="vanished">&lt;h3&gt;9NS v1.2.3&lt;/h3&gt;&lt;p&gt;최신 암호화 시스템 DNS 클라이언트 &amp; 프록시.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;프로토콜:&lt;/b&gt; 일반 DNS, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, 익명 릴레이.&lt;/li&gt;&lt;li&gt;&lt;b&gt;라우팅:&lt;/b&gt; 유연한 와일드카드 규칙, hosts 파일, 사용자 지정 작업 (프로세스, 차단, 우회, 로컬 IP).&lt;/li&gt;&lt;li&gt;&lt;b&gt;풀:&lt;/b&gt; 장애 조치, 라운드 로빈, 가장 빠른 서버 (최저 지연 시간), 무작위 전략.&lt;/li&gt;&lt;li&gt;&lt;b&gt;보안:&lt;/b&gt; 전체 DNSSEC AD 검증 &amp; 서명 검사, DNS 유출 방지 (다중 네트워크 연결 해석 억제), 시스템 DNS 듀얼 스택 리디렉션.&lt;/li&gt;&lt;li&gt;&lt;b&gt;공개 리졸버:&lt;/b&gt; 1,000개 이상의 공개 리졸버와 릴레이를 지원하는 실시간 저장소 탐색기.&lt;/li&gt;&lt;li&gt;&lt;b&gt;서비스:&lt;/b&gt; Windows 백그라운드 서비스 지원.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;기부 (BTC):&lt;/b&gt; &lt;a href=&quot;bitcoin:%1&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
 </context>
 <context>
@@ -1052,7 +1053,7 @@ Replace the current configuration?</source>
 <context>
     <name>PoolDialog</name>
     <message>
-        <location filename="../src/ui/PoolDialog.cpp" line="+16"/>
+        <location filename="../src/ui/PoolDialog.cpp" line="+18"/>
         <source>Add DNS Server Pool</source>
         <translation>DNS 서버 풀 추가</translation>
     </message>
@@ -1096,17 +1097,77 @@ Replace the current configuration?</source>
         <translation>전략:</translation>
     </message>
     <message>
-        <location line="+3"/>
         <source>Select member servers in this pool (top = highest priority):</source>
-        <translation>이 풀의 구성원 서버 선택 (위쪽일수록 우선순위가 높음):</translation>
+        <translation type="vanished">이 풀의 구성원 서버 선택 (위쪽일수록 우선순위가 높음):</translation>
     </message>
     <message>
-        <location line="+22"/>
+        <location line="+3"/>
+        <location line="+43"/>
+        <source>Pool member servers</source>
+        <translation>풀에 속한 서버</translation>
+    </message>
+    <message>
+        <location line="-37"/>
+        <source>Check the servers to include. For failover, the order below sets priority (top is tried first).</source>
+        <translation>포함할 서버를 체크하세요. 장애 조치 시 아래 순서가 우선순위를 결정하며 맨 위 서버부터 시도합니다.</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Find server:</source>
+        <translation>서버 찾기:</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Filter by server name or protocol…</source>
+        <translation>서버 이름 또는 프로토콜로 필터링…</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Filter pool member servers</source>
+        <translation>풀에 속한 서버 필터링</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Select all</source>
+        <translation>모두 선택</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Include every server in this pool</source>
+        <translation>이 풀에 모든 서버 포함</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Clear selection</source>
+        <translation>선택 해제</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Remove every server from this pool</source>
+        <translation>이 풀에서 모든 서버 제거</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Check a server to include it. Use Move Up and Move Down to change priority.</source>
+        <translation>포함할 서버를 체크하세요. 위로 이동 및 아래로 이동으로 우선순위를 변경할 수 있습니다.</translation>
+    </message>
+    <message>
+        <location line="+21"/>
         <source> (missing)</source>
         <translation> (누락됨)</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+4"/>
+        <source>%1 — %2</source>
+        <translation>%1 — %2</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>This pool member no longer exists in the server list.</source>
+        <translation>이 풀의 구성원이 서버 목록에 더 이상 없습니다.</translation>
+    </message>
+    <message>
+        <location line="+8"/>
         <source>Move Up</source>
         <translation>위로 이동</translation>
     </message>
@@ -1136,7 +1197,12 @@ Replace the current configuration?</source>
         <translation>선택한 풀 구성원을 아래로 이동</translation>
     </message>
     <message>
-        <location line="+48"/>
+        <location line="+46"/>
+        <source>%1 of %2 servers selected</source>
+        <translation>서버 %2개 중 %1개 선택됨</translation>
+    </message>
+    <message>
+        <location line="+34"/>
         <source>Invalid Name</source>
         <translation>잘못된 이름</translation>
     </message>
@@ -1159,7 +1225,7 @@ Replace the current configuration?</source>
 <context>
     <name>PublicResolversDialog</name>
     <message>
-        <location filename="../src/ui/PublicResolversDialog.cpp" line="+119"/>
+        <location filename="../src/ui/PublicResolversDialog.cpp" line="+122"/>
         <source>Create DNS Server Pool</source>
         <translation>DNS 서버 풀 만들기</translation>
     </message>
@@ -1170,7 +1236,7 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+26"/>
-        <location line="+203"/>
+        <location line="+210"/>
         <location line="+6"/>
         <location line="+42"/>
         <location line="+8"/>
@@ -1178,12 +1244,11 @@ Replace the current configuration?</source>
         <translation>공개 리졸버 &amp; 릴레이 브라우저</translation>
     </message>
     <message>
-        <location line="-243"/>
         <source>&lt;b&gt;Public DNS Resolvers &amp; Anonymized Relays&lt;/b&gt;&lt;br&gt;&lt;span style=&apos;color: #555;&apos;&gt;Loaded directly from official repositories: &lt;code&gt;public-resolvers.md&lt;/code&gt; &amp;amp; &lt;code&gt;relays.md&lt;/code&gt;. Select items to benchmark latency, import to your server list, or create multi-server pools.&lt;/span&gt;</source>
-        <translation>&lt;b&gt;공개 DNS 리졸버 &amp; 익명화 릴레이&lt;/b&gt;&lt;br&gt;&lt;span style=&apos;color: #555;&apos;&gt;공식 저장소에서 직접 불러왔습니다: &lt;code&gt;public-resolvers.md&lt;/code&gt; &amp;amp; &lt;code&gt;relays.md&lt;/code&gt;. 항목을 선택해 지연 시간을 측정하거나, 서버 목록으로 가져오거나, 여러 서버로 풀을 만드세요.&lt;/span&gt;</translation>
+        <translation type="vanished">&lt;b&gt;공개 DNS 리졸버 &amp; 익명화 릴레이&lt;/b&gt;&lt;br&gt;&lt;span style=&apos;color: #555;&apos;&gt;공식 저장소에서 직접 불러왔습니다: &lt;code&gt;public-resolvers.md&lt;/code&gt; &amp;amp; &lt;code&gt;relays.md&lt;/code&gt;. 항목을 선택해 지연 시간을 측정하거나, 서버 목록으로 가져오거나, 여러 서버로 풀을 만드세요.&lt;/span&gt;</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="-236"/>
         <source>Search:</source>
         <translation>검색:</translation>
     </message>
@@ -1246,7 +1311,17 @@ Replace the current configuration?</source>
         <translation>설명</translation>
     </message>
     <message>
-        <location line="+40"/>
+        <location line="+18"/>
+        <source>Public resolvers and relays</source>
+        <translation>공개 리졸버 및 릴레이</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Each complete row is selectable. Use Ctrl or Shift with clicks to select multiple rows; the name checkbox mirrors selection.</source>
+        <translation>행 전체를 선택할 수 있습니다. Ctrl 또는 Shift를 누른 채 클릭하면 여러 행을 선택할 수 있으며, 이름 옆 체크박스에 선택 상태가 표시됩니다.</translation>
+    </message>
+    <message>
+        <location line="+26"/>
         <source>Test Latency (Ping)</source>
         <translation>지연 시간 테스트 (핑)</translation>
     </message>
@@ -1303,19 +1378,19 @@ Replace the current configuration?</source>
         <translation>공개 리졸버를 불러오는 중 오류 발생</translation>
     </message>
     <message>
-        <location line="+167"/>
+        <location line="+168"/>
         <location line="+1"/>
         <location line="+1"/>
         <source>Yes</source>
         <translation>예</translation>
     </message>
     <message>
-        <location line="+24"/>
+        <location line="+32"/>
         <source>Showing %1 of %2 items (Total: %3 public resolvers, %4 relays)</source>
         <translation>전체 %2개 중 %1개 표시 중(공개 리졸버 %3개, 릴레이 %4개)</translation>
     </message>
     <message>
-        <location line="+100"/>
+        <location line="+87"/>
         <source>Not a resolver</source>
         <translation>리졸버가 아님</translation>
     </message>
@@ -1366,12 +1441,17 @@ Replace the current configuration?</source>
         <translation>서버 %2개와 &apos;fastest&apos; 전략으로 풀 &apos;%1&apos;을(를) 만들었습니다.</translation>
     </message>
     <message>
-        <location line="-495"/>
+        <location line="-497"/>
         <source>Import from File…</source>
         <translation>파일에서 가져오기…</translation>
     </message>
     <message>
-        <location line="+139"/>
+        <location line="-50"/>
+        <source>&lt;b&gt;Public DNS Resolvers &amp; Anonymized Relays&lt;/b&gt;&lt;br&gt;&lt;span style=&apos;color: #555;&apos;&gt;Loaded directly from official repositories: &lt;code&gt;public-resolvers.md&lt;/code&gt; &amp;amp; &lt;code&gt;relays.md&lt;/code&gt;. Click anywhere in a row (or use its checkbox) to select it. Use Ctrl/Shift-click for multiple rows, then benchmark, import, or create a pool.&lt;/span&gt;</source>
+        <translation>&lt;b&gt;공개 DNS 리졸버 &amp; 익명화 릴레이&lt;/b&gt;&lt;br&gt;&lt;span style=&apos;color: #555;&apos;&gt;공식 저장소에서 직접 불러왔습니다: &lt;code&gt;public-resolvers.md&lt;/code&gt; &amp;amp; &lt;code&gt;relays.md&lt;/code&gt;. 행의 아무 곳이나 체크박스를 클릭해서 선택하세요. Ctrl 또는 Shift를 누른 채 클릭하면 여러 행을 선택한 후 지연 시간을 측정하거나 서버를 가져오거나 풀을 만들 수 있습니다.&lt;/span&gt;</translation>
+    </message>
+    <message>
+        <location line="+195"/>
         <source>Resolver lists (*.md *.markdown *.csv *.txt);;All files (*)</source>
         <translation>리졸버 목록 (*.md *.markdown *.csv *.txt);;모든 파일 (*)</translation>
     </message>
@@ -1441,7 +1521,7 @@ Replace the current configuration?</source>
         <translation>닫기</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="-1335"/>
+        <location filename="../src/ui/MainWindow.cpp" line="-1315"/>
         <source>cannot open the Run registry key (error %1)</source>
         <translation>Run 레지스트리 키를 열 수 없습니다(오류 %1)</translation>
     </message>
@@ -2817,6 +2897,24 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <location line="+2"/>
         <source>Open Data Folder</source>
         <translation>데이터 폴더 열기</translation>
+    </message>
+</context>
+<context>
+    <name>StatusMetricsWidget</name>
+    <message>
+        <location filename="../src/ui/StatusMetricsWidget.cpp" line="+24"/>
+        <source>Live query metrics</source>
+        <translation>실시간 쿼리 통계</translation>
+    </message>
+    <message>
+        <location line="+16"/>
+        <source>Queries: %1   Blocked: %2   QPS: %3   Cache hit: %4%</source>
+        <translation>쿼리: %1   차단: %2   초당 쿼리: %3   캐시 적중률: %4%</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Q %1   B %2   %3/s   C %4%</source>
+        <translation>쿼리 %1   차단 %2   %3/초   캐시 %4%</translation>
     </message>
 </context>
 <context>

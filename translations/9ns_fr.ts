@@ -170,12 +170,12 @@
     </message>
     <message>
         <location line="+3"/>
-        <location line="+1005"/>
+        <location line="+985"/>
         <source>Saved</source>
         <translation>Enregistré</translation>
     </message>
     <message>
-        <location line="-994"/>
+        <location line="-974"/>
         <source>&amp;File</source>
         <translation>&amp;Fichier</translation>
     </message>
@@ -301,12 +301,12 @@
     </message>
     <message>
         <location line="+9"/>
-        <location line="+259"/>
+        <location line="+248"/>
         <source>Flush Cache</source>
         <translation>Vider le cache</translation>
     </message>
     <message>
-        <location line="-258"/>
+        <location line="-247"/>
         <source>Flush DNS Reply Cache</source>
         <translation>Vider le cache des réponses DNS</translation>
     </message>
@@ -346,13 +346,11 @@
         <translation>Navigation principale</translation>
     </message>
     <message>
-        <location line="+30"/>
-        <location line="+81"/>
         <source>Overview</source>
-        <translation>Vue d’ensemble</translation>
+        <translation type="vanished">Vue d’ensemble</translation>
     </message>
     <message>
-        <location line="-80"/>
+        <location line="+30"/>
         <source>Query Log</source>
         <translation>Journal des requêtes</translation>
     </message>
@@ -363,24 +361,23 @@
     </message>
     <message>
         <location line="+1"/>
-        <location line="+81"/>
+        <location line="+78"/>
         <source>Rules</source>
         <translation>Règles</translation>
     </message>
     <message>
-        <location line="-80"/>
-        <location line="+81"/>
+        <location line="-77"/>
+        <location line="+78"/>
         <source>Settings</source>
         <translation>Paramètres</translation>
     </message>
     <message>
-        <location line="-80"/>
+        <location line="-77"/>
         <source>System Log</source>
         <translation>Journal système</translation>
     </message>
     <message>
-        <location line="+56"/>
-        <location line="+2"/>
+        <location line="+57"/>
         <source>%1 ms</source>
         <translation>%1 ms</translation>
     </message>
@@ -390,7 +387,7 @@
         <translation>Échec</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+16"/>
         <source>Servers &amp;&amp; Pools</source>
         <translation>Serveurs &amp;&amp; pools</translation>
     </message>
@@ -400,13 +397,13 @@
         <translation>Rechercher dans le journal des requêtes</translation>
     </message>
     <message>
-        <location line="+69"/>
-        <location line="+395"/>
+        <location line="+62"/>
+        <location line="+387"/>
         <source>9NS - Stopped</source>
         <translation>9NS - Arrêté</translation>
     </message>
     <message>
-        <location line="-392"/>
+        <location line="-384"/>
         <source>Open Window</source>
         <translation>Ouvrir la fenêtre</translation>
     </message>
@@ -448,12 +445,12 @@ Des modifications de configuration ne sont pas enregistrées. Voulez-vous les en
     </message>
     <message>
         <location line="+8"/>
-        <location line="+568"/>
+        <location line="+559"/>
         <source>Could not save the configuration: %1</source>
         <translation>Impossible d’enregistrer la configuration : %1</translation>
     </message>
     <message>
-        <location line="-556"/>
+        <location line="-547"/>
         <source>Replace Configuration</source>
         <translation>Remplacer la configuration</translation>
     </message>
@@ -468,26 +465,26 @@ Remplacer la configuration actuelle ?</translation>
     </message>
     <message>
         <location line="+6"/>
-        <location line="+353"/>
+        <location line="+345"/>
         <source>Every upstream needs a name.</source>
         <translation>Chaque serveur amont doit avoir un nom.</translation>
     </message>
     <message>
-        <location line="-345"/>
+        <location line="-337"/>
         <location line="+45"/>
-        <location line="+305"/>
+        <location line="+297"/>
         <source>An upstream named &apos;%1&apos; already exists.</source>
         <translation>Un serveur amont nommé « %1 » existe déjà.</translation>
     </message>
     <message>
-        <location line="-344"/>
+        <location line="-336"/>
         <location line="+33"/>
-        <location line="+317"/>
+        <location line="+309"/>
         <source>A pool named &apos;%1&apos; already exists.</source>
         <translation>Un pool nommé « %1 » existe déjà.</translation>
     </message>
     <message>
-        <location line="-335"/>
+        <location line="-327"/>
         <source>The edited server is not usable: %1</source>
         <translation>Le serveur modifié n’est pas utilisable : %1</translation>
     </message>
@@ -507,7 +504,7 @@ Remplacer la configuration actuelle ?</translation>
         <translation>&lt;b&gt;Impossible de charger la configuration :&lt;/b&gt; %1&lt;br&gt;Les modifications, l’enregistrement et l’assistant de configuration sont désactivés jusqu’à résolution du problème.</translation>
     </message>
     <message>
-        <location line="+38"/>
+        <location line="+30"/>
         <source>[Pool] %1</source>
         <translation>[Pool] %1</translation>
     </message>
@@ -631,12 +628,12 @@ Remplacer la configuration actuelle ?</translation>
     </message>
     <message>
         <location line="+4"/>
-        <location line="+267"/>
+        <location line="+266"/>
         <source>Start Engine</source>
         <translation>Démarrer le moteur</translation>
     </message>
     <message>
-        <location line="-249"/>
+        <location line="-248"/>
         <source>○ Protection Stopped</source>
         <translation>○ Protection arrêtée</translation>
     </message>
@@ -656,23 +653,23 @@ Remplacer la configuration actuelle ?</translation>
     </message>
     <message>
         <location line="+6"/>
-        <location line="+60"/>
+        <location line="+59"/>
         <source>the default target</source>
         <translation>la cible par défaut</translation>
     </message>
     <message>
-        <location line="-57"/>
+        <location line="-56"/>
         <source>pool &apos;%1&apos;</source>
         <translation>pool &apos;%1&apos;</translation>
     </message>
     <message>
         <location line="+5"/>
-        <location line="+55"/>
+        <location line="+54"/>
         <source>rule &apos;%1&apos;</source>
         <translation>règle &apos;%1&apos;</translation>
     </message>
     <message>
-        <location line="-52"/>
+        <location line="-51"/>
         <source>Cannot delete upstream &apos;%1&apos; because it is used by %2.</source>
         <translation>Impossible de supprimer le serveur amont &apos;%1&apos;, car il est utilisé par %2.</translation>
     </message>
@@ -682,7 +679,7 @@ Remplacer la configuration actuelle ?</translation>
         <translation>Test en cours…</translation>
     </message>
     <message>
-        <location line="+42"/>
+        <location line="+41"/>
         <source>Cannot delete pool &apos;%1&apos; because it is used by %2.</source>
         <translation>Impossible de supprimer le pool « %1 », car il est utilisé par %2.</translation>
     </message>
@@ -939,8 +936,12 @@ Remplacer la configuration actuelle ?</translation>
     </message>
     <message>
         <location line="+2"/>
+        <source>&lt;h3&gt;9NS v1.2.4&lt;/h3&gt;&lt;p&gt;Modern Encrypted System DNS Client &amp; Proxy.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Protocols:&lt;/b&gt; Plain DNS, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, Anonymized Relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Routing:&lt;/b&gt; Flexible wildcard rules, hosts files, custom actions (Process, Block, Bypass, Local IP).&lt;/li&gt;&lt;li&gt;&lt;b&gt;Pools:&lt;/b&gt; Failover, Round Robin, Fastest (Lowest Latency), Random strategies.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Security:&lt;/b&gt; Full DNSSEC AD validation &amp; signature checks, DNS Leak Protection (multi-homed resolution suppression), System DNS dual-stack redirection.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Public Resolvers:&lt;/b&gt; Live repository browser supporting 1,000+ public resolvers and relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Service:&lt;/b&gt; Windows background service support.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Donate (BTC):&lt;/b&gt; &lt;a href=&quot;bitcoin:%1&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;</source>
+        <translation>&lt;h3&gt;9NS v1.2.4&lt;/h3&gt;&lt;p&gt;Client DNS système chiffré &amp; proxy modernes.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Protocoles :&lt;/b&gt; DNS classique, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, relais anonymisés.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Routage :&lt;/b&gt; Règles génériques flexibles, fichiers hosts, actions personnalisées (processus, bloquer, contourner, IP locale).&lt;/li&gt;&lt;li&gt;&lt;b&gt;Groupes :&lt;/b&gt; Stratégies de basculement, round-robin, serveur le plus rapide (latence la plus faible), aléatoire.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Sécurité :&lt;/b&gt; Validation DNSSEC AD complète &amp; vérification des signatures, protection contre les fuites DNS (suppression de la résolution multiréseau), redirection DNS système double pile.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Résolveurs publics :&lt;/b&gt; Navigateur de dépôts en temps réel prenant en charge plus de 1 000 résolveurs publics et relais.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Service :&lt;/b&gt; Prise en charge du service d’arrière-plan Windows.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Faire un don (BTC) :&lt;/b&gt; &lt;a href=&quot;bitcoin:%1&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;</translation>
+    </message>
+    <message>
         <source>&lt;h3&gt;9NS v1.2.3&lt;/h3&gt;&lt;p&gt;Modern Encrypted System DNS Client &amp; Proxy.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Protocols:&lt;/b&gt; Plain DNS, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, Anonymized Relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Routing:&lt;/b&gt; Flexible wildcard rules, hosts files, custom actions (Process, Block, Bypass, Local IP).&lt;/li&gt;&lt;li&gt;&lt;b&gt;Pools:&lt;/b&gt; Failover, Round Robin, Fastest (Lowest Latency), Random strategies.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Security:&lt;/b&gt; Full DNSSEC AD validation &amp; signature checks, DNS Leak Protection (multi-homed resolution suppression), System DNS dual-stack redirection.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Public Resolvers:&lt;/b&gt; Live repository browser supporting 1,000+ public resolvers and relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Service:&lt;/b&gt; Windows background service support.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Donate (BTC):&lt;/b&gt; &lt;a href=&quot;bitcoin:%1&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;</source>
-        <translation>&lt;h3&gt;9NS v1.2.3&lt;/h3&gt;&lt;p&gt;Client DNS système chiffré &amp; proxy modernes.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Protocoles :&lt;/b&gt; DNS classique, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, relais anonymisés.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Routage :&lt;/b&gt; Règles génériques flexibles, fichiers hosts, actions personnalisées (processus, bloquer, contourner, IP locale).&lt;/li&gt;&lt;li&gt;&lt;b&gt;Groupes :&lt;/b&gt; Stratégies de basculement, round-robin, serveur le plus rapide (latence la plus faible), aléatoire.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Sécurité :&lt;/b&gt; Validation DNSSEC AD complète &amp; vérification des signatures, protection contre les fuites DNS (suppression de la résolution multiréseau), redirection DNS système double pile.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Résolveurs publics :&lt;/b&gt; Navigateur de dépôts en temps réel prenant en charge plus de 1 000 résolveurs publics et relais.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Service :&lt;/b&gt; Prise en charge du service d’arrière-plan Windows.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Faire un don (BTC) :&lt;/b&gt; &lt;a href=&quot;bitcoin:%1&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;</translation>
+        <translation type="vanished">&lt;h3&gt;9NS v1.2.3&lt;/h3&gt;&lt;p&gt;Client DNS système chiffré &amp; proxy modernes.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Protocoles :&lt;/b&gt; DNS classique, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, relais anonymisés.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Routage :&lt;/b&gt; Règles génériques flexibles, fichiers hosts, actions personnalisées (processus, bloquer, contourner, IP locale).&lt;/li&gt;&lt;li&gt;&lt;b&gt;Groupes :&lt;/b&gt; Stratégies de basculement, round-robin, serveur le plus rapide (latence la plus faible), aléatoire.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Sécurité :&lt;/b&gt; Validation DNSSEC AD complète &amp; vérification des signatures, protection contre les fuites DNS (suppression de la résolution multiréseau), redirection DNS système double pile.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Résolveurs publics :&lt;/b&gt; Navigateur de dépôts en temps réel prenant en charge plus de 1 000 résolveurs publics et relais.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Service :&lt;/b&gt; Prise en charge du service d’arrière-plan Windows.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Faire un don (BTC) :&lt;/b&gt; &lt;a href=&quot;bitcoin:%1&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
 </context>
 <context>
@@ -1052,7 +1053,7 @@ Remplacer la configuration actuelle ?</translation>
 <context>
     <name>PoolDialog</name>
     <message>
-        <location filename="../src/ui/PoolDialog.cpp" line="+16"/>
+        <location filename="../src/ui/PoolDialog.cpp" line="+18"/>
         <source>Add DNS Server Pool</source>
         <translation>Ajouter un groupe de serveurs DNS</translation>
     </message>
@@ -1096,17 +1097,77 @@ Remplacer la configuration actuelle ?</translation>
         <translation>Stratégie :</translation>
     </message>
     <message>
-        <location line="+3"/>
         <source>Select member servers in this pool (top = highest priority):</source>
-        <translation>Sélectionnez les serveurs membres de ce pool (le premier a la priorité la plus élevée) :</translation>
+        <translation type="vanished">Sélectionnez les serveurs membres de ce pool (le premier a la priorité la plus élevée) :</translation>
     </message>
     <message>
-        <location line="+22"/>
+        <location line="+3"/>
+        <location line="+43"/>
+        <source>Pool member servers</source>
+        <translation>Serveurs du groupe</translation>
+    </message>
+    <message>
+        <location line="-37"/>
+        <source>Check the servers to include. For failover, the order below sets priority (top is tried first).</source>
+        <translation>Cochez les serveurs à inclure. En cas de basculement, l’ordre ci-dessous détermine la priorité : le premier serveur de la liste est essayé en premier.</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Find server:</source>
+        <translation>Rechercher un serveur :</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Filter by server name or protocol…</source>
+        <translation>Filtrer par nom de serveur ou protocole…</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Filter pool member servers</source>
+        <translation>Filtrer les serveurs du groupe</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Select all</source>
+        <translation>Tout sélectionner</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Include every server in this pool</source>
+        <translation>Inclure tous les serveurs dans ce groupe</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Clear selection</source>
+        <translation>Effacer la sélection</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Remove every server from this pool</source>
+        <translation>Retirer tous les serveurs de ce groupe</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Check a server to include it. Use Move Up and Move Down to change priority.</source>
+        <translation>Cochez un serveur pour l’inclure. Utilisez Monter et Descendre pour modifier la priorité.</translation>
+    </message>
+    <message>
+        <location line="+21"/>
         <source> (missing)</source>
         <translation> (manquant)</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+4"/>
+        <source>%1 — %2</source>
+        <translation>%1 — %2</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>This pool member no longer exists in the server list.</source>
+        <translation>Ce membre du groupe ne figure plus dans la liste des serveurs.</translation>
+    </message>
+    <message>
+        <location line="+8"/>
         <source>Move Up</source>
         <translation>Monter</translation>
     </message>
@@ -1136,7 +1197,12 @@ Remplacer la configuration actuelle ?</translation>
         <translation>Déplacer le membre sélectionné du pool vers le bas</translation>
     </message>
     <message>
-        <location line="+48"/>
+        <location line="+46"/>
+        <source>%1 of %2 servers selected</source>
+        <translation>Serveurs sélectionnés : %1 sur %2</translation>
+    </message>
+    <message>
+        <location line="+34"/>
         <source>Invalid Name</source>
         <translation>Nom invalide</translation>
     </message>
@@ -1159,7 +1225,7 @@ Remplacer la configuration actuelle ?</translation>
 <context>
     <name>PublicResolversDialog</name>
     <message>
-        <location filename="../src/ui/PublicResolversDialog.cpp" line="+119"/>
+        <location filename="../src/ui/PublicResolversDialog.cpp" line="+122"/>
         <source>Create DNS Server Pool</source>
         <translation>Créer un pool de serveurs DNS</translation>
     </message>
@@ -1170,7 +1236,7 @@ Remplacer la configuration actuelle ?</translation>
     </message>
     <message>
         <location line="+26"/>
-        <location line="+203"/>
+        <location line="+210"/>
         <location line="+6"/>
         <location line="+42"/>
         <location line="+8"/>
@@ -1178,12 +1244,11 @@ Remplacer la configuration actuelle ?</translation>
         <translation>&amp;Navigateur de résolveurs et relais publics</translation>
     </message>
     <message>
-        <location line="-243"/>
         <source>&lt;b&gt;Public DNS Resolvers &amp; Anonymized Relays&lt;/b&gt;&lt;br&gt;&lt;span style=&apos;color: #555;&apos;&gt;Loaded directly from official repositories: &lt;code&gt;public-resolvers.md&lt;/code&gt; &amp;amp; &lt;code&gt;relays.md&lt;/code&gt;. Select items to benchmark latency, import to your server list, or create multi-server pools.&lt;/span&gt;</source>
-        <translation>&lt;b&gt;Résolveurs DNS publics &amp; relais anonymisés&lt;/b&gt;&lt;br&gt;&lt;span style=&apos;color: #555;&apos;&gt;Chargés directement depuis les dépôts officiels : &lt;code&gt;public-resolvers.md&lt;/code&gt; &amp;amp; &lt;code&gt;relays.md&lt;/code&gt;. Sélectionnez des éléments pour mesurer la latence, les importer dans votre liste de serveurs ou créer des pools multi-serveurs.&lt;/span&gt;</translation>
+        <translation type="vanished">&lt;b&gt;Résolveurs DNS publics &amp; relais anonymisés&lt;/b&gt;&lt;br&gt;&lt;span style=&apos;color: #555;&apos;&gt;Chargés directement depuis les dépôts officiels : &lt;code&gt;public-resolvers.md&lt;/code&gt; &amp;amp; &lt;code&gt;relays.md&lt;/code&gt;. Sélectionnez des éléments pour mesurer la latence, les importer dans votre liste de serveurs ou créer des pools multi-serveurs.&lt;/span&gt;</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="-236"/>
         <source>Search:</source>
         <translation>Rechercher :</translation>
     </message>
@@ -1246,7 +1311,17 @@ Remplacer la configuration actuelle ?</translation>
         <translation>Description</translation>
     </message>
     <message>
-        <location line="+40"/>
+        <location line="+18"/>
+        <source>Public resolvers and relays</source>
+        <translation>Résolveurs publics et relais</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Each complete row is selectable. Use Ctrl or Shift with clicks to select multiple rows; the name checkbox mirrors selection.</source>
+        <translation>La ligne entière est sélectionnable. Cliquez en maintenant Ctrl ou Maj pour sélectionner plusieurs lignes ; la case à côté du nom reflète la sélection.</translation>
+    </message>
+    <message>
+        <location line="+26"/>
         <source>Test Latency (Ping)</source>
         <translation>Tester la latence (ping)</translation>
     </message>
@@ -1303,19 +1378,19 @@ Remplacer la configuration actuelle ?</translation>
         <translation>Erreur lors du chargement des résolveurs publics</translation>
     </message>
     <message>
-        <location line="+167"/>
+        <location line="+168"/>
         <location line="+1"/>
         <location line="+1"/>
         <source>Yes</source>
         <translation>Oui</translation>
     </message>
     <message>
-        <location line="+24"/>
+        <location line="+32"/>
         <source>Showing %1 of %2 items (Total: %3 public resolvers, %4 relays)</source>
         <translation>Affichage de %1 éléments sur %2 (total : %3 résolveurs publics, %4 relais)</translation>
     </message>
     <message>
-        <location line="+100"/>
+        <location line="+87"/>
         <source>Not a resolver</source>
         <translation>Ce n’est pas un résolveur</translation>
     </message>
@@ -1366,12 +1441,17 @@ Remplacer la configuration actuelle ?</translation>
         <translation>Pool &apos;%1&apos; créé avec %2 serveurs et la stratégie « le plus rapide ».</translation>
     </message>
     <message>
-        <location line="-495"/>
+        <location line="-497"/>
         <source>Import from File…</source>
         <translation>Importer depuis un fichier…</translation>
     </message>
     <message>
-        <location line="+139"/>
+        <location line="-50"/>
+        <source>&lt;b&gt;Public DNS Resolvers &amp; Anonymized Relays&lt;/b&gt;&lt;br&gt;&lt;span style=&apos;color: #555;&apos;&gt;Loaded directly from official repositories: &lt;code&gt;public-resolvers.md&lt;/code&gt; &amp;amp; &lt;code&gt;relays.md&lt;/code&gt;. Click anywhere in a row (or use its checkbox) to select it. Use Ctrl/Shift-click for multiple rows, then benchmark, import, or create a pool.&lt;/span&gt;</source>
+        <translation>&lt;b&gt;Résolveurs DNS publics &amp; relais anonymisés&lt;/b&gt;&lt;br&gt;&lt;span style=&apos;color: #555;&apos;&gt;Chargés directement depuis les dépôts officiels : &lt;code&gt;public-resolvers.md&lt;/code&gt; &amp;amp; &lt;code&gt;relays.md&lt;/code&gt;. Cliquez n’importe où sur une ligne ou sur sa case pour la sélectionner. Cliquez en maintenant Ctrl ou Maj pour sélectionner plusieurs lignes, puis mesurez la latence, importez les serveurs ou créez un groupe.&lt;/span&gt;</translation>
+    </message>
+    <message>
+        <location line="+195"/>
         <source>Resolver lists (*.md *.markdown *.csv *.txt);;All files (*)</source>
         <translation>Listes de résolveurs (*.md *.markdown *.csv *.txt);;Tous les fichiers (*)</translation>
     </message>
@@ -1441,7 +1521,7 @@ Remplacer la configuration actuelle ?</translation>
         <translation>Fermer</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="-1335"/>
+        <location filename="../src/ui/MainWindow.cpp" line="-1315"/>
         <source>cannot open the Run registry key (error %1)</source>
         <translation>impossible d’ouvrir la clé de registre Run (erreur %1)</translation>
     </message>
@@ -2817,6 +2897,24 @@ Exemples : *.example.com, *.corp.lan, tracker.*, *</translation>
         <location line="+2"/>
         <source>Open Data Folder</source>
         <translation>Ouvrir le dossier de données</translation>
+    </message>
+</context>
+<context>
+    <name>StatusMetricsWidget</name>
+    <message>
+        <location filename="../src/ui/StatusMetricsWidget.cpp" line="+24"/>
+        <source>Live query metrics</source>
+        <translation>Statistiques des requêtes en direct</translation>
+    </message>
+    <message>
+        <location line="+16"/>
+        <source>Queries: %1   Blocked: %2   QPS: %3   Cache hit: %4%</source>
+        <translation>Requêtes : %1   Bloquées : %2   Requêtes/s : %3   Taux d’accès au cache : %4 %</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Q %1   B %2   %3/s   C %4%</source>
+        <translation>R %1   B %2   %3/s   Cache %4 %</translation>
     </message>
 </context>
 <context>

@@ -2,6 +2,8 @@
 
 #include <QComboBox>
 #include <QDialogButtonBox>
+#include <QAbstractItemView>
+#include <QFont>
 #include <QFormLayout>
 #include <QHBoxLayout>
 #include <QLabel>
@@ -14,7 +16,7 @@
 PoolDialog::PoolDialog(PoolConfig& pool, const std::vector<UpstreamConfig>& availableUpstreams, QWidget* parent)
     : QDialog(parent), pool_(pool), upstreams_(availableUpstreams) {
     setWindowTitle(pool_.name.empty() ? tr("Add DNS Server Pool") : tr("Edit DNS Server Pool"));
-    resize(420, 380);
+    resize(560, 500);
     buildUi();
 }
 
@@ -40,11 +42,55 @@ void PoolDialog::buildUi() {
     form->addRow(tr("Strategy:"), strategyCombo_);
     root->addLayout(form);
 
-    root->addWidget(new QLabel(tr("Select member servers in this pool (top = highest priority):"), this));
+    auto* memberHeading = new QLabel(tr("Pool member servers"), this);
+    QFont headingFont = memberHeading->font();
+    headingFont.setBold(true);
+    memberHeading->setFont(headingFont);
+    root->addWidget(memberHeading);
+    auto* memberHelp = new QLabel(
+        tr("Check the servers to include. For failover, the order below sets priority (top is tried first)."), this);
+    memberHelp->setWordWrap(true);
+    root->addWidget(memberHelp);
+
+    auto* searchRow = new QHBoxLayout();
+    auto* searchLabel = new QLabel(tr("Find server:"), this);
+    serverSearch_ = new QLineEdit(this);
+    serverSearch_->setObjectName(QStringLiteral("poolServerSearch"));
+    serverSearch_->setPlaceholderText(tr("Filter by server name or protocol…"));
+    serverSearch_->setClearButtonEnabled(true);
+    serverSearch_->setAccessibleName(tr("Filter pool member servers"));
+    searchLabel->setBuddy(serverSearch_);
+    connect(serverSearch_, &QLineEdit::textChanged, this, &PoolDialog::filterServers);
+    searchRow->addWidget(searchLabel);
+    searchRow->addWidget(serverSearch_, 1);
+    root->addLayout(searchRow);
+
+    auto* selectionRow = new QHBoxLayout();
+    auto* selectAllButton = new QPushButton(tr("Select all"), this);
+    selectAllButton->setObjectName(QStringLiteral("poolSelectAllServers"));
+    selectAllButton->setToolTip(tr("Include every server in this pool"));
+    connect(selectAllButton, &QPushButton::clicked, this, &PoolDialog::selectAllServers);
+    auto* clearSelectionButton = new QPushButton(tr("Clear selection"), this);
+    clearSelectionButton->setObjectName(QStringLiteral("poolClearServerSelection"));
+    clearSelectionButton->setToolTip(tr("Remove every server from this pool"));
+    connect(clearSelectionButton, &QPushButton::clicked, this, &PoolDialog::clearServerSelection);
+    selectionSummary_ = new QLabel(this);
+    selectionSummary_->setObjectName(QStringLiteral("poolSelectionSummary"));
+    selectionRow->addWidget(selectAllButton);
+    selectionRow->addWidget(clearSelectionButton);
+    selectionRow->addStretch(1);
+    selectionRow->addWidget(selectionSummary_);
+    root->addLayout(selectionRow);
 
     auto* listRow = new QHBoxLayout();
     serverList_ = new QListWidget(this);
     serverList_->setObjectName(QStringLiteral("poolServerList"));
+    serverList_->setAccessibleName(tr("Pool member servers"));
+    serverList_->setAccessibleDescription(
+        tr("Check a server to include it. Use Move Up and Move Down to change priority."));
+    serverList_->setAlternatingRowColors(true);
+    serverList_->setUniformItemSizes(true);
+    serverList_->setSelectionMode(QAbstractItemView::SingleSelection);
 
     // Members keep their saved priority order at the top of the list so that
     // saving without touching anything cannot reorder the pool. Members whose
@@ -64,6 +110,10 @@ void PoolDialog::buildUi() {
         } else {
             item->setText(QString::fromStdString(name) + tr(" (missing)"));
         }
+        item->setFlags(Qt::ItemIsEnabled | Qt::ItemIsSelectable | Qt::ItemIsUserCheckable);
+        item->setToolTip(up != upstreams_.end()
+                             ? tr("%1 — %2").arg(QString::fromStdString(name), QString::fromStdString(up->type))
+                             : tr("This pool member no longer exists in the server list."));
         item->setCheckState(std::find(pool_.servers.begin(), pool_.servers.end(), name) != pool_.servers.end()
                                 ? Qt::Checked
                                 : Qt::Unchecked);
@@ -86,6 +136,7 @@ void PoolDialog::buildUi() {
     moveCol->addStretch(1);
     listRow->addLayout(moveCol);
     root->addLayout(listRow);
+    connect(serverList_, &QListWidget::itemChanged, this, &PoolDialog::updateSelectionSummary);
 
     auto* buttonBox = new QDialogButtonBox(QDialogButtonBox::Save | QDialogButtonBox::Cancel, this);
     connect(buttonBox, &QDialogButtonBox::accepted, this, &PoolDialog::onSaveClicked);
@@ -95,6 +146,37 @@ void PoolDialog::buildUi() {
         updateMoveButtonState();
     });
     updateMoveButtonState();
+    updateSelectionSummary();
+}
+
+void PoolDialog::filterServers(const QString& query) {
+    const QString needle = query.trimmed();
+    for (int row = 0; row < serverList_->count(); ++row) {
+        auto* item = serverList_->item(row);
+        item->setHidden(!item->text().contains(needle, Qt::CaseInsensitive));
+    }
+}
+
+void PoolDialog::selectAllServers() {
+    for (int row = 0; row < serverList_->count(); ++row) {
+        serverList_->item(row)->setCheckState(Qt::Checked);
+    }
+    updateSelectionSummary();
+}
+
+void PoolDialog::clearServerSelection() {
+    for (int row = 0; row < serverList_->count(); ++row) {
+        serverList_->item(row)->setCheckState(Qt::Unchecked);
+    }
+    updateSelectionSummary();
+}
+
+void PoolDialog::updateSelectionSummary() {
+    int selected = 0;
+    for (int row = 0; row < serverList_->count(); ++row) {
+        if (serverList_->item(row)->checkState() == Qt::Checked) ++selected;
+    }
+    selectionSummary_->setText(tr("%1 of %2 servers selected").arg(selected).arg(serverList_->count()));
 }
 
 void PoolDialog::onMoveUp() {

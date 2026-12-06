@@ -64,7 +64,7 @@ private:
     void onLoadFinished(quint64 generation, std::vector<PublicDnsItem> items, const std::string& error);
     void populateTable();
     std::vector<int> selectedItemIndices() const;
-    // Resolves an index in allItems_ to a visible row, or -1 if filtered out.
+    // Returns the visible row for a catalog index, or -1 if it is filtered out.
     int rowForItem(int itemIndex) const;
 
     Config& config_;

@@ -129,6 +129,7 @@ set_tests_properties(test_querydetails PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=o
 add_executable(test_settingspages test_settingspages.cpp
     ${CMAKE_SOURCE_DIR}/src/ui/Localization.cpp
     ${CMAKE_SOURCE_DIR}/src/ui/PoolDialog.cpp
+    ${CMAKE_SOURCE_DIR}/src/ui/StatusMetricsWidget.cpp
     ${CMAKE_SOURCE_DIR}/src/ui/Theme.cpp
     ${CMAKE_SOURCE_DIR}/src/ui/pages/OverviewPage.cpp
     ${CMAKE_SOURCE_DIR}/src/ui/pages/RulesPage.cpp
@@ -317,6 +318,8 @@ target_include_directories(test_setupsecurity PRIVATE ${CMAKE_SOURCE_DIR}/src)
 target_compile_definitions(test_setupsecurity PRIVATE UNICODE _UNICODE NOMINMAX)
 target_link_libraries(test_setupsecurity PRIVATE Qt6::Test)
 add_test(NAME test_setupsecurity COMMAND test_setupsecurity)
+
+# Native error domain/category mapping and preservation of diagnostic codes.
 add_executable(test_runtimeerror test_runtimeerror.cpp
     ${CMAKE_SOURCE_DIR}/src/core/RuntimeError.cpp
 )

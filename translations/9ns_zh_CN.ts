@@ -170,12 +170,12 @@
     </message>
     <message>
         <location line="+3"/>
-        <location line="+1005"/>
+        <location line="+985"/>
         <source>Saved</source>
         <translation>已保存</translation>
     </message>
     <message>
-        <location line="-994"/>
+        <location line="-974"/>
         <source>&amp;File</source>
         <translation>&amp;文件</translation>
     </message>
@@ -301,12 +301,12 @@
     </message>
     <message>
         <location line="+9"/>
-        <location line="+259"/>
+        <location line="+248"/>
         <source>Flush Cache</source>
         <translation>清空缓存</translation>
     </message>
     <message>
-        <location line="-258"/>
+        <location line="-247"/>
         <source>Flush DNS Reply Cache</source>
         <translation>清空 DNS 回复缓存</translation>
     </message>
@@ -346,13 +346,11 @@
         <translation>主导航</translation>
     </message>
     <message>
-        <location line="+30"/>
-        <location line="+81"/>
         <source>Overview</source>
-        <translation>概览</translation>
+        <translation type="vanished">概览</translation>
     </message>
     <message>
-        <location line="-80"/>
+        <location line="+30"/>
         <source>Query Log</source>
         <translation>查询日志</translation>
     </message>
@@ -363,24 +361,23 @@
     </message>
     <message>
         <location line="+1"/>
-        <location line="+81"/>
+        <location line="+78"/>
         <source>Rules</source>
         <translation>规则</translation>
     </message>
     <message>
-        <location line="-80"/>
-        <location line="+81"/>
+        <location line="-77"/>
+        <location line="+78"/>
         <source>Settings</source>
         <translation>设置</translation>
     </message>
     <message>
-        <location line="-80"/>
+        <location line="-77"/>
         <source>System Log</source>
         <translation>系统日志</translation>
     </message>
     <message>
-        <location line="+56"/>
-        <location line="+2"/>
+        <location line="+57"/>
         <source>%1 ms</source>
         <translation>%1 毫秒</translation>
     </message>
@@ -390,7 +387,7 @@
         <translation>失败</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+16"/>
         <source>Servers &amp;&amp; Pools</source>
         <translation>服务器 &amp;&amp; 池</translation>
     </message>
@@ -400,13 +397,13 @@
         <translation>在查询日志中查找</translation>
     </message>
     <message>
-        <location line="+69"/>
-        <location line="+395"/>
+        <location line="+62"/>
+        <location line="+387"/>
         <source>9NS - Stopped</source>
         <translation>9NS - 已停止</translation>
     </message>
     <message>
-        <location line="-392"/>
+        <location line="-384"/>
         <source>Open Window</source>
         <translation>打开窗口</translation>
     </message>
@@ -448,12 +445,12 @@ You have unsaved configuration changes. Save them before continuing?</source>
     </message>
     <message>
         <location line="+8"/>
-        <location line="+568"/>
+        <location line="+559"/>
         <source>Could not save the configuration: %1</source>
         <translation>无法保存配置：%1</translation>
     </message>
     <message>
-        <location line="-556"/>
+        <location line="-547"/>
         <source>Replace Configuration</source>
         <translation>替换配置</translation>
     </message>
@@ -468,26 +465,26 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+6"/>
-        <location line="+353"/>
+        <location line="+345"/>
         <source>Every upstream needs a name.</source>
         <translation>每个上游服务器都需要名称。</translation>
     </message>
     <message>
-        <location line="-345"/>
+        <location line="-337"/>
         <location line="+45"/>
-        <location line="+305"/>
+        <location line="+297"/>
         <source>An upstream named &apos;%1&apos; already exists.</source>
         <translation>名为“%1”的上游服务器已存在。</translation>
     </message>
     <message>
-        <location line="-344"/>
+        <location line="-336"/>
         <location line="+33"/>
-        <location line="+317"/>
+        <location line="+309"/>
         <source>A pool named &apos;%1&apos; already exists.</source>
         <translation>名为“%1”的服务器池已存在。</translation>
     </message>
     <message>
-        <location line="-335"/>
+        <location line="-327"/>
         <source>The edited server is not usable: %1</source>
         <translation>编辑后的服务器不可用：%1</translation>
     </message>
@@ -507,7 +504,7 @@ Replace the current configuration?</source>
         <translation>&lt;b&gt;无法加载配置：&lt;/b&gt; %1&lt;br&gt;在解决此问题之前，配置修改、保存和设置向导均已禁用。</translation>
     </message>
     <message>
-        <location line="+38"/>
+        <location line="+30"/>
         <source>[Pool] %1</source>
         <translation>[服务器池] %1</translation>
     </message>
@@ -631,12 +628,12 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+4"/>
-        <location line="+267"/>
+        <location line="+266"/>
         <source>Start Engine</source>
         <translation>启动引擎</translation>
     </message>
     <message>
-        <location line="-249"/>
+        <location line="-248"/>
         <source>○ Protection Stopped</source>
         <translation>○ 防护已停止</translation>
     </message>
@@ -656,23 +653,23 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+6"/>
-        <location line="+60"/>
+        <location line="+59"/>
         <source>the default target</source>
         <translation>默认目标</translation>
     </message>
     <message>
-        <location line="-57"/>
+        <location line="-56"/>
         <source>pool &apos;%1&apos;</source>
         <translation>池“%1”</translation>
     </message>
     <message>
         <location line="+5"/>
-        <location line="+55"/>
+        <location line="+54"/>
         <source>rule &apos;%1&apos;</source>
         <translation>规则“%1”</translation>
     </message>
     <message>
-        <location line="-52"/>
+        <location line="-51"/>
         <source>Cannot delete upstream &apos;%1&apos; because it is used by %2.</source>
         <translation>无法删除上游“%1”，因为%2正在使用它。</translation>
     </message>
@@ -682,7 +679,7 @@ Replace the current configuration?</source>
         <translation>正在测试…</translation>
     </message>
     <message>
-        <location line="+42"/>
+        <location line="+41"/>
         <source>Cannot delete pool &apos;%1&apos; because it is used by %2.</source>
         <translation>无法删除池“%1”，因为%2正在使用它。</translation>
     </message>
@@ -939,8 +936,12 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+2"/>
+        <source>&lt;h3&gt;9NS v1.2.4&lt;/h3&gt;&lt;p&gt;Modern Encrypted System DNS Client &amp; Proxy.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Protocols:&lt;/b&gt; Plain DNS, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, Anonymized Relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Routing:&lt;/b&gt; Flexible wildcard rules, hosts files, custom actions (Process, Block, Bypass, Local IP).&lt;/li&gt;&lt;li&gt;&lt;b&gt;Pools:&lt;/b&gt; Failover, Round Robin, Fastest (Lowest Latency), Random strategies.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Security:&lt;/b&gt; Full DNSSEC AD validation &amp; signature checks, DNS Leak Protection (multi-homed resolution suppression), System DNS dual-stack redirection.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Public Resolvers:&lt;/b&gt; Live repository browser supporting 1,000+ public resolvers and relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Service:&lt;/b&gt; Windows background service support.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Donate (BTC):&lt;/b&gt; &lt;a href=&quot;bitcoin:%1&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;</source>
+        <translation>&lt;h3&gt;9NS v1.2.4&lt;/h3&gt;&lt;p&gt;现代化加密系统 DNS 客户端 &amp; 代理。&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;协议：&lt;/b&gt;普通 DNS、DNS over HTTPS (DoH / HTTP/2)、DNS over TLS (DoT)、DNS over QUIC (DoQ)、Oblivious DoH (ODoH)、DNSCrypt v2、匿名中继。&lt;/li&gt;&lt;li&gt;&lt;b&gt;路由：&lt;/b&gt;灵活的通配符规则、hosts 文件、自定义操作（进程、屏蔽、绕过、本地 IP）。&lt;/li&gt;&lt;li&gt;&lt;b&gt;服务器池：&lt;/b&gt;故障转移、轮询、最快（最低延迟）、随机策略。&lt;/li&gt;&lt;li&gt;&lt;b&gt;安全性：&lt;/b&gt;完整的 DNSSEC AD 验证 &amp; 签名检查、DNS 泄漏防护（抑制多宿主解析）、系统 DNS 双栈重定向。&lt;/li&gt;&lt;li&gt;&lt;b&gt;公共解析器：&lt;/b&gt;实时仓库浏览器，支持 1,000+ 个公共解析器和中继。&lt;/li&gt;&lt;li&gt;&lt;b&gt;服务：&lt;/b&gt;支持 Windows 后台服务。&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;捐赠 (BTC)：&lt;/b&gt; &lt;a href=&quot;bitcoin:%1&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;</translation>
+    </message>
+    <message>
         <source>&lt;h3&gt;9NS v1.2.3&lt;/h3&gt;&lt;p&gt;Modern Encrypted System DNS Client &amp; Proxy.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Protocols:&lt;/b&gt; Plain DNS, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, Anonymized Relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Routing:&lt;/b&gt; Flexible wildcard rules, hosts files, custom actions (Process, Block, Bypass, Local IP).&lt;/li&gt;&lt;li&gt;&lt;b&gt;Pools:&lt;/b&gt; Failover, Round Robin, Fastest (Lowest Latency), Random strategies.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Security:&lt;/b&gt; Full DNSSEC AD validation &amp; signature checks, DNS Leak Protection (multi-homed resolution suppression), System DNS dual-stack redirection.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Public Resolvers:&lt;/b&gt; Live repository browser supporting 1,000+ public resolvers and relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Service:&lt;/b&gt; Windows background service support.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Donate (BTC):&lt;/b&gt; &lt;a href=&quot;bitcoin:%1&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;</source>
-        <translation>&lt;h3&gt;9NS v1.2.3&lt;/h3&gt;&lt;p&gt;现代化加密系统 DNS 客户端 &amp; 代理。&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;协议：&lt;/b&gt;普通 DNS、DNS over HTTPS (DoH / HTTP/2)、DNS over TLS (DoT)、DNS over QUIC (DoQ)、Oblivious DoH (ODoH)、DNSCrypt v2、匿名中继。&lt;/li&gt;&lt;li&gt;&lt;b&gt;路由：&lt;/b&gt;灵活的通配符规则、hosts 文件、自定义操作（进程、屏蔽、绕过、本地 IP）。&lt;/li&gt;&lt;li&gt;&lt;b&gt;服务器池：&lt;/b&gt;故障转移、轮询、最快（最低延迟）、随机策略。&lt;/li&gt;&lt;li&gt;&lt;b&gt;安全性：&lt;/b&gt;完整的 DNSSEC AD 验证 &amp; 签名检查、DNS 泄漏防护（抑制多宿主解析）、系统 DNS 双栈重定向。&lt;/li&gt;&lt;li&gt;&lt;b&gt;公共解析器：&lt;/b&gt;实时仓库浏览器，支持 1,000+ 个公共解析器和中继。&lt;/li&gt;&lt;li&gt;&lt;b&gt;服务：&lt;/b&gt;支持 Windows 后台服务。&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;捐赠 (BTC)：&lt;/b&gt; &lt;a href=&quot;bitcoin:%1&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;</translation>
+        <translation type="vanished">&lt;h3&gt;9NS v1.2.3&lt;/h3&gt;&lt;p&gt;现代化加密系统 DNS 客户端 &amp; 代理。&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;协议：&lt;/b&gt;普通 DNS、DNS over HTTPS (DoH / HTTP/2)、DNS over TLS (DoT)、DNS over QUIC (DoQ)、Oblivious DoH (ODoH)、DNSCrypt v2、匿名中继。&lt;/li&gt;&lt;li&gt;&lt;b&gt;路由：&lt;/b&gt;灵活的通配符规则、hosts 文件、自定义操作（进程、屏蔽、绕过、本地 IP）。&lt;/li&gt;&lt;li&gt;&lt;b&gt;服务器池：&lt;/b&gt;故障转移、轮询、最快（最低延迟）、随机策略。&lt;/li&gt;&lt;li&gt;&lt;b&gt;安全性：&lt;/b&gt;完整的 DNSSEC AD 验证 &amp; 签名检查、DNS 泄漏防护（抑制多宿主解析）、系统 DNS 双栈重定向。&lt;/li&gt;&lt;li&gt;&lt;b&gt;公共解析器：&lt;/b&gt;实时仓库浏览器，支持 1,000+ 个公共解析器和中继。&lt;/li&gt;&lt;li&gt;&lt;b&gt;服务：&lt;/b&gt;支持 Windows 后台服务。&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;捐赠 (BTC)：&lt;/b&gt; &lt;a href=&quot;bitcoin:%1&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
 </context>
 <context>
@@ -1052,7 +1053,7 @@ Replace the current configuration?</source>
 <context>
     <name>PoolDialog</name>
     <message>
-        <location filename="../src/ui/PoolDialog.cpp" line="+16"/>
+        <location filename="../src/ui/PoolDialog.cpp" line="+18"/>
         <source>Add DNS Server Pool</source>
         <translation>添加 DNS 服务器池</translation>
     </message>
@@ -1096,17 +1097,77 @@ Replace the current configuration?</source>
         <translation>策略：</translation>
     </message>
     <message>
-        <location line="+3"/>
         <source>Select member servers in this pool (top = highest priority):</source>
-        <translation>选择此池中的成员服务器（顶部优先级最高）：</translation>
+        <translation type="vanished">选择此池中的成员服务器（顶部优先级最高）：</translation>
     </message>
     <message>
-        <location line="+22"/>
+        <location line="+3"/>
+        <location line="+43"/>
+        <source>Pool member servers</source>
+        <translation>服务器池成员</translation>
+    </message>
+    <message>
+        <location line="-37"/>
+        <source>Check the servers to include. For failover, the order below sets priority (top is tried first).</source>
+        <translation>勾选要加入的服务器。故障转移时，下方的排列顺序决定优先级，最上方的服务器会最先尝试。</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Find server:</source>
+        <translation>查找服务器：</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Filter by server name or protocol…</source>
+        <translation>按服务器名称或协议筛选…</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Filter pool member servers</source>
+        <translation>筛选服务器池成员</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Select all</source>
+        <translation>全选</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Include every server in this pool</source>
+        <translation>将所有服务器加入此池</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Clear selection</source>
+        <translation>清除选择</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Remove every server from this pool</source>
+        <translation>从此池移除所有服务器</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Check a server to include it. Use Move Up and Move Down to change priority.</source>
+        <translation>勾选服务器即可加入。使用“上移”和“下移”调整优先级。</translation>
+    </message>
+    <message>
+        <location line="+21"/>
         <source> (missing)</source>
         <translation>（缺失）</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+4"/>
+        <source>%1 — %2</source>
+        <translation>%1 — %2</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>This pool member no longer exists in the server list.</source>
+        <translation>此池成员已不在服务器列表中。</translation>
+    </message>
+    <message>
+        <location line="+8"/>
         <source>Move Up</source>
         <translation>上移</translation>
     </message>
@@ -1136,7 +1197,12 @@ Replace the current configuration?</source>
         <translation>将所选池成员下移</translation>
     </message>
     <message>
-        <location line="+48"/>
+        <location line="+46"/>
+        <source>%1 of %2 servers selected</source>
+        <translation>已选择 %1 台服务器，共 %2 台</translation>
+    </message>
+    <message>
+        <location line="+34"/>
         <source>Invalid Name</source>
         <translation>名称无效</translation>
     </message>
@@ -1159,7 +1225,7 @@ Replace the current configuration?</source>
 <context>
     <name>PublicResolversDialog</name>
     <message>
-        <location filename="../src/ui/PublicResolversDialog.cpp" line="+119"/>
+        <location filename="../src/ui/PublicResolversDialog.cpp" line="+122"/>
         <source>Create DNS Server Pool</source>
         <translation>创建 DNS 服务器池</translation>
     </message>
@@ -1170,7 +1236,7 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+26"/>
-        <location line="+203"/>
+        <location line="+210"/>
         <location line="+6"/>
         <location line="+42"/>
         <location line="+8"/>
@@ -1178,12 +1244,11 @@ Replace the current configuration?</source>
         <translation>公共解析器 &amp; 中继浏览器</translation>
     </message>
     <message>
-        <location line="-243"/>
         <source>&lt;b&gt;Public DNS Resolvers &amp; Anonymized Relays&lt;/b&gt;&lt;br&gt;&lt;span style=&apos;color: #555;&apos;&gt;Loaded directly from official repositories: &lt;code&gt;public-resolvers.md&lt;/code&gt; &amp;amp; &lt;code&gt;relays.md&lt;/code&gt;. Select items to benchmark latency, import to your server list, or create multi-server pools.&lt;/span&gt;</source>
-        <translation>&lt;b&gt;公共 DNS 解析器 &amp; 匿名中继&lt;/b&gt;&lt;br&gt;&lt;span style=&apos;color: #555;&apos;&gt;直接从官方仓库加载：&lt;code&gt;public-resolvers.md&lt;/code&gt; &amp;amp; &lt;code&gt;relays.md&lt;/code&gt;。选择项目以测试延迟、导入到服务器列表，或创建多服务器池。&lt;/span&gt;</translation>
+        <translation type="vanished">&lt;b&gt;公共 DNS 解析器 &amp; 匿名中继&lt;/b&gt;&lt;br&gt;&lt;span style=&apos;color: #555;&apos;&gt;直接从官方仓库加载：&lt;code&gt;public-resolvers.md&lt;/code&gt; &amp;amp; &lt;code&gt;relays.md&lt;/code&gt;。选择项目以测试延迟、导入到服务器列表，或创建多服务器池。&lt;/span&gt;</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="-236"/>
         <source>Search:</source>
         <translation>搜索：</translation>
     </message>
@@ -1246,7 +1311,17 @@ Replace the current configuration?</source>
         <translation>描述</translation>
     </message>
     <message>
-        <location line="+40"/>
+        <location line="+18"/>
+        <source>Public resolvers and relays</source>
+        <translation>公共解析器和中继</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Each complete row is selectable. Use Ctrl or Shift with clicks to select multiple rows; the name checkbox mirrors selection.</source>
+        <translation>可以选择整行。按住 Ctrl 或 Shift 单击可选择多行；名称旁的复选框会同步显示选中状态。</translation>
+    </message>
+    <message>
+        <location line="+26"/>
         <source>Test Latency (Ping)</source>
         <translation>测试延迟（Ping）</translation>
     </message>
@@ -1303,19 +1378,19 @@ Replace the current configuration?</source>
         <translation>加载公共解析器时出错</translation>
     </message>
     <message>
-        <location line="+167"/>
+        <location line="+168"/>
         <location line="+1"/>
         <location line="+1"/>
         <source>Yes</source>
         <translation>是</translation>
     </message>
     <message>
-        <location line="+24"/>
+        <location line="+32"/>
         <source>Showing %1 of %2 items (Total: %3 public resolvers, %4 relays)</source>
         <translation>显示 %1 / %2 项（共 %3 个公共解析器，%4 个中继）</translation>
     </message>
     <message>
-        <location line="+100"/>
+        <location line="+87"/>
         <source>Not a resolver</source>
         <translation>不是解析器</translation>
     </message>
@@ -1366,12 +1441,17 @@ Replace the current configuration?</source>
         <translation>已创建池“%1”，包含 %2 个服务器，采用“最快”策略。</translation>
     </message>
     <message>
-        <location line="-495"/>
+        <location line="-497"/>
         <source>Import from File…</source>
         <translation>从文件导入…</translation>
     </message>
     <message>
-        <location line="+139"/>
+        <location line="-50"/>
+        <source>&lt;b&gt;Public DNS Resolvers &amp; Anonymized Relays&lt;/b&gt;&lt;br&gt;&lt;span style=&apos;color: #555;&apos;&gt;Loaded directly from official repositories: &lt;code&gt;public-resolvers.md&lt;/code&gt; &amp;amp; &lt;code&gt;relays.md&lt;/code&gt;. Click anywhere in a row (or use its checkbox) to select it. Use Ctrl/Shift-click for multiple rows, then benchmark, import, or create a pool.&lt;/span&gt;</source>
+        <translation>&lt;b&gt;公共 DNS 解析器 &amp; 匿名中继&lt;/b&gt;&lt;br&gt;&lt;span style=&apos;color: #555;&apos;&gt;直接从官方仓库加载：&lt;code&gt;public-resolvers.md&lt;/code&gt; &amp;amp; &lt;code&gt;relays.md&lt;/code&gt;。点击行中的任意位置或复选框即可选中。按住 Ctrl 或 Shift 单击可选中多行，然后测试延迟、导入服务器或创建服务器池。&lt;/span&gt;</translation>
+    </message>
+    <message>
+        <location line="+195"/>
         <source>Resolver lists (*.md *.markdown *.csv *.txt);;All files (*)</source>
         <translation>解析器列表 (*.md *.markdown *.csv *.txt);;所有文件 (*)</translation>
     </message>
@@ -1441,7 +1521,7 @@ Replace the current configuration?</source>
         <translation>关闭</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="-1335"/>
+        <location filename="../src/ui/MainWindow.cpp" line="-1315"/>
         <source>cannot open the Run registry key (error %1)</source>
         <translation>无法打开 Run 注册表项（错误 %1）</translation>
     </message>
@@ -2817,6 +2897,24 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <location line="+2"/>
         <source>Open Data Folder</source>
         <translation>打开数据文件夹</translation>
+    </message>
+</context>
+<context>
+    <name>StatusMetricsWidget</name>
+    <message>
+        <location filename="../src/ui/StatusMetricsWidget.cpp" line="+24"/>
+        <source>Live query metrics</source>
+        <translation>实时查询统计</translation>
+    </message>
+    <message>
+        <location line="+16"/>
+        <source>Queries: %1   Blocked: %2   QPS: %3   Cache hit: %4%</source>
+        <translation>查询：%1   已拦截：%2   每秒查询：%3   缓存命中率：%4%</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Q %1   B %2   %3/s   C %4%</source>
+        <translation>查 %1   拦 %2   %3/秒   缓存 %4%</translation>
     </message>
 </context>
 <context>

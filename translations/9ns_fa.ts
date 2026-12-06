@@ -170,12 +170,12 @@
     </message>
     <message>
         <location line="+3"/>
-        <location line="+1005"/>
+        <location line="+985"/>
         <source>Saved</source>
         <translation>ذخیره شد</translation>
     </message>
     <message>
-        <location line="-994"/>
+        <location line="-974"/>
         <source>&amp;File</source>
         <translation>&amp;فایل</translation>
     </message>
@@ -301,12 +301,12 @@
     </message>
     <message>
         <location line="+9"/>
-        <location line="+259"/>
+        <location line="+248"/>
         <source>Flush Cache</source>
         <translation>فلاش کش</translation>
     </message>
     <message>
-        <location line="-258"/>
+        <location line="-247"/>
         <source>Flush DNS Reply Cache</source>
         <translation>فلاش DNS پاسخ کش</translation>
     </message>
@@ -346,13 +346,11 @@
         <translation>ناوبری اولیه</translation>
     </message>
     <message>
-        <location line="+30"/>
-        <location line="+81"/>
         <source>Overview</source>
-        <translation>نمای کلی</translation>
+        <translation type="vanished">نمای کلی</translation>
     </message>
     <message>
-        <location line="-80"/>
+        <location line="+30"/>
         <source>Query Log</source>
         <translation>گزارش پرس و جو</translation>
     </message>
@@ -363,24 +361,23 @@
     </message>
     <message>
         <location line="+1"/>
-        <location line="+81"/>
+        <location line="+78"/>
         <source>Rules</source>
         <translation>قوانین</translation>
     </message>
     <message>
-        <location line="-80"/>
-        <location line="+81"/>
+        <location line="-77"/>
+        <location line="+78"/>
         <source>Settings</source>
         <translation>تنظیمات</translation>
     </message>
     <message>
-        <location line="-80"/>
+        <location line="-77"/>
         <source>System Log</source>
         <translation>گزارش سیستم</translation>
     </message>
     <message>
-        <location line="+56"/>
-        <location line="+2"/>
+        <location line="+57"/>
         <source>%1 ms</source>
         <translation>%1 ms</translation>
     </message>
@@ -390,7 +387,7 @@
         <translation>شکست خورد</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+16"/>
         <source>Servers &amp;&amp; Pools</source>
         <translation>سرورها &amp;&amp; استخرها</translation>
     </message>
@@ -400,13 +397,13 @@
         <translation>در Query Log پیدا کنید</translation>
     </message>
     <message>
-        <location line="+69"/>
-        <location line="+395"/>
+        <location line="+62"/>
+        <location line="+387"/>
         <source>9NS - Stopped</source>
         <translation>9NS - متوقف شد</translation>
     </message>
     <message>
-        <location line="-392"/>
+        <location line="-384"/>
         <source>Open Window</source>
         <translation>پنجره را باز کنید</translation>
     </message>
@@ -448,12 +445,12 @@ You have unsaved configuration changes. Save them before continuing?</source>
     </message>
     <message>
         <location line="+8"/>
-        <location line="+568"/>
+        <location line="+559"/>
         <source>Could not save the configuration: %1</source>
         <translation>پیکربندی ذخیره نشد: %1</translation>
     </message>
     <message>
-        <location line="-556"/>
+        <location line="-547"/>
         <source>Replace Configuration</source>
         <translation>پیکربندی را جایگزین کنید</translation>
     </message>
@@ -468,26 +465,26 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+6"/>
-        <location line="+353"/>
+        <location line="+345"/>
         <source>Every upstream needs a name.</source>
         <translation>هر بالادستی نیاز به یک نام دارد.</translation>
     </message>
     <message>
-        <location line="-345"/>
+        <location line="-337"/>
         <location line="+45"/>
-        <location line="+305"/>
+        <location line="+297"/>
         <source>An upstream named &apos;%1&apos; already exists.</source>
         <translation>بالادستی به نام%1&apos; &apos;در حال حاضر وجود دارد.</translation>
     </message>
     <message>
-        <location line="-344"/>
+        <location line="-336"/>
         <location line="+33"/>
-        <location line="+317"/>
+        <location line="+309"/>
         <source>A pool named &apos;%1&apos; already exists.</source>
         <translation>استخری به نام%1&apos;&apos; در حال حاضر وجود دارد.</translation>
     </message>
     <message>
-        <location line="-335"/>
+        <location line="-327"/>
         <source>The edited server is not usable: %1</source>
         <translation>سرور ویرایش شده قابل استفاده نیست: %1</translation>
     </message>
@@ -507,7 +504,7 @@ Replace the current configuration?</source>
         <translation>&lt;b&gt;پیکربندی بارگیری نشد:&lt;/b&gt; %1&lt;br&gt;تا زمان رفع این مشکل, تغییرات، ذخیره‌سازی و جادوگر راه‌اندازی غیرفعال هستند.</translation>
     </message>
     <message>
-        <location line="+38"/>
+        <location line="+30"/>
         <source>[Pool] %1</source>
         <translation>[استخر] %1</translation>
     </message>
@@ -631,12 +628,12 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+4"/>
-        <location line="+267"/>
+        <location line="+266"/>
         <source>Start Engine</source>
         <translation>موتور را راه اندازی کنید</translation>
     </message>
     <message>
-        <location line="-249"/>
+        <location line="-248"/>
         <source>○ Protection Stopped</source>
         <translation>○ حفاظت متوقف شد</translation>
     </message>
@@ -656,23 +653,23 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+6"/>
-        <location line="+60"/>
+        <location line="+59"/>
         <source>the default target</source>
         <translation>هدف پیش فرض</translation>
     </message>
     <message>
-        <location line="-57"/>
+        <location line="-56"/>
         <source>pool &apos;%1&apos;</source>
         <translation>استخر%1&apos;&apos;</translation>
     </message>
     <message>
         <location line="+5"/>
-        <location line="+55"/>
+        <location line="+54"/>
         <source>rule &apos;%1&apos;</source>
         <translation>قانون%1&apos;&apos;</translation>
     </message>
     <message>
-        <location line="-52"/>
+        <location line="-51"/>
         <source>Cannot delete upstream &apos;%1&apos; because it is used by %2.</source>
         <translation>نمی توان بالادستی را حذف &apos;کرد%1زیرا&apos; از آن استفاده می شود %2.</translation>
     </message>
@@ -682,7 +679,7 @@ Replace the current configuration?</source>
         <translation>تست…</translation>
     </message>
     <message>
-        <location line="+42"/>
+        <location line="+41"/>
         <source>Cannot delete pool &apos;%1&apos; because it is used by %2.</source>
         <translation>استخر حذف نمی شود%1زیرا&apos;&apos; از آن استفاده می شود %2.</translation>
     </message>
@@ -939,8 +936,12 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+2"/>
+        <source>&lt;h3&gt;9NS v1.2.4&lt;/h3&gt;&lt;p&gt;Modern Encrypted System DNS Client &amp; Proxy.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Protocols:&lt;/b&gt; Plain DNS, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, Anonymized Relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Routing:&lt;/b&gt; Flexible wildcard rules, hosts files, custom actions (Process, Block, Bypass, Local IP).&lt;/li&gt;&lt;li&gt;&lt;b&gt;Pools:&lt;/b&gt; Failover, Round Robin, Fastest (Lowest Latency), Random strategies.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Security:&lt;/b&gt; Full DNSSEC AD validation &amp; signature checks, DNS Leak Protection (multi-homed resolution suppression), System DNS dual-stack redirection.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Public Resolvers:&lt;/b&gt; Live repository browser supporting 1,000+ public resolvers and relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Service:&lt;/b&gt; Windows background service support.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Donate (BTC):&lt;/b&gt; &lt;a href=&quot;bitcoin:%1&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;</source>
+        <translation>&lt;h3&gt;9NS v1.2.4&lt;/h3&gt;&lt;p&gt;کلاینت مدرن DNS رمزگذاری‌شدهٔ سیستم &amp; پروکسی.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;پروتکل‌ها:&lt;/b&gt; Plain DNS, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, رله‌های ناشناس.&lt;/li&gt;&lt;li&gt;&lt;b&gt;مسیریابی:&lt;/b&gt; قوانین wildcard انعطاف‌پذیر, فایل‌های hosts, عملیات سفارشی (پردازش, مسدودسازی, دور زدن, IP محلی).&lt;/li&gt;&lt;li&gt;&lt;b&gt;استخرها:&lt;/b&gt; Failover, Round Robin, سریع‌ترین (کمترین تأخیر), راهبردهای تصادفی.&lt;/li&gt;&lt;li&gt;&lt;b&gt;امنیت:&lt;/b&gt; اعتبارسنجی کامل DNSSEC AD &amp; بررسی امضا, محافظت در برابر نشت DNS -(جلوگیری از وضوح چندمسیره), تغییر مسیر -دوپشته‌ای DNS سیستم.&lt;/li&gt;&lt;li&gt;&lt;b&gt;حل‌کننده‌های عمومی:&lt;/b&gt; مرورگر زندهٔ مخازن با پشتیبانی از بیش از+ 1,000 حل‌کنندهٔ عمومی و رله.&lt;/li&gt;&lt;li&gt;&lt;b&gt;سرویس:&lt;/b&gt; پشتیبانی از سرویس پس‌زمینهٔ Windows.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;اهدا (BTC):&lt;/b&gt; &lt;a href=&quot;bitcoin:%1&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;</translation>
+    </message>
+    <message>
         <source>&lt;h3&gt;9NS v1.2.3&lt;/h3&gt;&lt;p&gt;Modern Encrypted System DNS Client &amp; Proxy.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Protocols:&lt;/b&gt; Plain DNS, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, Anonymized Relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Routing:&lt;/b&gt; Flexible wildcard rules, hosts files, custom actions (Process, Block, Bypass, Local IP).&lt;/li&gt;&lt;li&gt;&lt;b&gt;Pools:&lt;/b&gt; Failover, Round Robin, Fastest (Lowest Latency), Random strategies.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Security:&lt;/b&gt; Full DNSSEC AD validation &amp; signature checks, DNS Leak Protection (multi-homed resolution suppression), System DNS dual-stack redirection.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Public Resolvers:&lt;/b&gt; Live repository browser supporting 1,000+ public resolvers and relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Service:&lt;/b&gt; Windows background service support.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Donate (BTC):&lt;/b&gt; &lt;a href=&quot;bitcoin:%1&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;</source>
-        <translation>&lt;h3&gt;9NS v1.2.3&lt;/h3&gt;&lt;p&gt;کلاینت مدرن DNS رمزگذاری‌شدهٔ سیستم &amp; پروکسی.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;پروتکل‌ها:&lt;/b&gt; Plain DNS, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, رله‌های ناشناس.&lt;/li&gt;&lt;li&gt;&lt;b&gt;مسیریابی:&lt;/b&gt; قوانین wildcard انعطاف‌پذیر, فایل‌های hosts, عملیات سفارشی (پردازش, مسدودسازی, دور زدن, IP محلی).&lt;/li&gt;&lt;li&gt;&lt;b&gt;استخرها:&lt;/b&gt; Failover, Round Robin, سریع‌ترین (کمترین تأخیر), راهبردهای تصادفی.&lt;/li&gt;&lt;li&gt;&lt;b&gt;امنیت:&lt;/b&gt; اعتبارسنجی کامل DNSSEC AD &amp; بررسی امضا, محافظت در برابر نشت DNS -(جلوگیری از وضوح چندمسیره), تغییر مسیر -دوپشته‌ای DNS سیستم.&lt;/li&gt;&lt;li&gt;&lt;b&gt;حل‌کننده‌های عمومی:&lt;/b&gt; مرورگر زندهٔ مخازن با پشتیبانی از بیش از+ 1,000 حل‌کنندهٔ عمومی و رله.&lt;/li&gt;&lt;li&gt;&lt;b&gt;سرویس:&lt;/b&gt; پشتیبانی از سرویس پس‌زمینهٔ Windows.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;اهدا (BTC):&lt;/b&gt; &lt;a href=&quot;bitcoin:%1&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;</translation>
+        <translation type="vanished">&lt;h3&gt;9NS v1.2.3&lt;/h3&gt;&lt;p&gt;کلاینت مدرن DNS رمزگذاری‌شدهٔ سیستم &amp; پروکسی.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;پروتکل‌ها:&lt;/b&gt; Plain DNS, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, رله‌های ناشناس.&lt;/li&gt;&lt;li&gt;&lt;b&gt;مسیریابی:&lt;/b&gt; قوانین wildcard انعطاف‌پذیر, فایل‌های hosts, عملیات سفارشی (پردازش, مسدودسازی, دور زدن, IP محلی).&lt;/li&gt;&lt;li&gt;&lt;b&gt;استخرها:&lt;/b&gt; Failover, Round Robin, سریع‌ترین (کمترین تأخیر), راهبردهای تصادفی.&lt;/li&gt;&lt;li&gt;&lt;b&gt;امنیت:&lt;/b&gt; اعتبارسنجی کامل DNSSEC AD &amp; بررسی امضا, محافظت در برابر نشت DNS -(جلوگیری از وضوح چندمسیره), تغییر مسیر -دوپشته‌ای DNS سیستم.&lt;/li&gt;&lt;li&gt;&lt;b&gt;حل‌کننده‌های عمومی:&lt;/b&gt; مرورگر زندهٔ مخازن با پشتیبانی از بیش از+ 1,000 حل‌کنندهٔ عمومی و رله.&lt;/li&gt;&lt;li&gt;&lt;b&gt;سرویس:&lt;/b&gt; پشتیبانی از سرویس پس‌زمینهٔ Windows.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;اهدا (BTC):&lt;/b&gt; &lt;a href=&quot;bitcoin:%1&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
 </context>
 <context>
@@ -1052,7 +1053,7 @@ Replace the current configuration?</source>
 <context>
     <name>PoolDialog</name>
     <message>
-        <location filename="../src/ui/PoolDialog.cpp" line="+16"/>
+        <location filename="../src/ui/PoolDialog.cpp" line="+18"/>
         <source>Add DNS Server Pool</source>
         <translation>اضافه کنید DNS استخر سرور</translation>
     </message>
@@ -1096,17 +1097,77 @@ Replace the current configuration?</source>
         <translation>استراتژی:</translation>
     </message>
     <message>
-        <location line="+3"/>
         <source>Select member servers in this pool (top = highest priority):</source>
-        <translation>سرورهای عضو را در این مجموعه انتخاب کنید (بالا = بالاترین اولویت):</translation>
+        <translation type="vanished">سرورهای عضو را در این مجموعه انتخاب کنید (بالا = بالاترین اولویت):</translation>
     </message>
     <message>
-        <location line="+22"/>
+        <location line="+3"/>
+        <location line="+43"/>
+        <source>Pool member servers</source>
+        <translation>سرورهای عضو گروه</translation>
+    </message>
+    <message>
+        <location line="-37"/>
+        <source>Check the servers to include. For failover, the order below sets priority (top is tried first).</source>
+        <translation>سرورهایی را که می‌خواهید اضافه شوند علامت بزنید. در حالت جایگزینی هنگام خرابی، ترتیب زیر اولویت را مشخص می‌کند و سرور بالایی ابتدا امتحان می‌شود.</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Find server:</source>
+        <translation>یافتن سرور:</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Filter by server name or protocol…</source>
+        <translation>فیلتر بر اساس نام سرور یا پروتکل…</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Filter pool member servers</source>
+        <translation>فیلتر سرورهای عضو گروه</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Select all</source>
+        <translation>انتخاب همه</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Include every server in this pool</source>
+        <translation>افزودن همهٔ سرورها به این گروه</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Clear selection</source>
+        <translation>لغو انتخاب</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Remove every server from this pool</source>
+        <translation>حذف همهٔ سرورها از این گروه</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Check a server to include it. Use Move Up and Move Down to change priority.</source>
+        <translation>برای افزودن سرور، کادر آن را علامت بزنید. برای تغییر اولویت از انتقال به بالا یا پایین استفاده کنید.</translation>
+    </message>
+    <message>
+        <location line="+21"/>
         <source> (missing)</source>
         <translation> (مفقود شده)</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+4"/>
+        <source>%1 — %2</source>
+        <translation>%1 — %2</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>This pool member no longer exists in the server list.</source>
+        <translation>این عضو گروه دیگر در فهرست سرورها وجود ندارد.</translation>
+    </message>
+    <message>
+        <location line="+8"/>
         <source>Move Up</source>
         <translation>حرکت به بالا</translation>
     </message>
@@ -1136,7 +1197,12 @@ Replace the current configuration?</source>
         <translation>عضو استخر انتخابی را به پایین منتقل کنید</translation>
     </message>
     <message>
-        <location line="+48"/>
+        <location line="+46"/>
+        <source>%1 of %2 servers selected</source>
+        <translation>%1 سرور از %2 سرور انتخاب شده است</translation>
+    </message>
+    <message>
+        <location line="+34"/>
         <source>Invalid Name</source>
         <translation>نام نامعتبر</translation>
     </message>
@@ -1159,7 +1225,7 @@ Replace the current configuration?</source>
 <context>
     <name>PublicResolversDialog</name>
     <message>
-        <location filename="../src/ui/PublicResolversDialog.cpp" line="+119"/>
+        <location filename="../src/ui/PublicResolversDialog.cpp" line="+122"/>
         <source>Create DNS Server Pool</source>
         <translation>ایجاد کنید DNS استخر سرور</translation>
     </message>
@@ -1170,7 +1236,7 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+26"/>
-        <location line="+203"/>
+        <location line="+210"/>
         <location line="+6"/>
         <location line="+42"/>
         <location line="+8"/>
@@ -1178,12 +1244,11 @@ Replace the current configuration?</source>
         <translation>حل کننده های عمومی &amp; مرورگر Relays</translation>
     </message>
     <message>
-        <location line="-243"/>
         <source>&lt;b&gt;Public DNS Resolvers &amp; Anonymized Relays&lt;/b&gt;&lt;br&gt;&lt;span style=&apos;color: #555;&apos;&gt;Loaded directly from official repositories: &lt;code&gt;public-resolvers.md&lt;/code&gt; &amp;amp; &lt;code&gt;relays.md&lt;/code&gt;. Select items to benchmark latency, import to your server list, or create multi-server pools.&lt;/span&gt;</source>
-        <translation>&lt;b&gt;حل‌کننده‌های عمومی DNS &amp; رله‌های ناشناس&lt;/b&gt;&lt;br&gt;&lt;span style=&apos;color: #555;&apos;&gt;مستقیماً از مخازن رسمی بارگیری شده‌اند: &lt;code&gt;public-resolvers.md&lt;/code&gt; &amp;amp; &lt;code&gt;relays.md&lt;/code&gt;. برای سنجش تأخیر, افزودن به فهرست سرورها یا ایجاد استخرهای چندسروره, موارد را- انتخاب کنید.&lt;/span&gt;</translation>
+        <translation type="vanished">&lt;b&gt;حل‌کننده‌های عمومی DNS &amp; رله‌های ناشناس&lt;/b&gt;&lt;br&gt;&lt;span style=&apos;color: #555;&apos;&gt;مستقیماً از مخازن رسمی بارگیری شده‌اند: &lt;code&gt;public-resolvers.md&lt;/code&gt; &amp;amp; &lt;code&gt;relays.md&lt;/code&gt;. برای سنجش تأخیر, افزودن به فهرست سرورها یا ایجاد استخرهای چندسروره, موارد را- انتخاب کنید.&lt;/span&gt;</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="-236"/>
         <source>Search:</source>
         <translation>جستجو:</translation>
     </message>
@@ -1246,7 +1311,17 @@ Replace the current configuration?</source>
         <translation>توضیحات</translation>
     </message>
     <message>
-        <location line="+40"/>
+        <location line="+18"/>
+        <source>Public resolvers and relays</source>
+        <translation>حل‌کننده‌های عمومی و رله‌ها</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Each complete row is selectable. Use Ctrl or Shift with clicks to select multiple rows; the name checkbox mirrors selection.</source>
+        <translation>تمام ردیف قابل انتخاب است. برای چند ردیف با نگه داشتن Ctrl یا Shift کلیک کنید؛ کادر کنار نام وضعیت انتخاب را نشان می‌دهد.</translation>
+    </message>
+    <message>
+        <location line="+26"/>
         <source>Test Latency (Ping)</source>
         <translation>تأخیر تست (پینگ)</translation>
     </message>
@@ -1303,19 +1378,19 @@ Replace the current configuration?</source>
         <translation>خطا در بارگیری حل کننده های عمومی</translation>
     </message>
     <message>
-        <location line="+167"/>
+        <location line="+168"/>
         <location line="+1"/>
         <location line="+1"/>
         <source>Yes</source>
         <translation>بله</translation>
     </message>
     <message>
-        <location line="+24"/>
+        <location line="+32"/>
         <source>Showing %1 of %2 items (Total: %3 public resolvers, %4 relays)</source>
         <translation>در حال نمایش %1 از %2 موارد (مجموع: %3 حل کننده های عمومی, %4 رله)</translation>
     </message>
     <message>
-        <location line="+100"/>
+        <location line="+87"/>
         <source>Not a resolver</source>
         <translation>حل کننده نیست</translation>
     </message>
@@ -1366,12 +1441,17 @@ Replace the current configuration?</source>
         <translation>&apos;استخر%1ایجاد&apos; شده با %2 سرورها و &apos;سریعترین&apos; استراتژی.</translation>
     </message>
     <message>
-        <location line="-495"/>
+        <location line="-497"/>
         <source>Import from File…</source>
         <translation>وارد کردن از فایل…</translation>
     </message>
     <message>
-        <location line="+139"/>
+        <location line="-50"/>
+        <source>&lt;b&gt;Public DNS Resolvers &amp; Anonymized Relays&lt;/b&gt;&lt;br&gt;&lt;span style=&apos;color: #555;&apos;&gt;Loaded directly from official repositories: &lt;code&gt;public-resolvers.md&lt;/code&gt; &amp;amp; &lt;code&gt;relays.md&lt;/code&gt;. Click anywhere in a row (or use its checkbox) to select it. Use Ctrl/Shift-click for multiple rows, then benchmark, import, or create a pool.&lt;/span&gt;</source>
+        <translation>&lt;b&gt;حل‌کننده‌های عمومی DNS &amp; رله‌های ناشناس&lt;/b&gt;&lt;br&gt;&lt;span style=&apos;color: #555;&apos;&gt;مستقیماً از مخازن رسمی بارگیری شده‌اند: &lt;code&gt;public-resolvers.md&lt;/code&gt; &amp;amp; &lt;code&gt;relays.md&lt;/code&gt;. برای انتخاب ردیف، روی هر جای آن یا کادر کنارش کلیک کنید. برای انتخاب چند ردیف، Ctrl یا Shift را نگه دارید و کلیک کنید؛ سپس تأخیر را بسنجید، سرورها را وارد کنید یا گروهی بسازید.&lt;/span&gt;</translation>
+    </message>
+    <message>
+        <location line="+195"/>
         <source>Resolver lists (*.md *.markdown *.csv *.txt);;All files (*)</source>
         <translation>فهرست‌های حل‌کننده (*.md *.markdown *.csv *.txt);;همه فایل‌ها (*)</translation>
     </message>
@@ -1441,7 +1521,7 @@ Replace the current configuration?</source>
         <translation>بستن</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="-1335"/>
+        <location filename="../src/ui/MainWindow.cpp" line="-1315"/>
         <source>cannot open the Run registry key (error %1)</source>
         <translation>نمی تواند کلید Run رجیستری را باز کند (خطا %1)</translation>
     </message>
@@ -2817,6 +2897,24 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <location line="+2"/>
         <source>Open Data Folder</source>
         <translation>پوشه داده را باز کنید</translation>
+    </message>
+</context>
+<context>
+    <name>StatusMetricsWidget</name>
+    <message>
+        <location filename="../src/ui/StatusMetricsWidget.cpp" line="+24"/>
+        <source>Live query metrics</source>
+        <translation>آمار زندهٔ پرس‌وجوها</translation>
+    </message>
+    <message>
+        <location line="+16"/>
+        <source>Queries: %1   Blocked: %2   QPS: %3   Cache hit: %4%</source>
+        <translation>پرس‌وجو: %1   مسدودشده: %2   پرس‌وجو/ث: %3   نرخ اصابت کش: %4٪</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Q %1   B %2   %3/s   C %4%</source>
+        <translation>پرس‌وجو %1   مسدود %2   %3/ث   کش %4٪</translation>
     </message>
 </context>
 <context>

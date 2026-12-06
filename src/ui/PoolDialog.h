@@ -27,8 +27,10 @@ inline std::vector<std::string> poolMemberListOrder(const std::vector<std::strin
 #if __has_include(<QDialog>)
 
 #include <QDialog>
+#include <QString>
 
 class QComboBox;
+class QLabel;
 class QLineEdit;
 class QListWidget;
 class QPushButton;
@@ -45,6 +47,10 @@ private slots:
     void onSaveClicked();
     void onMoveUp();
     void onMoveDown();
+    void filterServers(const QString& query);
+    void selectAllServers();
+    void clearServerSelection();
+    void updateSelectionSummary();
 
 private:
     void buildUi();
@@ -55,7 +61,9 @@ private:
 
     QLineEdit* nameEdit_ = nullptr;
     QComboBox* strategyCombo_ = nullptr;
+    QLineEdit* serverSearch_ = nullptr;
     QListWidget* serverList_ = nullptr;
+    QLabel* selectionSummary_ = nullptr;
     QPushButton* moveUpBtn_ = nullptr;
     QPushButton* moveDownBtn_ = nullptr;
 };

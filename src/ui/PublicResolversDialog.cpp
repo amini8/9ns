@@ -57,7 +57,10 @@ QString literalToolTip(const QString& text) {
 
 class LatencyTableWidgetItem final : public QTableWidgetItem {
 public:
-    using QTableWidgetItem::QTableWidgetItem;
+    LatencyTableWidgetItem() { setFlags(Qt::ItemIsEnabled | Qt::ItemIsSelectable); }
+    explicit LatencyTableWidgetItem(const QString& text) : QTableWidgetItem(text) {
+        setFlags(Qt::ItemIsEnabled | Qt::ItemIsSelectable);
+    }
 
     bool operator<(const QTableWidgetItem& other) const override {
         bool thisIsLatency = false;
@@ -161,7 +164,8 @@ void PublicResolversDialog::buildUi() {
         tr("<b>Public DNS Resolvers & Anonymized Relays</b><br>"
            "<span style='color: #555;'>Loaded directly from official repositories: "
            "<code>public-resolvers.md</code> &amp; <code>relays.md</code>. "
-           "Select items to benchmark latency, import to your server list, or create multi-server pools.</span>"),
+           "Click anywhere in a row (or use its checkbox) to select it. Use Ctrl/Shift-click for multiple rows, "
+           "then benchmark, import, or create a pool.</span>"),
         bannerCard);
     banner->setWordWrap(true);
     bannerLayout->addWidget(logoLabel);
@@ -237,6 +241,12 @@ void PublicResolversDialog::buildUi() {
     table_->setSelectionMode(QAbstractItemView::ExtendedSelection);
     table_->setEditTriggers(QAbstractItemView::NoEditTriggers);
     table_->setAlternatingRowColors(true);
+    table_->setAccessibleName(tr("Public resolvers and relays"));
+    table_->setAccessibleDescription(
+        tr("Each complete row is selectable. Use Ctrl or Shift with clicks to select multiple rows; the name checkbox mirrors selection."));
+    table_->setStyleSheet(QStringLiteral(
+        "QTableWidget::item:hover { background-color: #edf4fa; }"
+        "QTableWidget::item:selected { background-color: #cfe6f7; color: #17324d; }"));
     table_->setSortingEnabled(false);
     connect(table_, &QTableWidget::itemSelectionChanged, this, &PublicResolversDialog::onSelectionChanged);
     connect(table_, &QTableWidget::itemChanged, this, [this](QTableWidgetItem* item) {
@@ -478,6 +488,7 @@ void PublicResolversDialog::populateTable() {
         nameItem->setFont(f);
         table_->setItem(row, 0, nameItem);
         auto* protoItem = new QTableWidgetItem(qstr(item.protocol));
+        protoItem->setFlags(Qt::ItemIsEnabled | Qt::ItemIsSelectable);
         if (item.protocol == "DoH") {
             protoItem->setForeground(QColor(0, 102, 204));
         } else if (item.protocol == "DNSCrypt") {
@@ -487,15 +498,23 @@ void PublicResolversDialog::populateTable() {
         }
         table_->setItem(row, 1, protoItem);
 
-        table_->setItem(row, 2, new QTableWidgetItem(item.dnssec ? tr("Yes") : QStringLiteral("-")));
-        table_->setItem(row, 3, new QTableWidgetItem(item.noLog ? tr("Yes") : QStringLiteral("-")));
-        table_->setItem(row, 4, new QTableWidgetItem(item.noFilter ? tr("Yes") : QStringLiteral("-")));
+        auto* dnssecItem = new QTableWidgetItem(item.dnssec ? tr("Yes") : QStringLiteral("-"));
+        auto* noLogItem = new QTableWidgetItem(item.noLog ? tr("Yes") : QStringLiteral("-"));
+        auto* noFilterItem = new QTableWidgetItem(item.noFilter ? tr("Yes") : QStringLiteral("-"));
+        for (auto* cell : {dnssecItem, noLogItem, noFilterItem}) {
+            cell->setFlags(Qt::ItemIsEnabled | Qt::ItemIsSelectable);
+        }
+        table_->setItem(row, 2, dnssecItem);
+        table_->setItem(row, 3, noLogItem);
+        table_->setItem(row, 4, noFilterItem);
 
         auto* latencyItem = new LatencyTableWidgetItem(QStringLiteral("-"));
+        latencyItem->setFlags(Qt::ItemIsEnabled | Qt::ItemIsSelectable);
         latencyItem->setTextAlignment(Qt::AlignCenter);
         table_->setItem(row, 5, latencyItem);
 
         auto* descItem = new QTableWidgetItem(qstr(item.description));
+        descItem->setFlags(Qt::ItemIsEnabled | Qt::ItemIsSelectable);
         descItem->setToolTip(literalToolTip(qstr(item.stamp)));
         table_->setItem(row, 6, descItem);
     }

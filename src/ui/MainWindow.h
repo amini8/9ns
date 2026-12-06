@@ -25,16 +25,16 @@ class QStackedWidget;
 class QSystemTrayIcon;
 class QTimer;
 class QVBoxLayout;
+class StatusMetricsWidget;
 
-class OverviewPage;
 class QueryLogPage;
 class RulesPage;
 class ServersPoolsPage;
 class SettingsPage;
 class SystemLogPage;
 
-// Main window: sidebar shell (Overview, Query Log, Servers & Pools, Rules,
-// Settings, System Log), system tray integration, and configuration lifecycle
+// Main window: sidebar shell (Query Log, Servers & Pools, Rules, Settings,
+// System Log), footer metrics, system tray integration, and configuration lifecycle
 // (ConfigSession draft/saved/running coordination).
 class MainWindow : public QMainWindow {
     Q_OBJECT
@@ -93,7 +93,7 @@ private slots:
     // Query Details & Actions
     void blockDomainFromLog(const QString& domain);
     void bypassDomainFromLog(const QString& domain);
-    void updateDashboardMetrics();
+    void updateFooterMetrics();
 
     // Public Resolvers Browser
     void openPublicResolversBrowser();
@@ -166,6 +166,7 @@ private:
     // Header Card Controls
     QLabel* headerStatusBadge_ = nullptr;
     QLabel* headerDirtyLabel_ = nullptr;
+    StatusMetricsWidget* footerMetricsWidget_ = nullptr;
     QPushButton* toggleEngineBtn_ = nullptr;
     QPushButton* flushCacheBtn_ = nullptr;
     QPushButton* publicResolversBtn_ = nullptr;
@@ -182,7 +183,6 @@ private:
 
     // Pages. They are display-only: MainWindow owns the Engine, the draft and
     // all persistence.
-    OverviewPage* overviewPage_ = nullptr;
     QueryLogPage* queryLogPage_ = nullptr;
     ServersPoolsPage* serversPoolsPage_ = nullptr;
     RulesPage* rulesPage_ = nullptr;

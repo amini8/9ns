@@ -170,12 +170,12 @@
     </message>
     <message>
         <location line="+3"/>
-        <location line="+1005"/>
+        <location line="+985"/>
         <source>Saved</source>
         <translation>Сохранено</translation>
     </message>
     <message>
-        <location line="-994"/>
+        <location line="-974"/>
         <source>&amp;File</source>
         <translation>&amp;Файл</translation>
     </message>
@@ -301,12 +301,12 @@
     </message>
     <message>
         <location line="+9"/>
-        <location line="+259"/>
+        <location line="+248"/>
         <source>Flush Cache</source>
         <translation>Очистить кэш</translation>
     </message>
     <message>
-        <location line="-258"/>
+        <location line="-247"/>
         <source>Flush DNS Reply Cache</source>
         <translation>Очистить кэш ответов DNS</translation>
     </message>
@@ -346,13 +346,11 @@
         <translation>Основная навигация</translation>
     </message>
     <message>
-        <location line="+30"/>
-        <location line="+81"/>
         <source>Overview</source>
-        <translation>Обзор</translation>
+        <translation type="vanished">Обзор</translation>
     </message>
     <message>
-        <location line="-80"/>
+        <location line="+30"/>
         <source>Query Log</source>
         <translation>Журнал запросов</translation>
     </message>
@@ -363,24 +361,23 @@
     </message>
     <message>
         <location line="+1"/>
-        <location line="+81"/>
+        <location line="+78"/>
         <source>Rules</source>
         <translation>Правила</translation>
     </message>
     <message>
-        <location line="-80"/>
-        <location line="+81"/>
+        <location line="-77"/>
+        <location line="+78"/>
         <source>Settings</source>
         <translation>Настройки</translation>
     </message>
     <message>
-        <location line="-80"/>
+        <location line="-77"/>
         <source>System Log</source>
         <translation>Системный журнал</translation>
     </message>
     <message>
-        <location line="+56"/>
-        <location line="+2"/>
+        <location line="+57"/>
         <source>%1 ms</source>
         <translation>%1 мс</translation>
     </message>
@@ -390,7 +387,7 @@
         <translation>Не удалось</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+16"/>
         <source>Servers &amp;&amp; Pools</source>
         <translation>Серверы &amp;&amp; пулы</translation>
     </message>
@@ -400,13 +397,13 @@
         <translation>Найти в журнале запросов</translation>
     </message>
     <message>
-        <location line="+69"/>
-        <location line="+395"/>
+        <location line="+62"/>
+        <location line="+387"/>
         <source>9NS - Stopped</source>
         <translation>9NS — остановлен</translation>
     </message>
     <message>
-        <location line="-392"/>
+        <location line="-384"/>
         <source>Open Window</source>
         <translation>Открыть окно</translation>
     </message>
@@ -448,12 +445,12 @@ You have unsaved configuration changes. Save them before continuing?</source>
     </message>
     <message>
         <location line="+8"/>
-        <location line="+568"/>
+        <location line="+559"/>
         <source>Could not save the configuration: %1</source>
         <translation>Не удалось сохранить конфигурацию: %1</translation>
     </message>
     <message>
-        <location line="-556"/>
+        <location line="-547"/>
         <source>Replace Configuration</source>
         <translation>Заменить конфигурацию</translation>
     </message>
@@ -468,26 +465,26 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+6"/>
-        <location line="+353"/>
+        <location line="+345"/>
         <source>Every upstream needs a name.</source>
         <translation>Каждому вышестоящему серверу нужно имя.</translation>
     </message>
     <message>
-        <location line="-345"/>
+        <location line="-337"/>
         <location line="+45"/>
-        <location line="+305"/>
+        <location line="+297"/>
         <source>An upstream named &apos;%1&apos; already exists.</source>
         <translation>Вышестоящий сервер с именем «%1» уже существует.</translation>
     </message>
     <message>
-        <location line="-344"/>
+        <location line="-336"/>
         <location line="+33"/>
-        <location line="+317"/>
+        <location line="+309"/>
         <source>A pool named &apos;%1&apos; already exists.</source>
         <translation>Пул с именем «%1» уже существует.</translation>
     </message>
     <message>
-        <location line="-335"/>
+        <location line="-327"/>
         <source>The edited server is not usable: %1</source>
         <translation>Изменённый сервер недоступен: %1</translation>
     </message>
@@ -507,7 +504,7 @@ Replace the current configuration?</source>
         <translation>&lt;b&gt;Не удалось загрузить конфигурацию:&lt;/b&gt; %1&lt;br&gt;Изменение и сохранение конфигурации, а также мастер настройки отключены, пока проблема не будет устранена.</translation>
     </message>
     <message>
-        <location line="+38"/>
+        <location line="+30"/>
         <source>[Pool] %1</source>
         <translation>[Пул] %1</translation>
     </message>
@@ -631,12 +628,12 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+4"/>
-        <location line="+267"/>
+        <location line="+266"/>
         <source>Start Engine</source>
         <translation>Запустить движок</translation>
     </message>
     <message>
-        <location line="-249"/>
+        <location line="-248"/>
         <source>○ Protection Stopped</source>
         <translation>○ Защита остановлена</translation>
     </message>
@@ -656,23 +653,23 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+6"/>
-        <location line="+60"/>
+        <location line="+59"/>
         <source>the default target</source>
         <translation>цель по умолчанию</translation>
     </message>
     <message>
-        <location line="-57"/>
+        <location line="-56"/>
         <source>pool &apos;%1&apos;</source>
         <translation>пул «%1»</translation>
     </message>
     <message>
         <location line="+5"/>
-        <location line="+55"/>
+        <location line="+54"/>
         <source>rule &apos;%1&apos;</source>
         <translation>правило «%1»</translation>
     </message>
     <message>
-        <location line="-52"/>
+        <location line="-51"/>
         <source>Cannot delete upstream &apos;%1&apos; because it is used by %2.</source>
         <translation>Невозможно удалить вышестоящий сервер «%1», так как он используется: %2.</translation>
     </message>
@@ -682,7 +679,7 @@ Replace the current configuration?</source>
         <translation>Проверка…</translation>
     </message>
     <message>
-        <location line="+42"/>
+        <location line="+41"/>
         <source>Cannot delete pool &apos;%1&apos; because it is used by %2.</source>
         <translation>Невозможно удалить пул «%1», так как он используется: %2.</translation>
     </message>
@@ -939,8 +936,12 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+2"/>
+        <source>&lt;h3&gt;9NS v1.2.4&lt;/h3&gt;&lt;p&gt;Modern Encrypted System DNS Client &amp; Proxy.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Protocols:&lt;/b&gt; Plain DNS, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, Anonymized Relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Routing:&lt;/b&gt; Flexible wildcard rules, hosts files, custom actions (Process, Block, Bypass, Local IP).&lt;/li&gt;&lt;li&gt;&lt;b&gt;Pools:&lt;/b&gt; Failover, Round Robin, Fastest (Lowest Latency), Random strategies.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Security:&lt;/b&gt; Full DNSSEC AD validation &amp; signature checks, DNS Leak Protection (multi-homed resolution suppression), System DNS dual-stack redirection.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Public Resolvers:&lt;/b&gt; Live repository browser supporting 1,000+ public resolvers and relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Service:&lt;/b&gt; Windows background service support.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Donate (BTC):&lt;/b&gt; &lt;a href=&quot;bitcoin:%1&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;</source>
+        <translation>&lt;h3&gt;9NS v1.2.4&lt;/h3&gt;&lt;p&gt;Современный зашифрованный системный DNS-клиент &amp; прокси.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Протоколы:&lt;/b&gt; Plain DNS, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, анонимизированные ретрансляторы.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Маршрутизация:&lt;/b&gt; Гибкие правила с подстановочными знаками, файлы hosts, пользовательские действия (Процесс, Блокировка, Обход, Локальный IP).&lt;/li&gt;&lt;li&gt;&lt;b&gt;Пулы:&lt;/b&gt; Стратегии переключения при сбое, циклического перебора, выбора самого быстрого (минимальная задержка) и случайного выбора.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Безопасность:&lt;/b&gt; Полная проверка DNSSEC AD &amp; подписей, защита от утечек DNS (подавление разрешения имен на нескольких сетевых интерфейсах), перенаправление системного DNS для IPv4 и IPv6.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Публичные резолверы:&lt;/b&gt; Просмотр репозитория в реальном времени с поддержкой более 1 000 публичных резолверов и ретрансляторов.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Служба:&lt;/b&gt; Поддержка фоновой службы Windows.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Пожертвовать (BTC):&lt;/b&gt; &lt;a href=&quot;bitcoin:%1&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;</translation>
+    </message>
+    <message>
         <source>&lt;h3&gt;9NS v1.2.3&lt;/h3&gt;&lt;p&gt;Modern Encrypted System DNS Client &amp; Proxy.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Protocols:&lt;/b&gt; Plain DNS, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, Anonymized Relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Routing:&lt;/b&gt; Flexible wildcard rules, hosts files, custom actions (Process, Block, Bypass, Local IP).&lt;/li&gt;&lt;li&gt;&lt;b&gt;Pools:&lt;/b&gt; Failover, Round Robin, Fastest (Lowest Latency), Random strategies.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Security:&lt;/b&gt; Full DNSSEC AD validation &amp; signature checks, DNS Leak Protection (multi-homed resolution suppression), System DNS dual-stack redirection.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Public Resolvers:&lt;/b&gt; Live repository browser supporting 1,000+ public resolvers and relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Service:&lt;/b&gt; Windows background service support.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Donate (BTC):&lt;/b&gt; &lt;a href=&quot;bitcoin:%1&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;</source>
-        <translation>&lt;h3&gt;9NS v1.2.3&lt;/h3&gt;&lt;p&gt;Современный зашифрованный системный DNS-клиент &amp; прокси.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Протоколы:&lt;/b&gt; Plain DNS, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, анонимизированные ретрансляторы.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Маршрутизация:&lt;/b&gt; Гибкие правила с подстановочными знаками, файлы hosts, пользовательские действия (Процесс, Блокировка, Обход, Локальный IP).&lt;/li&gt;&lt;li&gt;&lt;b&gt;Пулы:&lt;/b&gt; Стратегии переключения при сбое, циклического перебора, выбора самого быстрого (минимальная задержка) и случайного выбора.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Безопасность:&lt;/b&gt; Полная проверка DNSSEC AD &amp; подписей, защита от утечек DNS (подавление разрешения имен на нескольких сетевых интерфейсах), перенаправление системного DNS для IPv4 и IPv6.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Публичные резолверы:&lt;/b&gt; Просмотр репозитория в реальном времени с поддержкой более 1 000 публичных резолверов и ретрансляторов.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Служба:&lt;/b&gt; Поддержка фоновой службы Windows.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Пожертвовать (BTC):&lt;/b&gt; &lt;a href=&quot;bitcoin:%1&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;</translation>
+        <translation type="vanished">&lt;h3&gt;9NS v1.2.3&lt;/h3&gt;&lt;p&gt;Современный зашифрованный системный DNS-клиент &amp; прокси.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Протоколы:&lt;/b&gt; Plain DNS, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, анонимизированные ретрансляторы.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Маршрутизация:&lt;/b&gt; Гибкие правила с подстановочными знаками, файлы hosts, пользовательские действия (Процесс, Блокировка, Обход, Локальный IP).&lt;/li&gt;&lt;li&gt;&lt;b&gt;Пулы:&lt;/b&gt; Стратегии переключения при сбое, циклического перебора, выбора самого быстрого (минимальная задержка) и случайного выбора.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Безопасность:&lt;/b&gt; Полная проверка DNSSEC AD &amp; подписей, защита от утечек DNS (подавление разрешения имен на нескольких сетевых интерфейсах), перенаправление системного DNS для IPv4 и IPv6.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Публичные резолверы:&lt;/b&gt; Просмотр репозитория в реальном времени с поддержкой более 1 000 публичных резолверов и ретрансляторов.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Служба:&lt;/b&gt; Поддержка фоновой службы Windows.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Пожертвовать (BTC):&lt;/b&gt; &lt;a href=&quot;bitcoin:%1&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
 </context>
 <context>
@@ -1052,7 +1053,7 @@ Replace the current configuration?</source>
 <context>
     <name>PoolDialog</name>
     <message>
-        <location filename="../src/ui/PoolDialog.cpp" line="+16"/>
+        <location filename="../src/ui/PoolDialog.cpp" line="+18"/>
         <source>Add DNS Server Pool</source>
         <translation>Добавить пул DNS-серверов</translation>
     </message>
@@ -1096,17 +1097,77 @@ Replace the current configuration?</source>
         <translation>Стратегия:</translation>
     </message>
     <message>
-        <location line="+3"/>
         <source>Select member servers in this pool (top = highest priority):</source>
-        <translation>Выберите серверы-участники пула (верхний — с наивысшим приоритетом):</translation>
+        <translation type="vanished">Выберите серверы-участники пула (верхний — с наивысшим приоритетом):</translation>
     </message>
     <message>
-        <location line="+22"/>
+        <location line="+3"/>
+        <location line="+43"/>
+        <source>Pool member servers</source>
+        <translation>Серверы в пуле</translation>
+    </message>
+    <message>
+        <location line="-37"/>
+        <source>Check the servers to include. For failover, the order below sets priority (top is tried first).</source>
+        <translation>Отметьте серверы, которые нужно включить. При отказе серверы проверяются в указанном порядке, начиная с верхнего.</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Find server:</source>
+        <translation>Найти сервер:</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Filter by server name or protocol…</source>
+        <translation>Фильтр по имени сервера или протоколу…</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Filter pool member servers</source>
+        <translation>Фильтровать серверы пула</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Select all</source>
+        <translation>Выбрать все</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Include every server in this pool</source>
+        <translation>Добавить в пул все серверы</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Clear selection</source>
+        <translation>Снять выделение</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Remove every server from this pool</source>
+        <translation>Удалить из пула все серверы</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Check a server to include it. Use Move Up and Move Down to change priority.</source>
+        <translation>Отметьте сервер, чтобы включить его в пул. Для изменения приоритета используйте кнопки перемещения вверх и вниз.</translation>
+    </message>
+    <message>
+        <location line="+21"/>
         <source> (missing)</source>
         <translation> (отсутствует)</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+4"/>
+        <source>%1 — %2</source>
+        <translation>%1 — %2</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>This pool member no longer exists in the server list.</source>
+        <translation>Этот сервер пула больше не существует в списке серверов.</translation>
+    </message>
+    <message>
+        <location line="+8"/>
         <source>Move Up</source>
         <translation>Переместить вверх</translation>
     </message>
@@ -1136,7 +1197,12 @@ Replace the current configuration?</source>
         <translation>Переместить выбранный сервер пула вниз</translation>
     </message>
     <message>
-        <location line="+48"/>
+        <location line="+46"/>
+        <source>%1 of %2 servers selected</source>
+        <translation>Выбрано серверов: %1 из %2</translation>
+    </message>
+    <message>
+        <location line="+34"/>
         <source>Invalid Name</source>
         <translation>Недопустимое имя</translation>
     </message>
@@ -1159,7 +1225,7 @@ Replace the current configuration?</source>
 <context>
     <name>PublicResolversDialog</name>
     <message>
-        <location filename="../src/ui/PublicResolversDialog.cpp" line="+119"/>
+        <location filename="../src/ui/PublicResolversDialog.cpp" line="+122"/>
         <source>Create DNS Server Pool</source>
         <translation>Создать пул DNS-серверов</translation>
     </message>
@@ -1170,7 +1236,7 @@ Replace the current configuration?</source>
     </message>
     <message>
         <location line="+26"/>
-        <location line="+203"/>
+        <location line="+210"/>
         <location line="+6"/>
         <location line="+42"/>
         <location line="+8"/>
@@ -1178,12 +1244,11 @@ Replace the current configuration?</source>
         <translation>Обозреватель публичных резолверов &amp; ретрансляторов</translation>
     </message>
     <message>
-        <location line="-243"/>
         <source>&lt;b&gt;Public DNS Resolvers &amp; Anonymized Relays&lt;/b&gt;&lt;br&gt;&lt;span style=&apos;color: #555;&apos;&gt;Loaded directly from official repositories: &lt;code&gt;public-resolvers.md&lt;/code&gt; &amp;amp; &lt;code&gt;relays.md&lt;/code&gt;. Select items to benchmark latency, import to your server list, or create multi-server pools.&lt;/span&gt;</source>
-        <translation>&lt;b&gt;Публичные DNS-резолверы &amp; анонимизированные ретрансляторы&lt;/b&gt;&lt;br&gt;&lt;span style=&apos;color: #555;&apos;&gt;Загружены напрямую из официальных репозиториев: &lt;code&gt;public-resolvers.md&lt;/code&gt; &amp;amp; &lt;code&gt;relays.md&lt;/code&gt;. Выберите элементы, чтобы проверить задержку, добавить их в список серверов или создать пулы из нескольких серверов.&lt;/span&gt;</translation>
+        <translation type="vanished">&lt;b&gt;Публичные DNS-резолверы &amp; анонимизированные ретрансляторы&lt;/b&gt;&lt;br&gt;&lt;span style=&apos;color: #555;&apos;&gt;Загружены напрямую из официальных репозиториев: &lt;code&gt;public-resolvers.md&lt;/code&gt; &amp;amp; &lt;code&gt;relays.md&lt;/code&gt;. Выберите элементы, чтобы проверить задержку, добавить их в список серверов или создать пулы из нескольких серверов.&lt;/span&gt;</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="-236"/>
         <source>Search:</source>
         <translation>Поиск:</translation>
     </message>
@@ -1246,7 +1311,17 @@ Replace the current configuration?</source>
         <translation>Описание</translation>
     </message>
     <message>
-        <location line="+40"/>
+        <location line="+18"/>
+        <source>Public resolvers and relays</source>
+        <translation>Публичные резолверы и ретрансляторы</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Each complete row is selectable. Use Ctrl or Shift with clicks to select multiple rows; the name checkbox mirrors selection.</source>
+        <translation>Можно выбрать всю строку. Щёлкайте с нажатой Ctrl или Shift, чтобы выбрать несколько строк. Флажок рядом с именем отражает выбор.</translation>
+    </message>
+    <message>
+        <location line="+26"/>
         <source>Test Latency (Ping)</source>
         <translation>Проверить задержку (ping)</translation>
     </message>
@@ -1303,19 +1378,19 @@ Replace the current configuration?</source>
         <translation>Ошибка при загрузке общедоступных резолверов</translation>
     </message>
     <message>
-        <location line="+167"/>
+        <location line="+168"/>
         <location line="+1"/>
         <location line="+1"/>
         <source>Yes</source>
         <translation>Да</translation>
     </message>
     <message>
-        <location line="+24"/>
+        <location line="+32"/>
         <source>Showing %1 of %2 items (Total: %3 public resolvers, %4 relays)</source>
         <translation>Показано %1 из %2 элементов (всего: %3 общедоступных резолвера, %4 ретранслятора)</translation>
     </message>
     <message>
-        <location line="+100"/>
+        <location line="+87"/>
         <source>Not a resolver</source>
         <translation>Не является резолвером</translation>
     </message>
@@ -1366,12 +1441,17 @@ Replace the current configuration?</source>
         <translation>Пул «%1» создан с %2 серверами и стратегией «самый быстрый».</translation>
     </message>
     <message>
-        <location line="-495"/>
+        <location line="-497"/>
         <source>Import from File…</source>
         <translation>Импортировать из файла…</translation>
     </message>
     <message>
-        <location line="+139"/>
+        <location line="-50"/>
+        <source>&lt;b&gt;Public DNS Resolvers &amp; Anonymized Relays&lt;/b&gt;&lt;br&gt;&lt;span style=&apos;color: #555;&apos;&gt;Loaded directly from official repositories: &lt;code&gt;public-resolvers.md&lt;/code&gt; &amp;amp; &lt;code&gt;relays.md&lt;/code&gt;. Click anywhere in a row (or use its checkbox) to select it. Use Ctrl/Shift-click for multiple rows, then benchmark, import, or create a pool.&lt;/span&gt;</source>
+        <translation>&lt;b&gt;Публичные DNS-резолверы &amp; анонимизированные ретрансляторы&lt;/b&gt;&lt;br&gt;&lt;span style=&apos;color: #555;&apos;&gt;Загружены напрямую из официальных репозиториев: &lt;code&gt;public-resolvers.md&lt;/code&gt; &amp;amp; &lt;code&gt;relays.md&lt;/code&gt;. Щёлкните в любом месте строки или по её флажку, чтобы выбрать её. Для выбора нескольких строк щёлкайте с нажатой Ctrl или Shift, затем измерьте задержку, импортируйте серверы или создайте пул.&lt;/span&gt;</translation>
+    </message>
+    <message>
+        <location line="+195"/>
         <source>Resolver lists (*.md *.markdown *.csv *.txt);;All files (*)</source>
         <translation>Списки резолверов (*.md *.markdown *.csv *.txt);;Все файлы (*)</translation>
     </message>
@@ -1441,7 +1521,7 @@ Replace the current configuration?</source>
         <translation>Закрыть</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="-1335"/>
+        <location filename="../src/ui/MainWindow.cpp" line="-1315"/>
         <source>cannot open the Run registry key (error %1)</source>
         <translation>не удалось открыть раздел реестра Run (ошибка %1)</translation>
     </message>
@@ -2817,6 +2897,24 @@ Examples: *.example.com, *.corp.lan, tracker.*, *</source>
         <location line="+2"/>
         <source>Open Data Folder</source>
         <translation>Открыть папку данных</translation>
+    </message>
+</context>
+<context>
+    <name>StatusMetricsWidget</name>
+    <message>
+        <location filename="../src/ui/StatusMetricsWidget.cpp" line="+24"/>
+        <source>Live query metrics</source>
+        <translation>Статистика запросов в реальном времени</translation>
+    </message>
+    <message>
+        <location line="+16"/>
+        <source>Queries: %1   Blocked: %2   QPS: %3   Cache hit: %4%</source>
+        <translation>Запросы: %1   Блокировки: %2   Запросов/с: %3   Попадания в кэш: %4 %</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Q %1   B %2   %3/s   C %4%</source>
+        <translation>З %1   Б %2   %3/с   Кэш %4 %</translation>
     </message>
 </context>
 <context>

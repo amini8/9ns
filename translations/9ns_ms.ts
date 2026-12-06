@@ -170,12 +170,12 @@
     </message>
     <message>
         <location line="+3"/>
-        <location line="+1005"/>
+        <location line="+985"/>
         <source>Saved</source>
         <translation>Disimpan</translation>
     </message>
     <message>
-        <location line="-994"/>
+        <location line="-974"/>
         <source>&amp;File</source>
         <translation>&amp;Fail</translation>
     </message>
@@ -301,12 +301,12 @@
     </message>
     <message>
         <location line="+9"/>
-        <location line="+259"/>
+        <location line="+248"/>
         <source>Flush Cache</source>
         <translation>Kosongkan Cache</translation>
     </message>
     <message>
-        <location line="-258"/>
+        <location line="-247"/>
         <source>Flush DNS Reply Cache</source>
         <translation>Kosongkan Cache Balasan DNS</translation>
     </message>
@@ -346,13 +346,11 @@
         <translation>Navigasi utama</translation>
     </message>
     <message>
-        <location line="+30"/>
-        <location line="+81"/>
         <source>Overview</source>
-        <translation>Gambaran Keseluruhan</translation>
+        <translation type="vanished">Gambaran Keseluruhan</translation>
     </message>
     <message>
-        <location line="-80"/>
+        <location line="+30"/>
         <source>Query Log</source>
         <translation>Log Pertanyaan</translation>
     </message>
@@ -363,24 +361,23 @@
     </message>
     <message>
         <location line="+1"/>
-        <location line="+81"/>
+        <location line="+78"/>
         <source>Rules</source>
         <translation>Peraturan</translation>
     </message>
     <message>
-        <location line="-80"/>
-        <location line="+81"/>
+        <location line="-77"/>
+        <location line="+78"/>
         <source>Settings</source>
         <translation>Tetapan</translation>
     </message>
     <message>
-        <location line="-80"/>
+        <location line="-77"/>
         <source>System Log</source>
         <translation>Log Sistem</translation>
     </message>
     <message>
-        <location line="+56"/>
-        <location line="+2"/>
+        <location line="+57"/>
         <source>%1 ms</source>
         <translation>%1 ms</translation>
     </message>
@@ -390,7 +387,7 @@
         <translation>Gagal</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+16"/>
         <source>Servers &amp;&amp; Pools</source>
         <translation>Pelayan &amp;&amp; Kumpulan</translation>
     </message>
@@ -400,13 +397,13 @@
         <translation>Cari dalam Log Pertanyaan</translation>
     </message>
     <message>
-        <location line="+69"/>
-        <location line="+395"/>
+        <location line="+62"/>
+        <location line="+387"/>
         <source>9NS - Stopped</source>
         <translation>9NS - Dihentikan</translation>
     </message>
     <message>
-        <location line="-392"/>
+        <location line="-384"/>
         <source>Open Window</source>
         <translation>Buka Tetingkap</translation>
     </message>
@@ -448,12 +445,12 @@ Anda mempunyai perubahan konfigurasi yang belum disimpan. Simpan perubahan sebel
     </message>
     <message>
         <location line="+8"/>
-        <location line="+568"/>
+        <location line="+559"/>
         <source>Could not save the configuration: %1</source>
         <translation>Tidak dapat menyimpan konfigurasi: %1</translation>
     </message>
     <message>
-        <location line="-556"/>
+        <location line="-547"/>
         <source>Replace Configuration</source>
         <translation>Gantikan Konfigurasi</translation>
     </message>
@@ -468,26 +465,26 @@ Gantikan konfigurasi semasa?</translation>
     </message>
     <message>
         <location line="+6"/>
-        <location line="+353"/>
+        <location line="+345"/>
         <source>Every upstream needs a name.</source>
         <translation>Setiap pelayan hulu memerlukan nama.</translation>
     </message>
     <message>
-        <location line="-345"/>
+        <location line="-337"/>
         <location line="+45"/>
-        <location line="+305"/>
+        <location line="+297"/>
         <source>An upstream named &apos;%1&apos; already exists.</source>
         <translation>Pelayan hulu bernama &apos;%1&apos; sudah wujud.</translation>
     </message>
     <message>
-        <location line="-344"/>
+        <location line="-336"/>
         <location line="+33"/>
-        <location line="+317"/>
+        <location line="+309"/>
         <source>A pool named &apos;%1&apos; already exists.</source>
         <translation>Kumpulan bernama &apos;%1&apos; sudah wujud.</translation>
     </message>
     <message>
-        <location line="-335"/>
+        <location line="-327"/>
         <source>The edited server is not usable: %1</source>
         <translation>Pelayan yang diedit tidak boleh digunakan: %1</translation>
     </message>
@@ -507,7 +504,7 @@ Gantikan konfigurasi semasa?</translation>
         <translation>&lt;b&gt;Konfigurasi tidak dapat dimuatkan:&lt;/b&gt; %1&lt;br&gt;Perubahan, penyimpanan dan bestari persediaan dinyahdayakan sehingga masalah ini diselesaikan.</translation>
     </message>
     <message>
-        <location line="+38"/>
+        <location line="+30"/>
         <source>[Pool] %1</source>
         <translation>[Kumpulan] %1</translation>
     </message>
@@ -631,12 +628,12 @@ Gantikan konfigurasi semasa?</translation>
     </message>
     <message>
         <location line="+4"/>
-        <location line="+267"/>
+        <location line="+266"/>
         <source>Start Engine</source>
         <translation>Mulakan Enjin</translation>
     </message>
     <message>
-        <location line="-249"/>
+        <location line="-248"/>
         <source>○ Protection Stopped</source>
         <translation>○ Perlindungan Dihentikan</translation>
     </message>
@@ -656,23 +653,23 @@ Gantikan konfigurasi semasa?</translation>
     </message>
     <message>
         <location line="+6"/>
-        <location line="+60"/>
+        <location line="+59"/>
         <source>the default target</source>
         <translation>sasaran lalai</translation>
     </message>
     <message>
-        <location line="-57"/>
+        <location line="-56"/>
         <source>pool &apos;%1&apos;</source>
         <translation>kumpulan &apos;%1&apos;</translation>
     </message>
     <message>
         <location line="+5"/>
-        <location line="+55"/>
+        <location line="+54"/>
         <source>rule &apos;%1&apos;</source>
         <translation>peraturan &apos;%1&apos;</translation>
     </message>
     <message>
-        <location line="-52"/>
+        <location line="-51"/>
         <source>Cannot delete upstream &apos;%1&apos; because it is used by %2.</source>
         <translation>Tidak dapat memadam pelayan hulu &apos;%1&apos; kerana ia digunakan oleh %2.</translation>
     </message>
@@ -682,7 +679,7 @@ Gantikan konfigurasi semasa?</translation>
         <translation>Sedang menguji…</translation>
     </message>
     <message>
-        <location line="+42"/>
+        <location line="+41"/>
         <source>Cannot delete pool &apos;%1&apos; because it is used by %2.</source>
         <translation>Tidak dapat memadam kumpulan &apos;%1&apos; kerana ia digunakan oleh %2.</translation>
     </message>
@@ -939,8 +936,12 @@ Gantikan konfigurasi semasa?</translation>
     </message>
     <message>
         <location line="+2"/>
+        <source>&lt;h3&gt;9NS v1.2.4&lt;/h3&gt;&lt;p&gt;Modern Encrypted System DNS Client &amp; Proxy.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Protocols:&lt;/b&gt; Plain DNS, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, Anonymized Relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Routing:&lt;/b&gt; Flexible wildcard rules, hosts files, custom actions (Process, Block, Bypass, Local IP).&lt;/li&gt;&lt;li&gt;&lt;b&gt;Pools:&lt;/b&gt; Failover, Round Robin, Fastest (Lowest Latency), Random strategies.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Security:&lt;/b&gt; Full DNSSEC AD validation &amp; signature checks, DNS Leak Protection (multi-homed resolution suppression), System DNS dual-stack redirection.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Public Resolvers:&lt;/b&gt; Live repository browser supporting 1,000+ public resolvers and relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Service:&lt;/b&gt; Windows background service support.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Donate (BTC):&lt;/b&gt; &lt;a href=&quot;bitcoin:%1&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;</source>
+        <translation>&lt;h3&gt;9NS v1.2.4&lt;/h3&gt;&lt;p&gt;Klien &amp; Proksi DNS Sistem Terenkripsi Moden.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Protokol:&lt;/b&gt; DNS biasa, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, Relay Tanpa Nama.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Penghalaan:&lt;/b&gt; Peraturan kad bebas yang fleksibel, fail hosts, tindakan tersuai (Proses, Sekat, Pintas, IP Setempat).&lt;/li&gt;&lt;li&gt;&lt;b&gt;Pool:&lt;/b&gt; Strategi Failover, Round Robin, Terpantas (Kependaman Terendah), Rawak.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Keselamatan:&lt;/b&gt; Pengesahan DNSSEC AD penuh &amp; semakan tandatangan, Perlindungan Kebocoran DNS (penyekatan resolusi berbilang rangkaian), penghalaan semula DNS Sistem dwi-tindanan.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Resolver Awam:&lt;/b&gt; Pelayar repositori langsung yang menyokong lebih 1,000 resolver dan relay awam.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Perkhidmatan:&lt;/b&gt; Sokongan perkhidmatan latar belakang Windows.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Derma (BTC):&lt;/b&gt; &lt;a href=&quot;bitcoin:%1&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;</translation>
+    </message>
+    <message>
         <source>&lt;h3&gt;9NS v1.2.3&lt;/h3&gt;&lt;p&gt;Modern Encrypted System DNS Client &amp; Proxy.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Protocols:&lt;/b&gt; Plain DNS, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, Anonymized Relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Routing:&lt;/b&gt; Flexible wildcard rules, hosts files, custom actions (Process, Block, Bypass, Local IP).&lt;/li&gt;&lt;li&gt;&lt;b&gt;Pools:&lt;/b&gt; Failover, Round Robin, Fastest (Lowest Latency), Random strategies.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Security:&lt;/b&gt; Full DNSSEC AD validation &amp; signature checks, DNS Leak Protection (multi-homed resolution suppression), System DNS dual-stack redirection.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Public Resolvers:&lt;/b&gt; Live repository browser supporting 1,000+ public resolvers and relays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Service:&lt;/b&gt; Windows background service support.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Donate (BTC):&lt;/b&gt; &lt;a href=&quot;bitcoin:%1&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;</source>
-        <translation>&lt;h3&gt;9NS v1.2.3&lt;/h3&gt;&lt;p&gt;Klien &amp; Proksi DNS Sistem Terenkripsi Moden.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Protokol:&lt;/b&gt; DNS biasa, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, Relay Tanpa Nama.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Penghalaan:&lt;/b&gt; Peraturan kad bebas yang fleksibel, fail hosts, tindakan tersuai (Proses, Sekat, Pintas, IP Setempat).&lt;/li&gt;&lt;li&gt;&lt;b&gt;Pool:&lt;/b&gt; Strategi Failover, Round Robin, Terpantas (Kependaman Terendah), Rawak.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Keselamatan:&lt;/b&gt; Pengesahan DNSSEC AD penuh &amp; semakan tandatangan, Perlindungan Kebocoran DNS (penyekatan resolusi berbilang rangkaian), penghalaan semula DNS Sistem dwi-tindanan.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Resolver Awam:&lt;/b&gt; Pelayar repositori langsung yang menyokong lebih 1,000 resolver dan relay awam.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Perkhidmatan:&lt;/b&gt; Sokongan perkhidmatan latar belakang Windows.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Derma (BTC):&lt;/b&gt; &lt;a href=&quot;bitcoin:%1&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;</translation>
+        <translation type="vanished">&lt;h3&gt;9NS v1.2.3&lt;/h3&gt;&lt;p&gt;Klien &amp; Proksi DNS Sistem Terenkripsi Moden.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Protokol:&lt;/b&gt; DNS biasa, DNS over HTTPS (DoH / HTTP/2), DNS over TLS (DoT), DNS over QUIC (DoQ), Oblivious DoH (ODoH), DNSCrypt v2, Relay Tanpa Nama.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Penghalaan:&lt;/b&gt; Peraturan kad bebas yang fleksibel, fail hosts, tindakan tersuai (Proses, Sekat, Pintas, IP Setempat).&lt;/li&gt;&lt;li&gt;&lt;b&gt;Pool:&lt;/b&gt; Strategi Failover, Round Robin, Terpantas (Kependaman Terendah), Rawak.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Keselamatan:&lt;/b&gt; Pengesahan DNSSEC AD penuh &amp; semakan tandatangan, Perlindungan Kebocoran DNS (penyekatan resolusi berbilang rangkaian), penghalaan semula DNS Sistem dwi-tindanan.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Resolver Awam:&lt;/b&gt; Pelayar repositori langsung yang menyokong lebih 1,000 resolver dan relay awam.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Perkhidmatan:&lt;/b&gt; Sokongan perkhidmatan latar belakang Windows.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Derma (BTC):&lt;/b&gt; &lt;a href=&quot;bitcoin:%1&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
 </context>
 <context>
@@ -1052,7 +1053,7 @@ Gantikan konfigurasi semasa?</translation>
 <context>
     <name>PoolDialog</name>
     <message>
-        <location filename="../src/ui/PoolDialog.cpp" line="+16"/>
+        <location filename="../src/ui/PoolDialog.cpp" line="+18"/>
         <source>Add DNS Server Pool</source>
         <translation>Tambah Pool Pelayan DNS</translation>
     </message>
@@ -1096,17 +1097,77 @@ Gantikan konfigurasi semasa?</translation>
         <translation>Strategi:</translation>
     </message>
     <message>
-        <location line="+3"/>
         <source>Select member servers in this pool (top = highest priority):</source>
-        <translation>Pilih pelayan ahli dalam pool ini (atas = keutamaan tertinggi):</translation>
+        <translation type="vanished">Pilih pelayan ahli dalam pool ini (atas = keutamaan tertinggi):</translation>
     </message>
     <message>
-        <location line="+22"/>
+        <location line="+3"/>
+        <location line="+43"/>
+        <source>Pool member servers</source>
+        <translation>Pelayan dalam pool</translation>
+    </message>
+    <message>
+        <location line="-37"/>
+        <source>Check the servers to include. For failover, the order below sets priority (top is tried first).</source>
+        <translation>Tandai pelayan yang hendak dimasukkan. Semasa failover, susunan di bawah menentukan keutamaan: pelayan teratas dicuba dahulu.</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Find server:</source>
+        <translation>Cari pelayan:</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Filter by server name or protocol…</source>
+        <translation>Tapis mengikut nama pelayan atau protokol…</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Filter pool member servers</source>
+        <translation>Tapis pelayan dalam pool</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Select all</source>
+        <translation>Pilih semua</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Include every server in this pool</source>
+        <translation>Masukkan semua pelayan ke dalam pool ini</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Clear selection</source>
+        <translation>Kosongkan pilihan</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Remove every server from this pool</source>
+        <translation>Keluarkan semua pelayan daripada pool ini</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Check a server to include it. Use Move Up and Move Down to change priority.</source>
+        <translation>Tandai pelayan untuk memasukkannya. Gunakan Alih ke Atas dan Alih ke Bawah untuk menukar keutamaan.</translation>
+    </message>
+    <message>
+        <location line="+21"/>
         <source> (missing)</source>
         <translation> (tiada)</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+4"/>
+        <source>%1 — %2</source>
+        <translation>%1 — %2</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>This pool member no longer exists in the server list.</source>
+        <translation>Ahli pool ini tiada lagi dalam senarai pelayan.</translation>
+    </message>
+    <message>
+        <location line="+8"/>
         <source>Move Up</source>
         <translation>Alih ke Atas</translation>
     </message>
@@ -1136,7 +1197,12 @@ Gantikan konfigurasi semasa?</translation>
         <translation>Alihkan ahli kumpulan yang dipilih ke bawah</translation>
     </message>
     <message>
-        <location line="+48"/>
+        <location line="+46"/>
+        <source>%1 of %2 servers selected</source>
+        <translation>%1 daripada %2 pelayan dipilih</translation>
+    </message>
+    <message>
+        <location line="+34"/>
         <source>Invalid Name</source>
         <translation>Nama Tidak Sah</translation>
     </message>
@@ -1159,7 +1225,7 @@ Gantikan konfigurasi semasa?</translation>
 <context>
     <name>PublicResolversDialog</name>
     <message>
-        <location filename="../src/ui/PublicResolversDialog.cpp" line="+119"/>
+        <location filename="../src/ui/PublicResolversDialog.cpp" line="+122"/>
         <source>Create DNS Server Pool</source>
         <translation>Cipta Kumpulan Pelayan DNS</translation>
     </message>
@@ -1170,7 +1236,7 @@ Gantikan konfigurasi semasa?</translation>
     </message>
     <message>
         <location line="+26"/>
-        <location line="+203"/>
+        <location line="+210"/>
         <location line="+6"/>
         <location line="+42"/>
         <location line="+8"/>
@@ -1178,12 +1244,11 @@ Gantikan konfigurasi semasa?</translation>
         <translation>Pelayar Resolver &amp; Geganti Awam</translation>
     </message>
     <message>
-        <location line="-243"/>
         <source>&lt;b&gt;Public DNS Resolvers &amp; Anonymized Relays&lt;/b&gt;&lt;br&gt;&lt;span style=&apos;color: #555;&apos;&gt;Loaded directly from official repositories: &lt;code&gt;public-resolvers.md&lt;/code&gt; &amp;amp; &lt;code&gt;relays.md&lt;/code&gt;. Select items to benchmark latency, import to your server list, or create multi-server pools.&lt;/span&gt;</source>
-        <translation>&lt;b&gt;Resolver DNS Awam &amp; Geganti Tanpa Nama&lt;/b&gt;&lt;br&gt;&lt;span style=&apos;color: #555;&apos;&gt;Dimuatkan terus daripada repositori rasmi: &lt;code&gt;public-resolvers.md&lt;/code&gt; &amp;amp; &lt;code&gt;relays.md&lt;/code&gt;. Pilih item untuk menguji kependaman, mengimportnya ke senarai pelayan anda atau mencipta kumpulan berbilang pelayan.&lt;/span&gt;</translation>
+        <translation type="vanished">&lt;b&gt;Resolver DNS Awam &amp; Geganti Tanpa Nama&lt;/b&gt;&lt;br&gt;&lt;span style=&apos;color: #555;&apos;&gt;Dimuatkan terus daripada repositori rasmi: &lt;code&gt;public-resolvers.md&lt;/code&gt; &amp;amp; &lt;code&gt;relays.md&lt;/code&gt;. Pilih item untuk menguji kependaman, mengimportnya ke senarai pelayan anda atau mencipta kumpulan berbilang pelayan.&lt;/span&gt;</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="-236"/>
         <source>Search:</source>
         <translation>Cari:</translation>
     </message>
@@ -1246,7 +1311,17 @@ Gantikan konfigurasi semasa?</translation>
         <translation>Perihalan</translation>
     </message>
     <message>
-        <location line="+40"/>
+        <location line="+18"/>
+        <source>Public resolvers and relays</source>
+        <translation>Resolver awam dan relay</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Each complete row is selectable. Use Ctrl or Shift with clicks to select multiple rows; the name checkbox mirrors selection.</source>
+        <translation>Seluruh baris boleh dipilih. Tekan Ctrl atau Shift sambil mengklik untuk memilih beberapa baris. Kotak semak di sebelah nama menunjukkan pilihan.</translation>
+    </message>
+    <message>
+        <location line="+26"/>
         <source>Test Latency (Ping)</source>
         <translation>Uji Kependaman (Ping)</translation>
     </message>
@@ -1303,19 +1378,19 @@ Gantikan konfigurasi semasa?</translation>
         <translation>Ralat memuatkan resolver awam</translation>
     </message>
     <message>
-        <location line="+167"/>
+        <location line="+168"/>
         <location line="+1"/>
         <location line="+1"/>
         <source>Yes</source>
         <translation>Ya</translation>
     </message>
     <message>
-        <location line="+24"/>
+        <location line="+32"/>
         <source>Showing %1 of %2 items (Total: %3 public resolvers, %4 relays)</source>
         <translation>Memaparkan %1 daripada %2 item (Jumlah: %3 resolver awam, %4 geganti)</translation>
     </message>
     <message>
-        <location line="+100"/>
+        <location line="+87"/>
         <source>Not a resolver</source>
         <translation>Bukan resolver</translation>
     </message>
@@ -1366,12 +1441,17 @@ Gantikan konfigurasi semasa?</translation>
         <translation>Pool &apos;%1&apos; dicipta dengan %2 pelayan dan strategi &apos;terpantas&apos;.</translation>
     </message>
     <message>
-        <location line="-495"/>
+        <location line="-497"/>
         <source>Import from File…</source>
         <translation>Import dari Fail…</translation>
     </message>
     <message>
-        <location line="+139"/>
+        <location line="-50"/>
+        <source>&lt;b&gt;Public DNS Resolvers &amp; Anonymized Relays&lt;/b&gt;&lt;br&gt;&lt;span style=&apos;color: #555;&apos;&gt;Loaded directly from official repositories: &lt;code&gt;public-resolvers.md&lt;/code&gt; &amp;amp; &lt;code&gt;relays.md&lt;/code&gt;. Click anywhere in a row (or use its checkbox) to select it. Use Ctrl/Shift-click for multiple rows, then benchmark, import, or create a pool.&lt;/span&gt;</source>
+        <translation>&lt;b&gt;Resolver DNS Awam &amp; Geganti Tanpa Nama&lt;/b&gt;&lt;br&gt;&lt;span style=&apos;color: #555;&apos;&gt;Dimuatkan terus daripada repositori rasmi: &lt;code&gt;public-resolvers.md&lt;/code&gt; &amp;amp; &lt;code&gt;relays.md&lt;/code&gt;. Klik di mana-mana dalam baris atau pada kotak semaknya untuk memilihnya. Tekan Ctrl atau Shift sambil mengklik untuk memilih beberapa baris, kemudian ukur kependaman, import pelayan atau cipta pool.&lt;/span&gt;</translation>
+    </message>
+    <message>
+        <location line="+195"/>
         <source>Resolver lists (*.md *.markdown *.csv *.txt);;All files (*)</source>
         <translation>Senarai resolver (*.md *.markdown *.csv *.txt);;Semua fail (*)</translation>
     </message>
@@ -1441,7 +1521,7 @@ Gantikan konfigurasi semasa?</translation>
         <translation>Tutup</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="-1335"/>
+        <location filename="../src/ui/MainWindow.cpp" line="-1315"/>
         <source>cannot open the Run registry key (error %1)</source>
         <translation>tidak dapat membuka kunci pendaftaran Run (ralat %1)</translation>
     </message>
@@ -2817,6 +2897,24 @@ Contoh: *.example.com, *.corp.lan, tracker.*, *</translation>
         <location line="+2"/>
         <source>Open Data Folder</source>
         <translation>Buka Folder Data</translation>
+    </message>
+</context>
+<context>
+    <name>StatusMetricsWidget</name>
+    <message>
+        <location filename="../src/ui/StatusMetricsWidget.cpp" line="+24"/>
+        <source>Live query metrics</source>
+        <translation>Statistik pertanyaan masa nyata</translation>
+    </message>
+    <message>
+        <location line="+16"/>
+        <source>Queries: %1   Blocked: %2   QPS: %3   Cache hit: %4%</source>
+        <translation>Pertanyaan: %1   Disekat: %2   Pertanyaan/s: %3   Kadar kena cache: %4%</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Q %1   B %2   %3/s   C %4%</source>
+        <translation>P %1   S %2   %3/s   Cache %4%</translation>
     </message>
 </context>
 <context>

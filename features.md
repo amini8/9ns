@@ -52,20 +52,21 @@ An isolated crash-recovery watchdog monitors the main proxy and can restore orig
 
 ## Interface and diagnostics
 
-The application provides these primary views through the sidebar and View menu (`Ctrl+1`–`Ctrl+6`):
+The application provides these primary views through the sidebar (`Ctrl+1`–`Ctrl+5`):
 
-- **Overview:** Live metrics and last-tested upstream latency.
 - **Query Log:** Bounded query history with domain search (`Ctrl+F`), status filtering, numeric latency sorting, and right-click actions to block, bypass, or inspect.
-- **Servers & Pools:** Upstream servers, pools, default target, and inline tests.
+- **Servers & Pools:** Upstream servers, pools, default target, and inline latency tests. Search pool members by name or protocol and select or clear all members at once.
 - **Rules:** First-match routing and blocking rules, with keyboard reordering.
 - **Settings:** Listener and cache options, security, background operation, logging, and optional local forwarding proxy settings.
 - **System Log:** Diagnostics and operational messages.
+
+The status bar shows live query totals, blocked queries, queries per second, and the cache hit rate.
 
 The DNS Query Inspector separates the event summary, request, and response. It shows decoded fields—including CNAME targets, MX preference and exchange, and SRV priority, weight, port, and target—alongside raw hexadecimal data. Missing and malformed packet sections are identified explicitly. Users can search decoded fields and filter packet hex, ASCII, and offset lines; hex filtering is debounced and highlights the first match on each visible line.
 
 ## Public resolver and relay browser
 
-The browser synchronizes with the official [DNSCrypt resolvers repository](https://github.com/DNSCrypt/dnscrypt-resolvers), including public resolvers, relays, ODoH servers, and ODoH relays. It supports search by name, country, and protocol; capability filters for DNSSEC, no logs, and no filter; and live RTT benchmarking. Latency sorts numerically by default and is indicated with threshold-based colors.
+The browser synchronizes with the official [DNSCrypt resolvers repository](https://github.com/DNSCrypt/dnscrypt-resolvers), including public resolvers, relays, ODoH servers, and ODoH relays. It supports search by name, country, and protocol; capability filters for DNSSEC, no logs, and no filter; and live RTT benchmarking. Click a row or its checkbox to select it, or use Ctrl/Shift-click to select multiple rows. Latency sorts numerically by default and is indicated with threshold-based colors.
 
 Users can import resolver or relay lists from Markdown (`.md` or `.markdown`), CSV, and TXT files up to 8 MiB. Imports replace the currently displayed catalog; **Refresh from Web** restores the built-in repository list. Items with malformed stamps are marked **Invalid** in the browser, and importing an invalid stamp into the resolver configuration is rejected. Relay stamps are not accepted as standalone resolver upstreams. The browser also supports one-click server import and server-pool generation.
 

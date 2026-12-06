@@ -2,6 +2,10 @@
 
 Notable changes to 9NS are recorded here.
 
+## [1.2.4] - 2026-12-06
+
+- move live metrics to the status bar and improve resolver and pool selection
+
 ## [1.2.3] - 2026-12-06
 
 - Import public resolver and relay lists from Markdown, CSV, or TXT files. Use Refresh from Web to restore the built-in catalog.
