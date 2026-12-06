@@ -1367,6 +1367,38 @@ Replace the current configuration?</source>
         <source>Pool &apos;%1&apos; created with %2 servers and &apos;fastest&apos; strategy.</source>
         <translation>पूल '%1' को %2 सर्वर और 'fastest' रणनीति के साथ बनाया गया।</translation>
     </message>
+    <message>
+        <source>Import from File…</source>
+        <translation>फ़ाइल से आयात करें…</translation>
+    </message>
+    <message>
+        <source>Resolver lists (*.md *.markdown *.csv *.txt);;All files (*)</source>
+        <translation>रिज़ॉल्वर सूचियाँ (*.md *.markdown *.csv *.txt);;सभी फ़ाइलें (*)</translation>
+    </message>
+    <message>
+        <source>The selected file exceeds the 8 MiB size limit.</source>
+        <translation>चयनित फ़ाइल 8 MiB की आकार सीमा से बड़ी है।</translation>
+    </message>
+    <message>
+        <source>The selected file is empty.</source>
+        <translation>चयनित फ़ाइल खाली है।</translation>
+    </message>
+    <message>
+        <source>The selected file could not be read.</source>
+        <translation>चयनित फ़ाइल पढ़ी नहीं जा सकी।</translation>
+    </message>
+    <message>
+        <source>The CSV file contains an unterminated quoted field.</source>
+        <translation>CSV फ़ाइल में एक ऐसा उद्धृत फ़ील्ड है जिसका उद्धरण बंद नहीं हुआ।</translation>
+    </message>
+    <message>
+        <source>No resolver or relay entries were found in the selected file.</source>
+        <translation>चयनित फ़ाइल में कोई रिज़ॉल्वर या रिले प्रविष्टि नहीं मिली।</translation>
+    </message>
+    <message>
+        <source>Choose a Markdown (.md or .markdown), CSV (.csv), or TXT (.txt) file.</source>
+        <translation>Markdown (.md या .markdown), CSV (.csv), या TXT (.txt) फ़ाइल चुनें।</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>

@@ -1367,6 +1367,38 @@ Replace the current configuration?</source>
         <source>Pool &apos;%1&apos; created with %2 servers and &apos;fastest&apos; strategy.</source>
         <translation>Пул «%1» создан с %2 серверами и стратегией «самый быстрый».</translation>
     </message>
+    <message>
+        <source>Import from File…</source>
+        <translation>Импортировать из файла…</translation>
+    </message>
+    <message>
+        <source>Resolver lists (*.md *.markdown *.csv *.txt);;All files (*)</source>
+        <translation>Списки резолверов (*.md *.markdown *.csv *.txt);;Все файлы (*)</translation>
+    </message>
+    <message>
+        <source>The selected file exceeds the 8 MiB size limit.</source>
+        <translation>Размер выбранного файла превышает ограничение в 8 МиБ.</translation>
+    </message>
+    <message>
+        <source>The selected file is empty.</source>
+        <translation>Выбранный файл пуст.</translation>
+    </message>
+    <message>
+        <source>The selected file could not be read.</source>
+        <translation>Не удалось прочитать выбранный файл.</translation>
+    </message>
+    <message>
+        <source>The CSV file contains an unterminated quoted field.</source>
+        <translation>В CSV-файле есть поле с незакрытыми кавычками.</translation>
+    </message>
+    <message>
+        <source>No resolver or relay entries were found in the selected file.</source>
+        <translation>В выбранном файле не найдены записи резолверов или ретрансляторов.</translation>
+    </message>
+    <message>
+        <source>Choose a Markdown (.md or .markdown), CSV (.csv), or TXT (.txt) file.</source>
+        <translation>Выберите файл Markdown (.md или .markdown), CSV (.csv) или TXT (.txt).</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>

@@ -1367,6 +1367,38 @@ Möchten Sie die aktuelle Konfiguration ersetzen?</translation>
         <source>Pool &apos;%1&apos; created with %2 servers and &apos;fastest&apos; strategy.</source>
         <translation>Pool '%1' mit %2 Servern und der Strategie 'fastest' erstellt.</translation>
     </message>
+    <message>
+        <source>Import from File…</source>
+        <translation>Aus Datei importieren…</translation>
+    </message>
+    <message>
+        <source>Resolver lists (*.md *.markdown *.csv *.txt);;All files (*)</source>
+        <translation>Resolverlisten (*.md *.markdown *.csv *.txt);;Alle Dateien (*)</translation>
+    </message>
+    <message>
+        <source>The selected file exceeds the 8 MiB size limit.</source>
+        <translation>Die ausgewählte Datei überschreitet die Größenbegrenzung von 8 MiB.</translation>
+    </message>
+    <message>
+        <source>The selected file is empty.</source>
+        <translation>Die ausgewählte Datei ist leer.</translation>
+    </message>
+    <message>
+        <source>The selected file could not be read.</source>
+        <translation>Die ausgewählte Datei konnte nicht gelesen werden.</translation>
+    </message>
+    <message>
+        <source>The CSV file contains an unterminated quoted field.</source>
+        <translation>Die CSV-Datei enthält ein nicht abgeschlossenes Feld in Anführungszeichen.</translation>
+    </message>
+    <message>
+        <source>No resolver or relay entries were found in the selected file.</source>
+        <translation>In der ausgewählten Datei wurden keine Resolver- oder Relay-Einträge gefunden.</translation>
+    </message>
+    <message>
+        <source>Choose a Markdown (.md or .markdown), CSV (.csv), or TXT (.txt) file.</source>
+        <translation>Wählen Sie eine Markdown-Datei (.md oder .markdown), CSV-Datei (.csv) oder TXT-Datei (.txt).</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>

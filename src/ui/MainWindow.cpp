@@ -498,9 +498,6 @@ void MainWindow::buildUi() {
 
 void MainWindow::wirePages() {
     // Overview
-    connect(overviewPage_, &OverviewPage::startStopRequested, this, &MainWindow::onToggleEngine);
-    connect(overviewPage_, &OverviewPage::saveRequested, this, &MainWindow::onSaveConfig);
-    connect(overviewPage_, &OverviewPage::flushCacheRequested, this, &MainWindow::onFlushCache);
     connect(overviewPage_, &OverviewPage::testUpstreamRequested, this, [this](int row) {
         sidebar_->setCurrentRow(2);
         serversPoolsPage_->selectUpstreamRow(row);
@@ -914,31 +911,11 @@ void MainWindow::updateState() {
             }
         }
 
-        QString statusText = tr("<font color='green'>● Running</font> on port %1").arg(engine_.port());
-        if (engine_.systemDnsActive()) {
-            statusText += tr(" | <b>System DNS Active</b>");
-            // Leak prevention is applied together with the system DNS redirection,
-            // so it is only claimed when that redirection is actually active.
-            if (runtimeConfig_.preventDnsLeaks) statusText += tr(" | <b>Leak Protection On</b>");
-        } else if (runtimeConfig_.systemDns) {
-            statusText += tr(" | <font color='#e67e22'><b>System DNS Inactive (Run as Administrator)</b></font>");
-        }
         if (engine_.forwardProxyEnabled()) {
             const QString forwardStatus = engine_.forwardProxyRunning()
                 ? tr("Forward proxy: loopback port %1").arg(engine_.forwardProxyPort())
                 : tr("Forward proxy: failed (see System Log)");
-            statusText += QStringLiteral(" | ") + forwardStatus;
             if (headerStatusBadge_) headerStatusBadge_->setText(headerStatusBadge_->text() + QStringLiteral(" | ") + forwardStatus);
-        }
-        if (runtimeConfig_.upstreamProxy.enabled) {
-            const QString upstreamStatus = tr("Upstream proxy: %1 %2:%3")
-                .arg(QString::fromStdString(runtimeConfig_.upstreamProxy.type))
-                .arg(QString::fromStdString(runtimeConfig_.upstreamProxy.address))
-                .arg(runtimeConfig_.upstreamProxy.port);
-            statusText += QStringLiteral(" | ") + upstreamStatus;
-        }
-        if (overviewPage_) {
-            overviewPage_->setProtectionSummary(statusText);
         }
         if (trayIcon_) {
             trayIcon_->setIcon(createStatusIcon(QColor(34, 139, 34)));
@@ -970,9 +947,6 @@ void MainWindow::updateState() {
             ));
         }
 
-        if (overviewPage_) {
-            overviewPage_->setProtectionSummary(tr("<font color='gray'>○ Protection Stopped</font>"));
-        }
         if (trayIcon_) {
             trayIcon_->setIcon(createStatusIcon(Qt::gray));
             trayIcon_->setToolTip(tr("9NS - Stopped"));

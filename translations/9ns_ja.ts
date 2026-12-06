@@ -1367,6 +1367,38 @@ Replace the current configuration?</source>
         <source>Pool &apos;%1&apos; created with %2 servers and &apos;fastest&apos; strategy.</source>
         <translation>「%1」プールを %2 台のサーバーと「最速」戦略で作成しました。</translation>
     </message>
+    <message>
+        <source>Import from File…</source>
+        <translation>ファイルからインポート…</translation>
+    </message>
+    <message>
+        <source>Resolver lists (*.md *.markdown *.csv *.txt);;All files (*)</source>
+        <translation>リゾルバーリスト (*.md *.markdown *.csv *.txt);;すべてのファイル (*)</translation>
+    </message>
+    <message>
+        <source>The selected file exceeds the 8 MiB size limit.</source>
+        <translation>選択したファイルは 8 MiB のサイズ制限を超えています。</translation>
+    </message>
+    <message>
+        <source>The selected file is empty.</source>
+        <translation>選択したファイルは空です。</translation>
+    </message>
+    <message>
+        <source>The selected file could not be read.</source>
+        <translation>選択したファイルを読み込めませんでした。</translation>
+    </message>
+    <message>
+        <source>The CSV file contains an unterminated quoted field.</source>
+        <translation>CSV ファイルに閉じていない引用符付きフィールドがあります。</translation>
+    </message>
+    <message>
+        <source>No resolver or relay entries were found in the selected file.</source>
+        <translation>選択したファイルにリゾルバーまたはリレーの項目が見つかりませんでした。</translation>
+    </message>
+    <message>
+        <source>Choose a Markdown (.md or .markdown), CSV (.csv), or TXT (.txt) file.</source>
+        <translation>Markdown（.md または .markdown）、CSV（.csv）、または TXT（.txt）ファイルを選択してください。</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>

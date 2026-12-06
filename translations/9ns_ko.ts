@@ -1367,6 +1367,38 @@ Replace the current configuration?</source>
         <source>Pool &apos;%1&apos; created with %2 servers and &apos;fastest&apos; strategy.</source>
         <translation>서버 %2개와 'fastest' 전략으로 풀 '%1'을(를) 만들었습니다.</translation>
     </message>
+    <message>
+        <source>Import from File…</source>
+        <translation>파일에서 가져오기…</translation>
+    </message>
+    <message>
+        <source>Resolver lists (*.md *.markdown *.csv *.txt);;All files (*)</source>
+        <translation>리졸버 목록 (*.md *.markdown *.csv *.txt);;모든 파일 (*)</translation>
+    </message>
+    <message>
+        <source>The selected file exceeds the 8 MiB size limit.</source>
+        <translation>선택한 파일이 8 MiB 크기 제한을 초과합니다.</translation>
+    </message>
+    <message>
+        <source>The selected file is empty.</source>
+        <translation>선택한 파일이 비어 있습니다.</translation>
+    </message>
+    <message>
+        <source>The selected file could not be read.</source>
+        <translation>선택한 파일을 읽을 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>The CSV file contains an unterminated quoted field.</source>
+        <translation>CSV 파일에 닫히지 않은 따옴표 필드가 있습니다.</translation>
+    </message>
+    <message>
+        <source>No resolver or relay entries were found in the selected file.</source>
+        <translation>선택한 파일에서 리졸버 또는 릴레이 항목을 찾지 못했습니다.</translation>
+    </message>
+    <message>
+        <source>Choose a Markdown (.md or .markdown), CSV (.csv), or TXT (.txt) file.</source>
+        <translation>Markdown(.md 또는 .markdown), CSV(.csv) 또는 TXT(.txt) 파일을 선택하세요.</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>

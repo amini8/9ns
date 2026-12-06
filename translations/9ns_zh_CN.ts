@@ -1367,6 +1367,38 @@ Replace the current configuration?</source>
         <source>Pool &apos;%1&apos; created with %2 servers and &apos;fastest&apos; strategy.</source>
         <translation>已创建池“%1”，包含 %2 个服务器，采用“最快”策略。</translation>
     </message>
+    <message>
+        <source>Import from File…</source>
+        <translation>从文件导入…</translation>
+    </message>
+    <message>
+        <source>Resolver lists (*.md *.markdown *.csv *.txt);;All files (*)</source>
+        <translation>解析器列表 (*.md *.markdown *.csv *.txt);;所有文件 (*)</translation>
+    </message>
+    <message>
+        <source>The selected file exceeds the 8 MiB size limit.</source>
+        <translation>所选文件超过 8 MiB 大小限制。</translation>
+    </message>
+    <message>
+        <source>The selected file is empty.</source>
+        <translation>所选文件为空。</translation>
+    </message>
+    <message>
+        <source>The selected file could not be read.</source>
+        <translation>无法读取所选文件。</translation>
+    </message>
+    <message>
+        <source>The CSV file contains an unterminated quoted field.</source>
+        <translation>CSV 文件包含未闭合引号的字段。</translation>
+    </message>
+    <message>
+        <source>No resolver or relay entries were found in the selected file.</source>
+        <translation>在所选文件中未找到解析器或中继条目。</translation>
+    </message>
+    <message>
+        <source>Choose a Markdown (.md or .markdown), CSV (.csv), or TXT (.txt) file.</source>
+        <translation>请选择 Markdown（.md 或 .markdown）、CSV（.csv）或 TXT（.txt）文件。</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>

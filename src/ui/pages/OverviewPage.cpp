@@ -2,10 +2,8 @@
 
 #include <QGridLayout>
 #include <QGroupBox>
-#include <QHBoxLayout>
 #include <QHeaderView>
 #include <QLabel>
-#include <QPushButton>
 #include <QTableWidget>
 #include <QVBoxLayout>
 
@@ -38,27 +36,6 @@ OverviewPage::OverviewPage(QWidget* parent) : QWidget(parent) {
     root->setContentsMargins(Theme::spacingNormal(), Theme::spacingNormal(), Theme::spacingNormal(), Theme::spacingNormal());
     root->setSpacing(Theme::spacingNormal());
 
-    auto* summaryBox = new QGroupBox(tr("Protection"), this);
-    auto* summaryLayout = new QVBoxLayout(summaryBox);
-    summaryLabel_ = new QLabel(summaryBox);
-    summaryLabel_->setWordWrap(true);
-    summaryLabel_->setTextFormat(Qt::RichText);
-    summaryLayout->addWidget(summaryLabel_);
-
-    auto* actions = new QHBoxLayout();
-    auto* startStopBtn = new QPushButton(tr("Start / Stop"), summaryBox);
-    connect(startStopBtn, &QPushButton::clicked, this, &OverviewPage::startStopRequested);
-    auto* saveBtn = new QPushButton(tr("Save Changes"), summaryBox);
-    connect(saveBtn, &QPushButton::clicked, this, &OverviewPage::saveRequested);
-    auto* flushBtn = new QPushButton(tr("Flush Cache"), summaryBox);
-    connect(flushBtn, &QPushButton::clicked, this, &OverviewPage::flushCacheRequested);
-    actions->addWidget(startStopBtn);
-    actions->addWidget(saveBtn);
-    actions->addWidget(flushBtn);
-    actions->addStretch(1);
-    summaryLayout->addLayout(actions);
-    root->addWidget(summaryBox);
-
     auto* metricsBox = new QGroupBox(tr("Current Metrics"), this);
     auto* grid = new QGridLayout(metricsBox);
     grid->setHorizontalSpacing(Theme::spacingLarge());
@@ -89,10 +66,6 @@ OverviewPage::OverviewPage(QWidget* parent) : QWidget(parent) {
     });
     latencyLayout->addWidget(upstreamTable_);
     root->addWidget(latencyBox, 1);
-}
-
-void OverviewPage::setProtectionSummary(const QString& html) {
-    summaryLabel_->setText(html);
 }
 
 void OverviewPage::setMetrics(quint64 totalQueries, quint64 blockedQueries, double qps, double hitRatePercent) {

@@ -55,6 +55,7 @@ qt_add_executable(9ns WIN32
     src/core/Proxy.cpp
     src/core/ProxyProtocol.cpp
     src/core/Resolver.cpp
+    src/core/RuntimeError.cpp
     src/core/Rules.cpp
     src/core/SystemDns.cpp
     src/core/WindowsService.cpp

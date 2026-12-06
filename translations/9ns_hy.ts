@@ -1367,6 +1367,38 @@ Replace the current configuration?</source>
         <source>Pool &apos;%1&apos; created with %2 servers and &apos;fastest&apos; strategy.</source>
         <translation>Լողավազան%1ստեղծվել է %2 սերվերներ և «ամենաարագ» ռազմավարություն:</translation>
     </message>
+    <message>
+        <source>Import from File…</source>
+        <translation>Ներմուծել ֆայլից…</translation>
+    </message>
+    <message>
+        <source>Resolver lists (*.md *.markdown *.csv *.txt);;All files (*)</source>
+        <translation>Լուծիչների ցանկեր (*.md *.markdown *.csv *.txt);;Բոլոր ֆայլերը (*)</translation>
+    </message>
+    <message>
+        <source>The selected file exceeds the 8 MiB size limit.</source>
+        <translation>Ընտրված ֆայլի չափը գերազանցում է 8 MiB սահմանաչափը։</translation>
+    </message>
+    <message>
+        <source>The selected file is empty.</source>
+        <translation>Ընտրված ֆայլը դատարկ է։</translation>
+    </message>
+    <message>
+        <source>The selected file could not be read.</source>
+        <translation>Չհաջողվեց կարդալ ընտրված ֆայլը։</translation>
+    </message>
+    <message>
+        <source>The CSV file contains an unterminated quoted field.</source>
+        <translation>CSV ֆայլը պարունակում է չփակված չակերտներով դաշտ։</translation>
+    </message>
+    <message>
+        <source>No resolver or relay entries were found in the selected file.</source>
+        <translation>Ընտրված ֆայլում լուծիչի կամ ռելեի գրառումներ չեն գտնվել։</translation>
+    </message>
+    <message>
+        <source>Choose a Markdown (.md or .markdown), CSV (.csv), or TXT (.txt) file.</source>
+        <translation>Ընտրեք Markdown (.md կամ .markdown), CSV (.csv) կամ TXT (.txt) ֆայլ։</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>

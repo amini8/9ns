@@ -50,6 +50,7 @@ signals:
 private slots:
     void onFilterChanged();
     void onRefreshFromWeb();
+    void onImportFromFile();
     void onPingSelected();
     void onAddSelectedToServers();
     void onCreatePoolFromSelected();

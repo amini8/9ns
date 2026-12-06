@@ -1367,6 +1367,38 @@ Replace the current configuration?</source>
         <source>Pool &apos;%1&apos; created with %2 servers and &apos;fastest&apos; strategy.</source>
         <translation>تم إنشاء المجموعة '%1' باستخدام %2 خادمًا واستراتيجية 'الأسرع'.</translation>
     </message>
+    <message>
+        <source>Import from File…</source>
+        <translation>استيراد من ملف…</translation>
+    </message>
+    <message>
+        <source>Resolver lists (*.md *.markdown *.csv *.txt);;All files (*)</source>
+        <translation>قوائم المحللات (*.md *.markdown *.csv *.txt);;كل الملفات (*)</translation>
+    </message>
+    <message>
+        <source>The selected file exceeds the 8 MiB size limit.</source>
+        <translation>يتجاوز حجم الملف المحدد الحد الأقصى البالغ 8 MiB.</translation>
+    </message>
+    <message>
+        <source>The selected file is empty.</source>
+        <translation>الملف المحدد فارغ.</translation>
+    </message>
+    <message>
+        <source>The selected file could not be read.</source>
+        <translation>تعذرت قراءة الملف المحدد.</translation>
+    </message>
+    <message>
+        <source>The CSV file contains an unterminated quoted field.</source>
+        <translation>يحتوي ملف CSV على حقل مقتبس غير مُغلق.</translation>
+    </message>
+    <message>
+        <source>No resolver or relay entries were found in the selected file.</source>
+        <translation>لم يتم العثور على أي إدخالات لمحللات أو مرحّلات في الملف المحدد.</translation>
+    </message>
+    <message>
+        <source>Choose a Markdown (.md or .markdown), CSV (.csv), or TXT (.txt) file.</source>
+        <translation>اختر ملف Markdown ‏(.md أو .markdown) أو CSV ‏(.csv) أو TXT ‏(.txt).</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>

@@ -1,6 +1,7 @@
 #include "ui/PublicResolversDialog.h"
 
 #include <algorithm>
+#include <cstdint>
 #include <functional>
 #include <string>
 #include <stdexcept>
@@ -11,8 +12,12 @@
 #include <QClipboard>
 #include <QColor>
 #include <QComboBox>
+#include <QByteArray>
 #include <QFont>
 #include <QFormLayout>
+#include <QFile>
+#include <QFileDialog>
+#include <QFileInfo>
 #include <QGuiApplication>
 #include <QHBoxLayout>
 #include <QHeaderView>
@@ -48,6 +53,39 @@ QString qstr(const std::string& s) {
 // tooltip as plain text).
 QString literalToolTip(const QString& text) {
     return QStringLiteral("<qt>%1</qt>").arg(Qt::convertFromPlainText(text));
+}
+
+class LatencyTableWidgetItem final : public QTableWidgetItem {
+public:
+    using QTableWidgetItem::QTableWidgetItem;
+
+    bool operator<(const QTableWidgetItem& other) const override {
+        bool thisIsLatency = false;
+        bool otherIsLatency = false;
+        const qlonglong thisLatency =
+            text().section(QLatin1Char(' '), 0, 0).toLongLong(&thisIsLatency);
+        const qlonglong otherLatency =
+            other.text().section(QLatin1Char(' '), 0, 0).toLongLong(&otherIsLatency);
+        if (thisIsLatency != otherIsLatency) return thisIsLatency;
+        if (thisIsLatency) return thisLatency < otherLatency;
+        return QTableWidgetItem::operator<(other);
+    }
+};
+
+struct LatencyStyle {
+    QColor foreground;
+    QColor background;
+    QString range;
+};
+
+LatencyStyle latencyStyle(uint32_t rttMs) {
+    if (rttMs < 50) {
+        return {QColor(0, 102, 51), QColor(220, 252, 231), QStringLiteral("<50 ms")};
+    }
+    if (rttMs < 150) {
+        return {QColor(146, 64, 14), QColor(254, 243, 199), QStringLiteral("50–149 ms")};
+    }
+    return {QColor(153, 27, 27), QColor(254, 226, 226), QStringLiteral("≥150 ms")};
 }
 
 // Runs one unit of background work on a pool thread. The work posts its result
@@ -169,6 +207,11 @@ void PublicResolversDialog::buildUi() {
     connect(refreshBtn_, &QPushButton::clicked, this, &PublicResolversDialog::onRefreshFromWeb);
     filterRow->addWidget(refreshBtn_);
 
+    auto* importFileBtn = new QPushButton(tr("Import from File…"), this);
+    importFileBtn->setObjectName(QStringLiteral("importResolverFileButton"));
+    connect(importFileBtn, &QPushButton::clicked, this, &PublicResolversDialog::onImportFromFile);
+    filterRow->addWidget(importFileBtn);
+
     mainLayout->addLayout(filterRow);
 
     // Table
@@ -185,6 +228,11 @@ void PublicResolversDialog::buildUi() {
     table_->horizontalHeader()->setSectionResizeMode(4, QHeaderView::ResizeToContents);
     table_->horizontalHeader()->setSectionResizeMode(5, QHeaderView::ResizeToContents);
     table_->horizontalHeader()->setSectionResizeMode(6, QHeaderView::Stretch);
+    table_->horizontalHeader()->setSortIndicator(5, Qt::AscendingOrder);
+    table_->horizontalHeaderItem(5)->setToolTip(QStringLiteral(
+        "<qt><span style='color:#006633'>●</span> &lt;50 ms&nbsp;&nbsp;"
+        "<span style='color:#92400E'>●</span> 50–149 ms&nbsp;&nbsp;"
+        "<span style='color:#991B1B'>●</span> ≥150 ms</qt>"));
     table_->setSelectionBehavior(QAbstractItemView::SelectRows);
     table_->setSelectionMode(QAbstractItemView::ExtendedSelection);
     table_->setEditTriggers(QAbstractItemView::NoEditTriggers);
@@ -295,6 +343,86 @@ void PublicResolversDialog::onRefreshFromWeb() {
     loadData(true);
 }
 
+void PublicResolversDialog::onImportFromFile() {
+    const QString path = QFileDialog::getOpenFileName(
+        this, tr("Public Resolvers & Relays Browser"), QString(),
+        tr("Resolver lists (*.md *.markdown *.csv *.txt);;All files (*)"));
+    if (path.isEmpty()) return;
+
+    QFile file(path);
+    if (!file.open(QIODevice::ReadOnly)) {
+        services_.notice(tr("Public Resolvers & Relays Browser"), file.errorString(), true);
+        return;
+    }
+    std::string content;
+    std::string error;
+    resolvers::ListErrorCode errorCode = resolvers::ListErrorCode::None;
+    const auto localizedError = [this](
+        resolvers::ListErrorCode code, const std::string& detail) {
+        switch (code) {
+        case resolvers::ListErrorCode::SizeLimitExceeded:
+            return tr("The selected file exceeds the 8 MiB size limit.");
+        case resolvers::ListErrorCode::EmptyInput:
+            return tr("The selected file is empty.");
+        case resolvers::ListErrorCode::ReadFailed: {
+            const QString summary = tr("The selected file could not be read.");
+            const QString rawDetail = qstr(detail);
+            if (rawDetail.isEmpty()) return summary;
+            return summary + QStringLiteral("\n") + rawDetail;
+        }
+        case resolvers::ListErrorCode::ReadMadeNoProgress:
+            return tr("The selected file could not be read.");
+        case resolvers::ListErrorCode::CsvUnterminatedQuotedField:
+            return tr("The CSV file contains an unterminated quoted field.");
+        case resolvers::ListErrorCode::NoEntries:
+            return tr("No resolver or relay entries were found in the selected file.");
+        case resolvers::ListErrorCode::UnsupportedFileType:
+            return tr("Choose a Markdown (.md or .markdown), CSV (.csv), or TXT (.txt) file.");
+        case resolvers::ListErrorCode::None:
+            break;
+        }
+        return qstr(detail);
+    };
+    if (!resolvers::readBounded([&file](std::string& chunk, bool& eof, std::string& readError) {
+            const QByteArray bytes = file.read(65536);
+            if (file.error() != QFile::NoError) {
+                readError = file.errorString().toStdString();
+                return false;
+            }
+            chunk.assign(bytes.constData(), static_cast<size_t>(bytes.size()));
+            eof = file.atEnd();
+            return true;
+        }, content, error, &errorCode)) {
+        services_.notice(tr("Public Resolvers & Relays Browser"),
+                         localizedError(errorCode, error), true);
+        return;
+    }
+
+    auto items = resolvers::parseUserFile(
+        content, QFileInfo(path).suffix().toStdString(), error, &errorCode);
+    if (items.empty()) {
+        services_.notice(tr("Public Resolvers & Relays Browser"),
+                         localizedError(errorCode, error), true);
+        return;
+    }
+    ++loadGeneration_;
+    ++pingGeneration_;
+    jobs_->cancelAll();
+    progressTotal_ = 0;
+    progressDone_ = 0;
+    progressBar_->setVisible(false);
+    unsetCursor();
+    refreshBtn_->setEnabled(true);
+    table_->clearSelection();
+    allItems_ = std::move(items);
+    searchEdit_->clear();
+    protocolCombo_->setCurrentIndex(0);
+    dnssecCheck_->setChecked(false);
+    noLogCheck_->setChecked(false);
+    noFilterCheck_->setChecked(false);
+    onFilterChanged();
+}
+
 void PublicResolversDialog::onFilterChanged() {
     filteredIndices_.clear();
     const QString query = searchEdit_->text().trimmed().toLower();
@@ -337,8 +465,6 @@ void PublicResolversDialog::populateTable() {
     table_->clearSelection();
     table_->setSortingEnabled(false);
     table_->setRowCount(static_cast<int>(filteredIndices_.size()));
-    QItemSelection visibleSelection;
-
     for (int row = 0; row < static_cast<int>(filteredIndices_.size()); ++row) {
         const int itemIdx = filteredIndices_[row];
         const auto& item = allItems_[itemIdx];
@@ -351,11 +477,6 @@ void PublicResolversDialog::populateTable() {
         f.setBold(true);
         nameItem->setFont(f);
         table_->setItem(row, 0, nameItem);
-        if (std::binary_search(selected.begin(), selected.end(), itemIdx)) {
-            const auto index = table_->indexFromItem(nameItem);
-            visibleSelection.select(index, index);
-        }
-
         auto* protoItem = new QTableWidgetItem(qstr(item.protocol));
         if (item.protocol == "DoH") {
             protoItem->setForeground(QColor(0, 102, 204));
@@ -370,7 +491,7 @@ void PublicResolversDialog::populateTable() {
         table_->setItem(row, 3, new QTableWidgetItem(item.noLog ? tr("Yes") : QStringLiteral("-")));
         table_->setItem(row, 4, new QTableWidgetItem(item.noFilter ? tr("Yes") : QStringLiteral("-")));
 
-        auto* latencyItem = new QTableWidgetItem(QStringLiteral("-"));
+        auto* latencyItem = new LatencyTableWidgetItem(QStringLiteral("-"));
         latencyItem->setTextAlignment(Qt::AlignCenter);
         table_->setItem(row, 5, latencyItem);
 
@@ -379,6 +500,17 @@ void PublicResolversDialog::populateTable() {
         table_->setItem(row, 6, descItem);
     }
 
+    table_->setSortingEnabled(true);
+    QItemSelection visibleSelection;
+    for (int row = 0; row < table_->rowCount(); ++row) {
+        auto* nameItem = table_->item(row, 0);
+        if (!nameItem ||
+            !std::binary_search(selected.begin(), selected.end(), nameItem->data(Qt::UserRole).toInt())) {
+            continue;
+        }
+        const auto index = table_->indexFromItem(nameItem);
+        visibleSelection.select(index, index);
+    }
     table_->selectionModel()->select(visibleSelection, QItemSelectionModel::Select | QItemSelectionModel::Rows);
     statusLabel_->setText(
         tr("Showing %1 of %2 items (Total: %3 public resolvers, %4 relays)")
@@ -478,7 +610,7 @@ void PublicResolversDialog::onPingSelected() {
             if (row >= 0) {
                 auto* latItem = table_->item(row, 5);
                 if (!latItem) {
-                    latItem = new QTableWidgetItem();
+                    latItem = new LatencyTableWidgetItem();
                     table_->setItem(row, 5, latItem);
                 }
                 latItem->setText(tr("Not a resolver"));
@@ -509,19 +641,20 @@ void PublicResolversDialog::onPingFinished(const PingResult& result) {
     if (row >= 0) {
         auto* latItem = table_->item(row, 5);
         if (!latItem) {
-            latItem = new QTableWidgetItem();
+            latItem = new LatencyTableWidgetItem();
             table_->setItem(row, 5, latItem);
         }
         if (result.ok) {
-            QColor textColor = Qt::black;
-            if (result.rttMs < 50) textColor = QColor(0, 153, 0);
-            else if (result.rttMs < 150) textColor = QColor(204, 153, 0);
-            else textColor = QColor(204, 0, 0);
+            const auto style = latencyStyle(result.rttMs);
             latItem->setText(QStringLiteral("%1 ms").arg(result.rttMs));
-            latItem->setForeground(textColor);
+            latItem->setForeground(style.foreground);
+            latItem->setBackground(style.background);
+            latItem->setToolTip(QStringLiteral("%1 ms — %2").arg(result.rttMs).arg(style.range));
         } else {
             latItem->setText(result.error.isEmpty() ? tr("Timeout") : result.error);
-            latItem->setForeground(Qt::red);
+            latItem->setForeground(QColor(153, 27, 27));
+            latItem->setBackground(QColor(254, 226, 226));
+            latItem->setToolTip(literalToolTip(result.error.isEmpty() ? tr("Timeout") : result.error));
         }
     }
 

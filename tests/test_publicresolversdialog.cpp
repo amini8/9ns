@@ -1,15 +1,19 @@
 #include <QtTest/QtTest>
 
 #include <QClipboard>
+#include <QColor>
 #include <QComboBox>
 #include <QGuiApplication>
+#include <QHeaderView>
 #include <QLineEdit>
 #include <QProgressBar>
+#include <QPushButton>
 #include <QSignalSpy>
 #include <QStyleOptionViewItem>
 #include <QTableWidget>
 
 #include <atomic>
+#include <cstdint>
 
 #include "PublicResolverFixtures.h"
 #include "ui/PublicResolversDialog.h"
@@ -114,6 +118,55 @@ private slots:
         QVERIFY(table->selectedRanges().isEmpty());
     }
 
+    void tableDefaultsToNumericLatencySort() {
+        Config current = config();
+        std::atomic<int> probes{0};
+        QStringList warnings;
+        PublicResolversDialog dialog(
+            current, services({item(0x02, "zeta"), item(0x04, "alpha")}, probes, warnings));
+        dialog.show();
+        auto* table = dialog.findChild<QTableWidget*>(QStringLiteral("resolversTable"));
+        QVERIFY(table);
+        QVERIFY(dialog.findChild<QPushButton*>(QStringLiteral("importResolverFileButton")));
+        QTRY_COMPARE(table->rowCount(), 2);
+        QVERIFY(table->isSortingEnabled());
+        QVERIFY(table->horizontalHeader()->sectionsClickable());
+        QCOMPARE(table->horizontalHeader()->sortIndicatorSection(), 5);
+        QCOMPARE(table->horizontalHeader()->sortIndicatorOrder(), Qt::AscendingOrder);
+
+        const auto rowForName = [table](const QString& name) {
+            for (int row = 0; row < table->rowCount(); ++row) {
+                if (table->item(row, 0)->text() == name) return row;
+            }
+            return -1;
+        };
+        const int alphaRow = rowForName(QStringLiteral("alpha"));
+        const int zetaRow = rowForName(QStringLiteral("zeta"));
+        QVERIFY(alphaRow >= 0 && zetaRow >= 0);
+        selectRows(table, alphaRow, alphaRow);
+        auto* alphaLatency = table->item(alphaRow, 5);
+        auto* zetaLatency = table->item(zetaRow, 5);
+        alphaLatency->setText(QStringLiteral("100 ms"));
+        zetaLatency->setText(QStringLiteral("20 ms"));
+        table->sortItems(5, Qt::AscendingOrder);
+        QCOMPARE(table->item(0, 0)->text(), QStringLiteral("zeta"));
+        QCOMPARE(table->item(0, 5)->text(), QStringLiteral("20 ms"));
+        QCOMPARE(table->item(1, 0)->text(), QStringLiteral("alpha"));
+        QCOMPARE(table->item(1, 5)->text(), QStringLiteral("100 ms"));
+        QVERIFY(table->item(1, 0)->isSelected());
+        QCOMPARE(table->item(1, 0)->checkState(), Qt::Checked);
+
+        table->sortItems(5, Qt::DescendingOrder);
+        QCOMPARE(table->item(0, 0)->text(), QStringLiteral("alpha"));
+        QCOMPARE(table->item(1, 0)->text(), QStringLiteral("zeta"));
+        QVERIFY(table->item(0, 0)->isSelected());
+
+        table->sortItems(0, Qt::DescendingOrder);
+        QCOMPARE(table->item(0, 0)->text(), QStringLiteral("zeta"));
+        QCOMPARE(table->item(1, 0)->text(), QStringLiteral("alpha"));
+        QVERIFY(table->item(1, 0)->isSelected());
+    }
+
     void mixedSelectionDoesNotMutateAndRelayCanBeCopied() {
         Config current = config();
         std::atomic<int> probes{0};
@@ -197,6 +250,56 @@ private slots:
         QTRY_COMPARE(table->item(3, 5)->text(), QStringLiteral("7 ms"));
         for (int row : {4, 5, 6}) QCOMPARE(table->item(row, 5)->text(), QStringLiteral("Not a resolver"));
         QCOMPARE(current.upstreams.size(), size_t(1));
+    }
+
+    void latencyThresholdsAreColorCoded() {
+        Config current = config();
+        std::atomic<int> probes{0};
+        QStringList warnings;
+        std::vector<PublicDnsItem> entries = {
+            item(0x02, "fast49"), item(0x02, "mid50"), item(0x02, "mid149"), item(0x02, "slow150")};
+        auto testServices = services(entries, probes, warnings);
+        testServices.probe = [&probes](const UpstreamConfig& config, uint32_t& rttMs, std::string&) {
+            ++probes;
+            if (config.name == "fast49") rttMs = 49;
+            else if (config.name == "mid50") rttMs = 50;
+            else if (config.name == "mid149") rttMs = 149;
+            else rttMs = 150;
+            return true;
+        };
+
+        PublicResolversDialog dialog(current, testServices);
+        dialog.show();
+        auto* table = dialog.findChild<QTableWidget*>(QStringLiteral("resolversTable"));
+        QVERIFY(table);
+        QTRY_COMPARE(table->rowCount(), 4);
+        selectRows(table, 0, 3);
+        QVERIFY(QMetaObject::invokeMethod(&dialog, "onPingSelected", Qt::DirectConnection));
+        QTRY_COMPARE(probes.load(), 4);
+
+        const auto cellFor = [table](const QString& name) -> QTableWidgetItem* {
+            for (int row = 0; row < table->rowCount(); ++row) {
+                if (table->item(row, 0)->text() == name) return table->item(row, 5);
+            }
+            return nullptr;
+        };
+        QTRY_COMPARE(cellFor(QStringLiteral("fast49"))->text(), QStringLiteral("49 ms"));
+        QTRY_COMPARE(cellFor(QStringLiteral("mid50"))->text(), QStringLiteral("50 ms"));
+        QTRY_COMPARE(cellFor(QStringLiteral("mid149"))->text(), QStringLiteral("149 ms"));
+        QTRY_COMPARE(cellFor(QStringLiteral("slow150"))->text(), QStringLiteral("150 ms"));
+
+        QCOMPARE(cellFor(QStringLiteral("fast49"))->foreground().color(), QColor(0, 102, 51));
+        QCOMPARE(cellFor(QStringLiteral("fast49"))->background().color(), QColor(220, 252, 231));
+        QCOMPARE(cellFor(QStringLiteral("fast49"))->toolTip(), QStringLiteral("49 ms — <50 ms"));
+        QCOMPARE(cellFor(QStringLiteral("mid50"))->foreground().color(), QColor(146, 64, 14));
+        QCOMPARE(cellFor(QStringLiteral("mid50"))->background().color(), QColor(254, 243, 199));
+        QCOMPARE(cellFor(QStringLiteral("mid149"))->background().color(), QColor(254, 243, 199));
+        QCOMPARE(cellFor(QStringLiteral("slow150"))->foreground().color(), QColor(153, 27, 27));
+        QCOMPARE(cellFor(QStringLiteral("slow150"))->background().color(), QColor(254, 226, 226));
+        const QString legend = table->horizontalHeaderItem(5)->toolTip();
+        QVERIFY(legend.contains(QStringLiteral("&lt;50 ms")));
+        QVERIFY(legend.contains(QStringLiteral("50–149 ms")));
+        QVERIFY(legend.contains(QStringLiteral("≥150 ms")));
     }
 
     void duplicateMemberPoolIsRejected() {

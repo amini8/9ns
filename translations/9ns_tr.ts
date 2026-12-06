@@ -1367,6 +1367,38 @@ Geçerli yapılandırma değiştirilsin mi?</translation>
         <source>Pool &apos;%1&apos; created with %2 servers and &apos;fastest&apos; strategy.</source>
         <translation>'%1' havuzu, %2 sunucu ve 'en hızlı' stratejisiyle oluşturuldu.</translation>
     </message>
+    <message>
+        <source>Import from File…</source>
+        <translation>Dosyadan içe aktar…</translation>
+    </message>
+    <message>
+        <source>Resolver lists (*.md *.markdown *.csv *.txt);;All files (*)</source>
+        <translation>Çözücü listeleri (*.md *.markdown *.csv *.txt);;Tüm dosyalar (*)</translation>
+    </message>
+    <message>
+        <source>The selected file exceeds the 8 MiB size limit.</source>
+        <translation>Seçilen dosya 8 MiB boyut sınırını aşıyor.</translation>
+    </message>
+    <message>
+        <source>The selected file is empty.</source>
+        <translation>Seçilen dosya boş.</translation>
+    </message>
+    <message>
+        <source>The selected file could not be read.</source>
+        <translation>Seçilen dosya okunamadı.</translation>
+    </message>
+    <message>
+        <source>The CSV file contains an unterminated quoted field.</source>
+        <translation>CSV dosyasında kapanmamış tırnaklı bir alan var.</translation>
+    </message>
+    <message>
+        <source>No resolver or relay entries were found in the selected file.</source>
+        <translation>Seçilen dosyada çözücü veya aktarıcı girdisi bulunamadı.</translation>
+    </message>
+    <message>
+        <source>Choose a Markdown (.md or .markdown), CSV (.csv), or TXT (.txt) file.</source>
+        <translation>Markdown (.md veya .markdown), CSV (.csv) ya da TXT (.txt) dosyası seçin.</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>

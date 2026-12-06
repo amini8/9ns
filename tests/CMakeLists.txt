@@ -317,6 +317,13 @@ target_include_directories(test_setupsecurity PRIVATE ${CMAKE_SOURCE_DIR}/src)
 target_compile_definitions(test_setupsecurity PRIVATE UNICODE _UNICODE NOMINMAX)
 target_link_libraries(test_setupsecurity PRIVATE Qt6::Test)
 add_test(NAME test_setupsecurity COMMAND test_setupsecurity)
+add_executable(test_runtimeerror test_runtimeerror.cpp
+    ${CMAKE_SOURCE_DIR}/src/core/RuntimeError.cpp
+)
+target_include_directories(test_runtimeerror PRIVATE ${CMAKE_SOURCE_DIR}/src)
+target_compile_definitions(test_runtimeerror PRIVATE UNICODE _UNICODE NOMINMAX)
+target_link_libraries(test_runtimeerror PRIVATE Qt6::Test)
+add_test(NAME test_runtimeerror COMMAND test_runtimeerror)
 
 # Installer file placement and recovery use temporary roots only.
 add_executable(test_setupfiles test_setupfiles.cpp

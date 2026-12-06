@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <cctype>
 #include <filesystem>
+#include <initializer_list>
 #include <memory>
 #include <sstream>
 #include <stdexcept>
@@ -88,6 +89,188 @@ bool writeCache(const std::filesystem::path& path, const std::string& content, s
     return true;
 }
 
+std::string trimText(std::string value) {
+    if (value.size() >= 3 && value.compare(0, 3, "\xEF\xBB\xBF") == 0) value.erase(0, 3);
+    const auto whitespace = [](unsigned char c) { return std::isspace(c) != 0; };
+    value.erase(value.begin(), std::find_if_not(value.begin(), value.end(), whitespace));
+    value.erase(std::find_if_not(value.rbegin(), value.rend(), whitespace).base(), value.end());
+    return value;
+}
+
+std::string normalizedHeader(std::string value) {
+    value = toLower(trimText(std::move(value)));
+    value.erase(std::remove_if(value.begin(), value.end(), [](unsigned char c) {
+        return std::isspace(c) || c == '_' || c == '-';
+    }), value.end());
+    return value;
+}
+
+int findColumn(const std::vector<std::string>& header, std::initializer_list<const char*> names) {
+    for (size_t i = 0; i < header.size(); ++i) {
+        const std::string name = normalizedHeader(header[i]);
+        for (const char* candidate : names) {
+            if (name == candidate) return static_cast<int>(i);
+        }
+    }
+    return -1;
+}
+
+bool csvRows(const std::string& text, std::vector<std::vector<std::string>>& rows,
+             std::string& error, ListErrorCode* errorCode) {
+    std::vector<std::string> row;
+    std::string field;
+    bool inQuotes = false;
+    for (size_t i = 0; i < text.size(); ++i) {
+        const char c = text[i];
+        if (inQuotes) {
+            if (c == '"') {
+                if (i + 1 < text.size() && text[i + 1] == '"') {
+                    field.push_back('"');
+                    ++i;
+                } else {
+                    inQuotes = false;
+                }
+            } else {
+                field.push_back(c);
+            }
+            continue;
+        }
+        if (c == '"' && field.empty()) {
+            inQuotes = true;
+        } else if (c == ',') {
+            row.push_back(trimText(std::move(field)));
+            field.clear();
+        } else if (c == '\n' || c == '\r') {
+            row.push_back(trimText(std::move(field)));
+            field.clear();
+            if (!row.empty()) rows.push_back(std::move(row));
+            row.clear();
+            if (c == '\r' && i + 1 < text.size() && text[i + 1] == '\n') ++i;
+        } else {
+            field.push_back(c);
+        }
+    }
+    if (inQuotes) {
+        error = "CSV contains an unterminated quoted field";
+        if (errorCode) *errorCode = ListErrorCode::CsvUnterminatedQuotedField;
+        return false;
+    }
+    if (!field.empty() || !row.empty()) {
+        row.push_back(trimText(std::move(field)));
+        rows.push_back(std::move(row));
+    }
+    return true;
+}
+
+bool truthy(const std::string& value) {
+    const std::string normalized = toLower(trimText(value));
+    return normalized == "1" || normalized == "true" || normalized == "yes" || normalized == "y";
+}
+
+void classify(PublicDnsItem& item) {
+    DnsStamp stamp;
+    std::string error;
+    item.protocol = parseStamp(item.stamp, stamp, error) ? protocolName(stamp.protocol) : "Invalid";
+}
+
+std::vector<PublicDnsItem> parseCsvFile(const std::string& text, std::string& error,
+                                        ListErrorCode* errorCode) {
+    std::vector<std::vector<std::string>> rows;
+    if (!csvRows(text, rows, error, errorCode)) return {};
+    if (rows.empty()) return {};
+
+    const int stampColumn = findColumn(rows.front(), {"stamp", "sdns", "dnsstamp", "resolverstamp", "relaystamp"});
+    const bool hasHeader = stampColumn >= 0;
+    const int nameColumn = hasHeader ? findColumn(rows.front(), {"name", "resolver", "relay", "server", "title"}) : -1;
+    const int descriptionColumn = hasHeader ? findColumn(rows.front(), {"description", "comment", "comments", "location", "info"}) : -1;
+    const int dnssecColumn = hasHeader ? findColumn(rows.front(), {"dnssec"}) : -1;
+    const int noLogColumn = hasHeader ? findColumn(rows.front(), {"nolog", "nologs", "nopersistentlog"}) : -1;
+    const int noFilterColumn = hasHeader ? findColumn(rows.front(), {"nofilter", "nonfiltering"}) : -1;
+
+    std::vector<PublicDnsItem> result;
+    const size_t firstRecord = hasHeader ? 1 : 0;
+    for (size_t rowIndex = firstRecord; rowIndex < rows.size(); ++rowIndex) {
+        const auto& row = rows[rowIndex];
+        const auto fieldAt = [&row](int column) -> std::string {
+            return column >= 0 && static_cast<size_t>(column) < row.size() ? trimText(row[static_cast<size_t>(column)]) : std::string();
+        };
+
+        std::string stamp;
+        if (hasHeader) {
+            stamp = fieldAt(stampColumn);
+        } else {
+            const auto stampField = std::find_if(row.begin(), row.end(), [](const auto& value) {
+                return trimText(value).rfind("sdns://", 0) == 0;
+            });
+            if (stampField != row.end()) stamp = trimText(*stampField);
+        }
+        if (stamp.empty()) continue;
+
+        PublicDnsItem item;
+        item.stamp = std::move(stamp);
+        item.name = fieldAt(nameColumn);
+        if (item.name.empty()) {
+            for (const auto& value : row) {
+                const std::string candidate = trimText(value);
+                if (!candidate.empty() && candidate != item.stamp) {
+                    item.name = candidate;
+                    break;
+                }
+            }
+        }
+        if (item.name.empty()) item.name = "Imported " + std::to_string(result.size() + 1);
+        item.description = fieldAt(descriptionColumn);
+        item.dnssec = truthy(fieldAt(dnssecColumn));
+        item.noLog = truthy(fieldAt(noLogColumn));
+        item.noFilter = truthy(fieldAt(noFilterColumn));
+        const std::string description = toLower(item.description);
+        item.dnssec = item.dnssec || description.find("dnssec") != std::string::npos;
+        item.noLog = item.noLog || description.find("no log") != std::string::npos;
+        item.noFilter = item.noFilter || description.find("non-filtering") != std::string::npos ||
+                        description.find("no filter") != std::string::npos;
+        classify(item);
+        result.push_back(std::move(item));
+    }
+    return result;
+}
+
+std::vector<PublicDnsItem> parseTextFile(const std::string& text) {
+    std::istringstream probe(text);
+    std::string line;
+    while (std::getline(probe, line)) {
+        line = trimText(std::move(line));
+        if (line.rfind("## ", 0) == 0) return parseMarkdown(text);
+    }
+
+    std::vector<PublicDnsItem> result;
+    std::istringstream stream(text);
+    while (std::getline(stream, line)) {
+        line = trimText(std::move(line));
+        if (line.empty() || line[0] == '#' || line.rfind("//", 0) == 0) continue;
+        const size_t stampStart = line.find("sdns://");
+        if (stampStart == std::string::npos) continue;
+
+        std::string name = trimText(line.substr(0, stampStart));
+        while (!name.empty() && (name.back() == ',' || name.back() == ';' || name.back() == '|' || name.back() == ':')) {
+            name.pop_back();
+        }
+        name = trimText(std::move(name));
+        if (name.rfind("- ", 0) == 0 || name.rfind("* ", 0) == 0) name.erase(0, 2);
+
+        std::string stamp = trimText(line.substr(stampStart));
+        const size_t stampEnd = stamp.find_first_of(" \t,;|");
+        if (stampEnd != std::string::npos) stamp.resize(stampEnd);
+        if (stamp.empty()) continue;
+
+        PublicDnsItem item;
+        item.name = name.empty() ? "Imported " + std::to_string(result.size() + 1) : std::move(name);
+        item.stamp = std::move(stamp);
+        classify(item);
+        result.push_back(std::move(item));
+    }
+    return result;
+}
+
 }  // namespace
 
 const char* protocolName(DnsStamp::Protocol protocol) {
@@ -114,23 +297,28 @@ const char* upstreamType(DnsStamp::Protocol protocol) {
     return nullptr;
 }
 
-bool readBounded(const ReadChunk& read, std::string& content, std::string& error) {
+bool readBounded(const ReadChunk& read, std::string& content, std::string& error,
+                 ListErrorCode* errorCode) {
+    if (errorCode) *errorCode = ListErrorCode::None;
     error.clear();
     std::string candidate;
     for (;;) {
         std::string chunk;
         bool eof = false;
         if (!read(chunk, eof, error)) {
+            if (errorCode) *errorCode = ListErrorCode::ReadFailed;
             return false;
         }
         if (chunk.size() > kMaxListBytes - candidate.size()) {
             error = "resolver list exceeds 8 MiB limit";
+            if (errorCode) *errorCode = ListErrorCode::SizeLimitExceeded;
             return false;
         }
         candidate += chunk;
         if (eof) {
             if (candidate.empty()) {
                 error = "resolver list is empty";
+                if (errorCode) *errorCode = ListErrorCode::EmptyInput;
                 return false;
             }
             content = std::move(candidate);
@@ -138,6 +326,7 @@ bool readBounded(const ReadChunk& read, std::string& content, std::string& error
         }
         if (chunk.empty()) {
             error = "resolver list read made no progress";
+            if (errorCode) *errorCode = ListErrorCode::ReadMadeNoProgress;
             return false;
         }
     }
@@ -282,6 +471,40 @@ std::vector<PublicDnsItem> parseMarkdown(const std::string& text) {
         }
     }
     finishItem();
+    return result;
+}
+
+std::vector<PublicDnsItem> parseUserFile(
+    const std::string& text, const std::string& extension, std::string& error,
+    ListErrorCode* errorCode) {
+    if (errorCode) *errorCode = ListErrorCode::None;
+    error.clear();
+    if (text.size() > kMaxListBytes) {
+        error = "file exceeds 8 MiB limit";
+        if (errorCode) *errorCode = ListErrorCode::SizeLimitExceeded;
+        return {};
+    }
+    std::string normalizedExtension = toLower(trimText(extension));
+    if (!normalizedExtension.empty() && normalizedExtension[0] == '.') normalizedExtension.erase(0, 1);
+    std::string content = text;
+    if (content.size() >= 3 && content.compare(0, 3, "\xEF\xBB\xBF") == 0) content.erase(0, 3);
+
+    std::vector<PublicDnsItem> result;
+    if (normalizedExtension == "md" || normalizedExtension == "markdown") {
+        result = parseMarkdown(content);
+    } else if (normalizedExtension == "csv") {
+        result = parseCsvFile(content, error, errorCode);
+    } else if (normalizedExtension == "txt") {
+        result = parseTextFile(content);
+    } else {
+        error = "supported file types are .md, .markdown, .csv, and .txt";
+        if (errorCode) *errorCode = ListErrorCode::UnsupportedFileType;
+        return {};
+    }
+    if (result.empty() && error.empty()) {
+        error = "file contains no resolver or relay entries";
+        if (errorCode) *errorCode = ListErrorCode::NoEntries;
+    }
     return result;
 }
 

@@ -1367,6 +1367,38 @@ Gantikan konfigurasi semasa?</translation>
         <source>Pool &apos;%1&apos; created with %2 servers and &apos;fastest&apos; strategy.</source>
         <translation>Pool '%1' dicipta dengan %2 pelayan dan strategi 'terpantas'.</translation>
     </message>
+    <message>
+        <source>Import from File…</source>
+        <translation>Import dari Fail…</translation>
+    </message>
+    <message>
+        <source>Resolver lists (*.md *.markdown *.csv *.txt);;All files (*)</source>
+        <translation>Senarai resolver (*.md *.markdown *.csv *.txt);;Semua fail (*)</translation>
+    </message>
+    <message>
+        <source>The selected file exceeds the 8 MiB size limit.</source>
+        <translation>Fail yang dipilih melebihi had saiz 8 MiB.</translation>
+    </message>
+    <message>
+        <source>The selected file is empty.</source>
+        <translation>Fail yang dipilih kosong.</translation>
+    </message>
+    <message>
+        <source>The selected file could not be read.</source>
+        <translation>Fail yang dipilih tidak dapat dibaca.</translation>
+    </message>
+    <message>
+        <source>The CSV file contains an unterminated quoted field.</source>
+        <translation>Fail CSV mengandungi medan bertanda petikan yang tidak ditutup.</translation>
+    </message>
+    <message>
+        <source>No resolver or relay entries were found in the selected file.</source>
+        <translation>Tiada entri resolver atau relay ditemui dalam fail yang dipilih.</translation>
+    </message>
+    <message>
+        <source>Choose a Markdown (.md or .markdown), CSV (.csv), or TXT (.txt) file.</source>
+        <translation>Pilih fail Markdown (.md atau .markdown), CSV (.csv) atau TXT (.txt).</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>

@@ -1367,6 +1367,38 @@ Replace the current configuration?</source>
         <source>Pool &apos;%1&apos; created with %2 servers and &apos;fastest&apos; strategy.</source>
         <translation>'استخر%1ایجاد' شده با %2 سرورها و 'سریعترین' استراتژی.</translation>
     </message>
+    <message>
+        <source>Import from File…</source>
+        <translation>وارد کردن از فایل…</translation>
+    </message>
+    <message>
+        <source>Resolver lists (*.md *.markdown *.csv *.txt);;All files (*)</source>
+        <translation>فهرست‌های حل‌کننده (*.md *.markdown *.csv *.txt);;همه فایل‌ها (*)</translation>
+    </message>
+    <message>
+        <source>The selected file exceeds the 8 MiB size limit.</source>
+        <translation>حجم فایل انتخاب‌شده از محدودیت ۸ MiB بیشتر است.</translation>
+    </message>
+    <message>
+        <source>The selected file is empty.</source>
+        <translation>فایل انتخاب‌شده خالی است.</translation>
+    </message>
+    <message>
+        <source>The selected file could not be read.</source>
+        <translation>خواندن فایل انتخاب‌شده ممکن نیست.</translation>
+    </message>
+    <message>
+        <source>The CSV file contains an unterminated quoted field.</source>
+        <translation>فایل CSV دارای فیلدی با نقل‌قول بسته‌نشده است.</translation>
+    </message>
+    <message>
+        <source>No resolver or relay entries were found in the selected file.</source>
+        <translation>هیچ ورودی حل‌کننده یا رله‌ای در فایل انتخاب‌شده پیدا نشد.</translation>
+    </message>
+    <message>
+        <source>Choose a Markdown (.md or .markdown), CSV (.csv), or TXT (.txt) file.</source>
+        <translation>یک فایل Markdown ‏(.md یا .markdown)، CSV ‏(.csv) یا TXT ‏(.txt) انتخاب کنید.</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>

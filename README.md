@@ -36,7 +36,7 @@
 The window uses a sidebar with six pages, reachable from the sidebar, the View menu
 or `Ctrl+1`–`Ctrl+6`:
 
-1. **Overview** - protection summary, live metrics and last-tested upstream latency.
+1. **Overview** - live metrics and last-tested upstream latency.
 2. **Query Log** - bounded live query history with domain search (`Ctrl+F`), status
    filter, numeric latency sorting and right-click block/bypass/inspect. The DNS
    Query Inspector separates event summary, request and response, with decoded
@@ -120,7 +120,46 @@ Group multiple upstream servers with intelligent routing strategies:
   - [`odoh-servers.md`](https://raw.githubusercontent.com/DNSCrypt/dnscrypt-resolvers/master/v3/odoh-servers.md) and [`odoh-relays.md`](https://raw.githubusercontent.com/DNSCrypt/dnscrypt-resolvers/master/v3/odoh-relays.md) (ODoH targets and relays)
 - Search by name, country, or protocol (DoH, DoQ, ODoH, DNSCrypt, Relay).
 - Filter by capabilities: **DNSSEC**, **No Logs**, **No Filter**.
-- Live **RTT Ping Benchmarking** directly in the UI.
+- Live **RTT Ping Benchmarking** directly in the UI; latency sorts numerically by default
+  and uses color-coded thresholds.
+- Import resolver or relay lists from Markdown (`.md`/`.markdown`), CSV, or TXT files.
+  Import replaces the browser’s currently displayed list; choose **Refresh from Web** to
+  restore the built-in catalog. Files are limited to 8 MiB.
+- Every record should contain a complete, valid `sdns://` stamp. The placeholders below
+  are illustrative only and must be replaced with real stamps before importing.
+
+  Markdown (`.md` or `.markdown`) uses a level-two heading for the entry name, followed by
+  optional description text and the stamp on its own line:
+
+  ```markdown
+  ## Example Resolver
+  DNSSEC, no logs, non-filtering
+  sdns://<complete-resolver-stamp>
+  ```
+
+  CSV is clearest with a header row containing `stamp`; headerless rows are also accepted
+  when one field contains an `sdns://` stamp. With headers, `name`, `description`,
+  `dnssec`, `no_log`, and `no_filter` are optional. Quote fields containing commas, and
+  double an embedded quote inside a quoted field:
+
+  ```csv
+  name,stamp,description,dnssec,no_log,no_filter
+  "Example Resolver","sdns://<complete-resolver-stamp>","DNSSEC, no logs, non-filtering",true,true,true
+  ```
+
+  TXT accepts one stamp per line, optionally preceded by a name and colon. Blank lines and
+  lines beginning with `#` or `//` are ignored:
+
+  ```text
+  # Resolver name followed by a stamp
+  Example Resolver: sdns://<complete-resolver-stamp>
+  // A relay can be listed in the same file
+  sdns://<complete-relay-stamp>
+  ```
+
+  An import with no resolver or relay entries is rejected. CSV files with an unclosed
+  quoted field also report an error; correct the file and import it again.
+
 - One-click server import and one-click **Server Pool Generation**.
 
 ### 8. Kernel DNS Guard Driver (NineNsFlt)

@@ -3,6 +3,7 @@
 #include <QCheckBox>
 #include <QComboBox>
 #include <QCoreApplication>
+#include <QGroupBox>
 #include <QLineEdit>
 #include <QSpinBox>
 #include <QImage>
@@ -318,7 +319,6 @@ void TestSettingsPages::pagesRenderAtSmallSizesAndSettingsScroll() {
     ServersPoolsPage servers;
     SystemLogPage log;
     const Config config = routingConfig();
-    overview.setProtectionSummary(QStringLiteral("<b>9NS stopped</b> — offline preview"));
     overview.setMetrics(123, 7, 2.5, 42.5);
     overview.setUpstreamCount(1);
     overview.setUpstreamRow(0, "offline", "dot", "resolver.example");
@@ -874,6 +874,12 @@ void TestSettingsPages::serverAndPoolSelectionActions() {
 
 void TestSettingsPages::overviewLatencyTransitions() {
     OverviewPage page;
+    for (auto* group : page.findChildren<QGroupBox*>()) {
+        QVERIFY(group->title() != QStringLiteral("Protection"));
+    }
+    QVERIFY(!button(page, QStringLiteral("Start / Stop")));
+    QVERIFY(!button(page, QStringLiteral("Save Changes")));
+    QVERIFY(!button(page, QStringLiteral("Flush Cache")));
     auto* table = accessibleChild<QTableWidget>(page, "Upstream latency table");
     QVERIFY(table);
     page.setUpstreamCount(2);
@@ -900,19 +906,6 @@ void TestSettingsPages::overviewLatencyTransitions() {
     }
     QCOMPARE(table->item(0, 0)->text(), QStringLiteral("offline"));
     QCOMPARE(table->item(1, 2)->text(), QStringLiteral("192.0.2.2"));
-    QSignalSpy start(&page, &OverviewPage::startStopRequested);
-    QSignalSpy save(&page, &OverviewPage::saveRequested);
-    QSignalSpy flush(&page, &OverviewPage::flushCacheRequested);
-    QVERIFY(start.isValid() && save.isValid() && flush.isValid());
-    for (const QString& text : {QStringLiteral("Start / Stop"), QStringLiteral("Save Changes"),
-                                 QStringLiteral("Flush Cache")}) {
-        auto* action = button(page, text);
-        QVERIFY(action);
-        action->click();
-    }
-    QCOMPARE(start.count(), 1);
-    QCOMPARE(save.count(), 1);
-    QCOMPARE(flush.count(), 1);
 }
 
 void TestSettingsPages::systemLogAppendAndClear() {
